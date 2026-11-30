@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <title>Contact Us | Peak and Path</title>
+  <meta name="description" content="Send the Peak and Path team a message or report a problem on a trail in Kosovo, such as a fallen tree, missing markings or a closed path.">
+  <link rel="stylesheet" href="css/pages/contact.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Shared header (Issue #6): same markup on every page -->
+  <header class="site-header">
+    <div class="pp-container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Peak and Path home">
+        <img src="assets/img/logo.svg" alt="" width="34" height="34">
+        <span>Peak and Path</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Open menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-menu" aria-label="Main navigation">
+        <ul class="site-nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="site-nav__auth" data-auth-area>
+          <a class="btn-pp btn-pp--ghost btn-pp--small" href="login.html">Log In</a>
+          <a class="btn-pp btn-pp--accent btn-pp--small" href="signup.html">Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Page intro: the only h1 on the page -->
+    <header class="pp-container page-hero">
+      <h1>Contact us</h1>
+      <p>A question about a trail, a mistake in our data, or a problem you found on the path? We'd like to hear from you.</p>
+    </header>
+
+    <div class="pp-container contact-layout">
+      <div class="contact-forms">
+        <!-- Bootstrap tabs: each button shows one panel (data-bs-target) -->
+        <ul class="nav nav-tabs pp-tabs" id="contact-tabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-message" data-bs-toggle="tab" data-bs-target="#panel-message" type="button" role="tab" aria-controls="panel-message" aria-selected="true">Send a message</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-report" data-bs-toggle="tab" data-bs-target="#report" type="button" role="tab" aria-controls="report" aria-selected="false">Report a trail issue</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- Tab 1: contact form -->
+          <section class="tab-pane fade show active form-card" id="panel-message" role="tabpanel" aria-labelledby="tab-message" tabindex="0">
+            <h2 class="visually-hidden">Contact form</h2>
+            <form id="contact-form" class="pp-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="c-name">Full name <span aria-hidden="true">*</span></label>
+                  <input class="input" id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-error">
+                  <p class="field-error" id="c-name-error"></p>
+                </div>
+                <div class="field">
+                  <label for="c-email">Email <span aria-hidden="true">*</span></label>
+                  <input class="input" id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-error">
+                  <p class="field-error" id="c-email-error"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="c-subject">Subject <span aria-hidden="true">*</span></label>
+                <select class="select" id="c-subject" name="subject" required aria-describedby="c-subject-error">
+                  <option value="">Choose a subject</option>
+                  <option value="question">Question about a trail</option>
+                  <option value="data">Mistake in trail data</option>
+                  <option value="new-trail">Suggest a new trail</option>
+                  <option value="account">My account</option>
+                  <option value="other">Something else</option>
+                </select>
+                <p class="field-error" id="c-subject-error"></p>
+              </div>
+
+              <div class="field">
+                <label for="c-message">Message <span aria-hidden="true">*</span></label>
+                <textarea class="textarea" id="c-message" name="message" rows="6" minlength="10" maxlength="500" required aria-describedby="c-message-count c-message-error"></textarea>
+                <div class="field-foot">
+                  <p class="field-error" id="c-message-error"></p>
+                  <p class="char-count" id="c-message-count" aria-live="polite">0 / 500</p>
+                </div>
+              </div>
+
+              <label class="check-line"><input type="checkbox" id="c-copy" name="copy"> Send me a copy of this message</label>
+
+              <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
+              <button class="btn-pp btn-pp--primary" type="submit">Send message</button>
+              <div class="form-result" id="contact-result" role="status" aria-live="polite"></div>
+            </form>
+          </section>
+
+          <!-- Tab 2: trail issue report (trail, type, date, photo, details, phone) -->
+          <section class="tab-pane fade form-card" id="report" role="tabpanel" aria-labelledby="tab-report" tabindex="0">
+            <h2 class="visually-hidden">Report a trail issue</h2>
+            <form id="report-form" class="pp-form" novalidate>
+              <div class="field">
+                <label for="r-trail">Trail <span aria-hidden="true">*</span></label>
+                <!-- The trail options are added from data/trails.js by JavaScript (Issue #37) -->
+                <select class="select" id="r-trail" name="trail" required aria-describedby="r-trail-error">
+                  <option value="">Choose a trail</option>
+                </select>
+                <p class="field-error" id="r-trail-error"></p>
+              </div>
+
+              <!-- fieldset + legend: one label for the whole group of radio buttons -->
+              <fieldset class="field choice-group" aria-describedby="r-issue-error">
+                <legend>What's the problem? <span aria-hidden="true">*</span></legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="issue" value="blocked" required> Path blocked</label>
+                  <label class="choice"><input type="radio" name="issue" value="markings"> Missing markings</label>
+                  <label class="choice"><input type="radio" name="issue" value="danger"> Dangerous section</label>
+                  <label class="choice"><input type="radio" name="issue" value="data"> Wrong data</label>
+                </div>
+                <p class="field-error" id="r-issue-error"></p>
+              </fieldset>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="r-date">When did you see it? <span aria-hidden="true">*</span></label>
+                  <input class="input" id="r-date" name="date" type="date" required aria-describedby="r-date-hint r-date-error">
+                  <p class="field-hint" id="r-date-hint">Within the last 60 days.</p>
+                  <p class="field-error" id="r-date-error"></p>
+                </div>
+                <div class="field">
+                  <label for="r-photo">Photo (optional)</label>
+                  <input class="input" id="r-photo" name="photo" type="file" accept="image/*" aria-describedby="r-photo-hint r-photo-error">
+                  <p class="field-hint" id="r-photo-hint">An image smaller than 5 MB.</p>
+                  <p class="field-error" id="r-photo-error"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="r-details">Details <span aria-hidden="true">*</span></label>
+                <textarea class="textarea" id="r-details" name="details" rows="4" maxlength="400" required aria-describedby="r-details-error" placeholder="Where exactly, and what did you see?"></textarea>
+                <p class="field-error" id="r-details-error"></p>
+              </div>
+
+              <div class="field">
+                <label for="r-phone">Phone (optional)</label>
+                <input class="input" id="r-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="r-phone-hint r-phone-error">
+                <p class="field-hint" id="r-phone-hint">A Kosovo number, e.g. +383 44 123 456.</p>
+                <p class="field-error" id="r-phone-error"></p>
+              </div>
+
+              <p class="required-note"><span aria-hidden="true">*</span> Required fields</p>
+              <button class="btn-pp btn-pp--primary" type="submit">Send report</button>
+              <div class="form-result" id="report-result" role="status" aria-live="polite"></div>
+            </form>
+          </section>
+        </div>
+      </div>
+
+      <!-- Side box with contact details -->
+      <aside class="contact-info" aria-labelledby="info-title">
+        <h2 id="info-title">Get in touch</h2>
+        <dl>
+          <dt>Email</dt>
+          <dd><a href="mailto:hello@peakandpath.example">hello@peakandpath.example</a></dd>
+          <dt>Where we are</dt>
+          <dd>FIEK, University of Prishtina<br>Prishtina, Kosovo</dd>
+          <dt>Reply time</dt>
+          <dd>Within 2 working days</dd>
+          <dt>Mountain emergency</dt>
+          <dd>Call <a href="tel:112">112</a>. Don't use this form for emergencies.</dd>
+        </dl>
+        <p class="note">This is a student project. The forms don't send data anywhere; they demonstrate validation.</p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Shared footer (Issue #6): same markup on every page -->
+  <footer class="site-footer">
+    <div class="pp-container site-footer__grid">
+      <div class="site-footer__about">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-light.svg" alt="" width="34" height="34">
+          <span>Peak and Path</span>
+        </a>
+        <p>Find your trail. Follow your path. Discover your next adventure in the mountains of Kosovo.</p>
+      </div>
+      <nav aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
+        <ul>
+          <li><a href="explore.html">All trails</a></li>
+          <li><a href="explore.html?difficulty=easy">Easy trails</a></li>
+          <li><a href="explore.html?region=Rugova">Rugova</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-plan">
+        <h2 id="footer-plan">Plan</h2>
+        <ul>
+          <li><a href="planner.html">Adventure Planner</a></li>
+          <li><a href="blog.html">Guides and stories</a></li>
+          <li><a href="about.html#safety">Mountain safety</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company">
+        <h2 id="footer-company">Peak and Path</h2>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pp-container site-footer__bottom">
+      <p>© <span data-year>2026</span> Peak and Path · Student project, University of Prishtina, FIEK</p>
+      <p>Trail information is for planning only. Always check the weather before you go.</p>
+    </div>
+  </footer>
+
+  <!-- Same script order as the other pages; js/pages/contact.js comes in Issue #37 -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="data/trails.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/contact.js"></script>
+</body>
+</html>
