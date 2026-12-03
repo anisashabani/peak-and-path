@@ -52,16 +52,16 @@ Global hiking apps try to cover the whole world. We cover one country properly.
 
 | Page | File | Owner |
 |---|---|---|
-| Home | `index.html` | A1 |
-| Adventure planner | `planner.html` | A1 |
-| Explore trails | `explore.html` | A2 |
-| Trail details | `trail.html?id=…` | A3 |
-| Profile | `profile.html` | A3 |
-| About us | `about.html` | A4 |
-| Blog and article | `blog.html`, `post.html` | A4 |
-| Contact us | `contact.html` | A5 |
-| Log in and sign up | `login.html`, `signup.html` | A5 |
-| React: Trails | `react/` | A2 + team |
+| Home | `index.html` | Anisa Shabani |
+| Adventure planner | `planner.html` | Anisa Shabani |
+| Explore trails | `explore.html` | Anesa Sejdiu |
+| Trail details | `trail.html?id=…` | Lis Arifaj |
+| Profile | `profile.html` | Lis Arifaj |
+| About us | `about.html` | Orgesa Qamili |
+| Blog and article | `blog.html`, `post.html` | Orgesa Qamili |
+| Contact us | `contact.html` | Rina Troni |
+| Log in and sign up | `login.html`, `signup.html` | Rina Troni |
+| React: Trails | `react/` | Anesa Sejdiu + team |
 
 The course asks for 1 main page and 4 functional pages. Home is the main page and the others cover the rest.
 
@@ -139,13 +139,13 @@ npm run dev
 
 ## Team
 
-| Role | Member | Pages | Shared work |
+| Member | Role | Pages | Shared work |
 |---|---|---|---|
-| A1, Project Lead | Anisa Shabani ([@anisashabani](https://github.com/anisashabani)) | Home, Planner | Repo, Kanban, PR reviews, README |
-| A2 | Anesa Sejdiu ([@anesasejdiu1](https://github.com/anesasejdiu1)) | Explore | `data/trails.js`, `js/api.js`, React setup |
-| A3 | Lis Arifaj ([@lisarifaj1](https://github.com/lisarifaj1)) | Trail details, Profile | Trail cards and badges, `js/map.js`, `js/ui.js` |
-| A4 | Orgesa Qamili ([@orgesaqamili](https://github.com/orgesaqamili)) | About us, Blog | Global styles, header and footer, accessibility check |
-| A5 | Rina Troni ([@rinatroni-lab](https://github.com/rinatroni-lab)) | Contact, Log in, Sign up | `js/auth.js`, cross-browser testing, slides |
+| Anisa Shabani ([@anisashabani](https://github.com/anisashabani)) | Project Lead | Home, Planner | Repo, Kanban, PR reviews, README |
+| Anesa Sejdiu ([@anesasejdiu1](https://github.com/anesasejdiu1)) | Member | Explore | `data/trails.js`, `js/api.js`, React setup |
+| Lis Arifaj ([@lisarifaj1](https://github.com/lisarifaj1)) | Member | Trail details, Profile | Trail cards and badges, `js/map.js`, `js/ui.js` |
+| Orgesa Qamili ([@orgesaqamili](https://github.com/orgesaqamili)) | Member | About us, Blog | Global styles, header and footer, accessibility check |
+| Rina Troni ([@rinatroni-lab](https://github.com/rinatroni-lab)) | Member | Contact, Log in, Sign up | `js/auth.js`, cross-browser testing, slides |
 
 Mentors (read access): Dhurate Hyseni, Dalina Vranovci, Fjolla Gashi
 
