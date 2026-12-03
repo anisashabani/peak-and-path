@@ -1,12 +1,14 @@
-# Peak & Path
+<div align="center">
+
+# Peak and Path
 
 ### Find your trail. Follow your path. Discover your next adventure.
 
-A hiking and trail discovery platform built only for Kosovo: every route, every map tile and every search stays inside Kosovo's borders.
+A hiking and trail discovery website built only for Kosovo. Every route, every map tile and every search stays inside Kosovo's borders.
 
 `HTML5` · `CSS3` · `JavaScript (ES6+)` · `jQuery` · `Bootstrap 5` · `Leaflet + OpenStreetMap` · `React` (separate module)
 
-[Live demo](#) · [Kanban board](#) · [Pull requests](../../pulls) · [React version](#)
+[Kanban board](https://github.com/users/anisashabani/projects/9) · [Pull requests](../../pulls) · [React version](react/)
 
 </div>
 
@@ -14,49 +16,54 @@ A hiking and trail discovery platform built only for Kosovo: every route, every 
 
 ## About the project
 
-**Peak and Path** is a modern, interactive platform for hikers. It helps people discover, explore and plan time outdoors, with a special focus on Kosovo's mountains and trails: Rugova, Bjeshkët e Nemuna, Sharri, Gjeravica, Mirusha, Germia and more.
+Peak and Path helps hikers find, explore and plan trails in Kosovo's mountains: Rugova, the Accursed Mountains with Gjeravica, the Sharr Mountains, Pashtrik, Koritnik, and easier walks like Mirusha, Germia and Batllava.
 
-On each trail page you'll find the difficulty, distance, estimated time, elevation gain, a location on the map and practical details for the day out. The site works on desktop, tablet and mobile, for first-time walkers as much as for experienced mountaineers.
+Each trail page shows the difficulty, distance, estimated time, elevation gain, the start on a map and the gear you need. The site works on desktop, tablet and mobile.
 
-> **Our mission:** to inspire people to explore nature, discover Kosovo's hidden gems, and make every outdoor adventure easier to plan and more memorable.
+> Our mission: to get more people out into Kosovo's nature and make every hike easier to plan.
 
 ### Kosovo only, by design
 
-Peak and Path does not try to cover the whole world the way global apps do. It goes deep on a single country.
+Global hiking apps try to cover the whole world. We cover one country properly.
 
-- The trail data layer (`js/api.js`) accepts only trails whose coordinates fall inside Kosovo's bounding box. Anything outside is rejected at load time.
-- The interactive map is locked to Kosovo: you can't pan or zoom out beyond the country (`maxBounds` + `minZoom`).
+- The trail data layer (`js/api.js`) only accepts trails whose coordinates fall inside Kosovo's bounding box. Anything outside is dropped when the data loads.
+- The map is locked to Kosovo, so you can't pan or zoom out past the border (`maxBounds` + `minZoom`).
 - Regions, filters and search all work over Kosovo's own mountain areas.
 
 ---
 
-## Key features
+## Features
 
 | Feature | What it does |
 |---|---|
-| 🧭 **Explore trails** | Browse every trail with its description, difficulty, distance and estimated duration |
-| 🗺️ **Interactive map** | See where each trail starts and finishes on a map limited to Kosovo |
-| 🔎 **Search and filters** | Filter by region, difficulty and length, search by name, and sort the results |
-| 📋 **Trail details** | Stats table, map, gear list and a photo gallery for each trail |
-| 📅 **Adventure planner** | A "Plan a hike" form with date, group size and level, fully validated |
-| 👤 **User profile** *(stretch goal)* | Save favourite trails in the browser |
-| 📱 **Responsive design** | Works on desktop, tablet and mobile |
-| ♿ **Accessible** | Semantic HTML, labelled forms, keyboard navigation, visible focus, AA contrast |
+| Explore trails | Our 12 hand-picked trails plus every hiking route mapped in OpenStreetMap |
+| Interactive map | Trail starts and routes on a map that stays inside Kosovo |
+| Search and filters | Filter by region, difficulty and length, search by name, sort the results |
+| Trail details | Stats table, map, elevation profile, gear list and a photo gallery |
+| Weather | Forecast for the trail area from Open-Meteo |
+| Adventure planner | Plan a hike with date, group size and level, with full form validation |
+| Accounts and profile | Sign up, log in and save favourite trails in the browser |
+| Blog | Guides and stories about hiking in Kosovo |
+| Accessible | Semantic HTML, labelled forms, keyboard navigation, visible focus, AA contrast |
 
 ---
 
 ## Pages
 
-| Page | File | Owner | Highlights |
-|---|---|---|---|
-| Home | `index.html` | A1 (Lead) | Animated hero, quick search, 3 featured trails, regions, newsletter with email validation |
-| Trails | `trails.html` | A2 | Trail list built from an array, filters, text search, sorting, result count |
-| Trail details | `trail.html?id=…` | A3 | Trail lookup with `find`, data table, map, gear list, jQuery gallery |
-| About us | `about.html` | A4 | Mission, team in CSS Grid, statistics with `reduce`, animated counters, FAQ with `slideToggle` |
-| Contact | `contact.html` | A5 | Contact form and "Plan a hike" form with regex validation, date checks, success and error messages |
-| React: Trails | `react/` | A2 + team | The Trails page rebuilt with React and React-Bootstrap |
+| Page | File | Owner |
+|---|---|---|
+| Home | `index.html` | A1 |
+| Adventure planner | `planner.html` | A1 |
+| Explore trails | `explore.html` | A2 |
+| Trail details | `trail.html?id=…` | A3 |
+| Profile | `profile.html` | A3 |
+| About us | `about.html` | A4 |
+| Blog and article | `blog.html`, `post.html` | A4 |
+| Contact us | `contact.html` | A5 |
+| Log in and sign up | `login.html`, `signup.html` | A5 |
+| React: Trails | `react/` | A2 + team |
 
-The course asks for 1 main page + 4 functional pages. These five pages cover that.
+The course asks for 1 main page and 4 functional pages. Home is the main page and the others cover the rest.
 
 ---
 
@@ -65,10 +72,11 @@ The course asks for 1 main page + 4 functional pages. These five pages cover tha
 | Layer | Tools |
 |---|---|
 | Structure | Semantic HTML5 (`header`, `nav`, `main`, `section`, `article`, `footer`) |
-| Styling | CSS3 with custom properties, Flexbox, Grid, media queries, transitions, transforms, keyframes; Bootstrap 5 for utilities and form components |
-| Behaviour | Vanilla JavaScript (ES6+): `map`, `filter`, `reduce`, `find`, `setTimeout`, dates and strings; jQuery for DOM effects (`fadeIn`, `slideToggle`, lightbox) |
-| Map | Leaflet + OpenStreetMap tiles, locked to Kosovo |
-| React module | React + Vite + React-Bootstrap, using props and state |
+| Styling | CSS3 with custom properties, Flexbox, Grid, media queries, transitions, transforms and keyframes; Bootstrap 5 for utilities and form components |
+| Behaviour | Vanilla JavaScript (ES6+) with `map`, `filter`, `reduce`, `find`, `setTimeout`, dates and strings; jQuery for DOM effects |
+| Data | `data/trails.js` and `data/posts.js`, plus the free Overpass (OpenStreetMap) and Open-Meteo APIs, no API keys needed |
+| Map | Leaflet with OpenStreetMap tiles, locked to Kosovo |
+| React module | React + Vite + React-Bootstrap, with props and state |
 | Quality | W3C validator, Lighthouse, tested in Chrome and Firefox |
 | Workflow | GitHub Issues, GitHub Projects (Kanban), pull requests reviewed by the Lead |
 
@@ -79,24 +87,29 @@ The course asks for 1 main page + 4 functional pages. These five pages cover tha
 ```
 peak-and-path/
 ├── index.html            # Home
-├── trails.html           # Trail list + filters
+├── explore.html          # Trail list, filters and map
 ├── trail.html            # Trail details (?id=)
+├── planner.html          # Adventure planner
 ├── about.html            # About us
-├── contact.html          # Contact + Plan a hike
+├── blog.html, post.html  # Blog and single article
+├── contact.html          # Contact us
+├── login.html, signup.html, profile.html
 ├── css/
 │   ├── style.css         # Design tokens (CSS variables), base, header, footer, buttons
-│   └── pages/            # One stylesheet per page (home.css, trails.css, ...)
+│   ├── components.css    # Trail cards, badges, chips, article cards
+│   └── pages/            # One stylesheet per page
 ├── js/
-│   ├── main.js           # Shared: mobile menu, keyboard nav, footer year
-│   ├── api.js            # Kosovo-only trail data layer
-│   ├── map.js            # Leaflet map locked to Kosovo
-│   └── pages/            # One script per page (home.js, trails.js, ...)
+│   ├── main.js           # Shared: mobile menu, active link, footer year
+│   ├── api.js            # Kosovo-only data layer (our trails, Overpass, Open-Meteo)
+│   ├── map.js            # Leaflet maps locked to Kosovo
+│   ├── ui.js             # Shared UI helpers
+│   ├── auth.js           # Sign up, log in, session
+│   └── pages/            # One script per page
 ├── data/
-│   └── trails.js         # Trail data (array of objects)
-├── assets/
-│   └── img/              # Optimised photos (with credits)
-├── react/                # React + React-Bootstrap version of the Trails page
-└── docs/                 # Screenshots, presentation, test report
+│   ├── trails.js         # 12 Kosovo trails (array of objects)
+│   └── posts.js          # Blog articles
+├── assets/img/           # Logo, trail and team illustrations
+└── react/                # React + React-Bootstrap version of the Trails page
 ```
 
 ---
@@ -104,11 +117,11 @@ peak-and-path/
 ## Getting started
 
 ```bash
-git clone https://github.com/<OWNER>/peak-and-path.git
+git clone https://github.com/anisashabani/peak-and-path.git
 cd peak-and-path
 ```
 
-Open `index.html` with the **Live Server** extension in VS Code, or run:
+Open `index.html` with the Live Server extension in VS Code, or run:
 
 ```bash
 npx serve .
@@ -126,29 +139,29 @@ npm run dev
 
 ## Team
 
-| Role | Member | GitHub | Page | Shared task |
-|---|---|---|---|---|
-| A1, Project Lead | [NAME] | @[username] | Home | Repo, Kanban, PR reviews, header/footer, README |
-| A2 | [NAME] | @[username] | Trails | `data/trails.js`, React setup |
-| A3 | [NAME] | @[username] | Trail details | Difficulty badges, trail card |
-| A4 | [NAME] | @[username] | About us | Accessibility audit |
-| A5 | [NAME] | @[username] | Contact | Cross-browser testing, presentation slides |
+| Role | Member | Pages | Shared work |
+|---|---|---|---|
+| A1, Project Lead | Anisa Shabani ([@anisashabani](https://github.com/anisashabani)) | Home, Planner | Repo, Kanban, PR reviews, README |
+| A2 | Anesa Sejdiu ([@anesasejdiu1](https://github.com/anesasejdiu1)) | Explore | `data/trails.js`, `js/api.js`, React setup |
+| A3 | [@lisarifaj1](https://github.com/lisarifaj1) | Trail details, Profile | Trail cards and badges, `js/map.js`, `js/ui.js` |
+| A4 | [@orgesaqamili](https://github.com/orgesaqamili) | About us, Blog | Global styles, header and footer, accessibility check |
+| A5 | Rina Troni ([@rinatroni-lab](https://github.com/rinatroni-lab)) | Contact, Log in, Sign up | `js/auth.js`, cross-browser testing, slides |
 
-**Mentors (read access):** Dhurate Hyseni, Dalina Vranovci, Fjolla Gashi
+Mentors (read access): Dhurate Hyseni, Dalina Vranovci, Fjolla Gashi
 
 ---
 
 ## How we work
 
-We manage the project on the **GitHub Projects** Kanban board: `Todo → In Progress → In Review → Done`.
+We track the work on the [GitHub Projects board](https://github.com/users/anisashabani/projects/9): `Todo → In Progress → In Review → Done`.
 
-1. **No direct pushes to `main`.** Every change goes through a pull request that the Lead approves.
-2. **One task = one Issue = one branch**, e.g. `feature/24-trails-filter`.
-3. Every PR description includes `Closes #<issue>`, so the issue closes automatically on merge.
-4. Move your card to **In Progress** when you start and to **In Review** when you open the PR. After the merge it moves to **Done** on its own.
+1. Nobody pushes straight to `main`. Every change goes through a pull request that the Lead approves.
+2. One task is one Issue and one branch, for example `feature/21-explore-css`.
+3. Every PR description includes `Closes #<issue>`, so the issue closes on merge.
+4. Move your card to In Progress when you start and to In Review when you open the PR. After the merge it moves to Done by itself.
 5. The Lead reviews PRs within 24 hours.
-6. Each member works only in their own page's files. Ask the Lead for changes to `style.css`, the header or the footer.
-7. Make small commits with clear messages, e.g. `Add difficulty filter to trails page`.
+6. Each member works only in their own page's files. Ask the Lead before changing `style.css`, the header or the footer.
+7. Keep commits small with clear messages, for example `Add difficulty filter to explore page`.
 
 ---
 
@@ -159,12 +172,12 @@ We manage the project on the **GitHub Projects** Kanban board: `Todo → In Prog
 | Requirement | Weight | Where it is covered |
 |---|---|---|
 | GitHub management: Lead, PRs with approval, Kanban, 3 mentors | 5% | This repo, the Projects board, PR history |
-| HTML: semantic tags, headings, forms, tables, lists, SEO, accessibility, 1 + 4 pages | 20% | All 5 pages; tables in Trail details and About; forms in Home and Contact |
-| CSS: Flexbox, Grid, responsive, pseudo-classes, transitions, transforms, keyframes | 20% | Every page has Grid or Flexbox and one animation |
-| JavaScript: validation, DOM, `map`/`filter`/`reduce`, `setTimeout`, dates and strings, jQuery | 20% | Filters on Trails, `reduce` on Details and About, dates on Contact, jQuery on 4 pages |
+| HTML: semantic tags, headings, forms, tables, lists, SEO, accessibility, 1 + 4 pages | 20% | All pages; tables on Trail details and About; forms on Planner, Contact, Log in and Sign up |
+| CSS: Flexbox, Grid, responsive, pseudo-classes, transitions, transforms, keyframes | 20% | Every page has its own Grid or Flexbox layout and at least one animation |
+| JavaScript: validation, DOM, `map`/`filter`/`reduce`, `setTimeout`, dates and strings, jQuery | 20% | Filters on Explore, `reduce` on Trail details and About, dates on Planner and Contact, jQuery on 4+ pages |
 | React + UI library, props and state | 20% | `react/`, the Trails page with React-Bootstrap |
-| Presentation with every member | 15% | `docs/presentation` |
-| Usability: responsive, hover/focus states, clear form messages, `alt` text, 2 browsers | Part of HTML/CSS/JS | Test report in `docs/` |
+| Presentation with every member | 15% | Final presentation, 14 Dec |
+| Usability: responsive, hover/focus states, clear form messages, `alt` text, 2 browsers | Part of HTML/CSS/JS | Tested at 375, 768 and 1280 px in Chrome and Firefox |
 
 ---
 
@@ -184,9 +197,11 @@ We manage the project on the **GitHub Projects** Kanban board: `Todo → In Prog
 ## Credits
 
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
-- Photos from [Unsplash](https://unsplash.com) and [Pexels](https://pexels.com), credited in `assets/img/CREDITS.md`
+- Weather and elevation data from [Open-Meteo](https://open-meteo.com)
+- Trail and team images are our own SVG illustrations
 - Trail information is for planning only. Always check conditions and weather before you go.
 
+<div align="center">
 
 A student project at the University of Prishtina, Faculty of Electrical and Computer Engineering, 2026.
 
