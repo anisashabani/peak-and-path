@@ -143,8 +143,8 @@ npm run dev
 |---|---|---|---|
 | A1, Project Lead | Anisa Shabani ([@anisashabani](https://github.com/anisashabani)) | Home, Planner | Repo, Kanban, PR reviews, README |
 | A2 | Anesa Sejdiu ([@anesasejdiu1](https://github.com/anesasejdiu1)) | Explore | `data/trails.js`, `js/api.js`, React setup |
-| A3 | [@lisarifaj1](https://github.com/lisarifaj1) | Trail details, Profile | Trail cards and badges, `js/map.js`, `js/ui.js` |
-| A4 | [@orgesaqamili](https://github.com/orgesaqamili) | About us, Blog | Global styles, header and footer, accessibility check |
+| A3 | Lis Arifaj ([@lisarifaj1](https://github.com/lisarifaj1)) | Trail details, Profile | Trail cards and badges, `js/map.js`, `js/ui.js` |
+| A4 | Orgesa Qamili ([@orgesaqamili](https://github.com/orgesaqamili)) | About us, Blog | Global styles, header and footer, accessibility check |
 | A5 | Rina Troni ([@rinatroni-lab](https://github.com/rinatroni-lab)) | Contact, Log in, Sign up | `js/auth.js`, cross-browser testing, slides |
 
 Mentors (read access): Dhurate Hyseni, Dalina Vranovci, Fjolla Gashi
