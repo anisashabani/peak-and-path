@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/components.css">
+  <title>Explore trails | Peak and Path</title>
+  <meta name="description" content="Explore hiking trails in Kosovo: our hand-picked trails and every hiking route mapped in OpenStreetMap. Filter by region, difficulty and length, and see them on a topographic map.">
+  <link rel="stylesheet" href="css/pages/explore.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="pp-container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Peak and Path home">
+        <img src="assets/img/logo.svg" alt="" width="34" height="34">
+        <span>Peak and Path</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Open menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-menu" aria-label="Main navigation">
+        <ul class="site-nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="site-nav__auth" data-auth-area>
+          <a class="btn-pp btn-pp--ghost btn-pp--small" href="login.html">Log In</a>
+          <a class="btn-pp btn-pp--accent btn-pp--small" href="signup.html">Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="pp-container explore-head">
+      <div>
+        <h1>Explore trails in Kosovo</h1>
+        <p>Hand-picked trails with full details, plus every hiking route mapped by the OpenStreetMap community.</p>
+      </div>
+
+      <div class="source-switch" role="tablist" aria-label="Trail source">
+        <button class="source-switch__btn" type="button" role="tab" id="src-picks" aria-selected="true" aria-controls="results" data-source="picks">
+          Peak and Path picks <span class="source-switch__count" id="count-picks">12</span>
+        </button>
+        <button class="source-switch__btn" type="button" role="tab" id="src-osm" aria-selected="false" aria-controls="results" data-source="osm">
+          OpenStreetMap routes <span class="source-switch__count" id="count-osm">live</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Filter bar -->
+    <form class="pp-container filter-bar" id="filters-form" role="search" aria-label="Filter trails">
+      <div class="field filter-bar__query">
+        <label for="f-query">Search</label>
+        <input class="input" id="f-query" name="q" type="search" placeholder="Trail, peak or village" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-region">Region</label>
+        <select class="select" id="f-region" name="region">
+          <option value="">All regions</option>
+        </select>
+      </div>
+      <fieldset class="field filter-bar__difficulty">
+        <legend>Difficulty</legend>
+        <div class="toggle-chips">
+          <label class="toggle-chip"><input type="checkbox" name="difficulty" value="easy"><span>Easy</span></label>
+          <label class="toggle-chip"><input type="checkbox" name="difficulty" value="moderate"><span>Moderate</span></label>
+          <label class="toggle-chip"><input type="checkbox" name="difficulty" value="hard"><span>Hard</span></label>
+          <label class="toggle-chip"><input type="checkbox" name="difficulty" value="expert"><span>Expert</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="f-maxkm">Max length: <output id="f-maxkm-value" for="f-maxkm">any</output></label>
+        <input class="range" id="f-maxkm" name="maxKm" type="range" min="2" max="25" step="1" value="25">
+      </div>
+      <div class="field">
+        <label for="f-sort">Sort by</label>
+        <select class="select" id="f-sort" name="sort">
+          <option value="name">Name (A–Z)</option>
+          <option value="distance">Shortest first</option>
+          <option value="duration">Quickest first</option>
+          <option value="altitude">Highest first</option>
+          <option value="difficulty">Easiest first</option>
+        </select>
+      </div>
+      <button class="btn-pp btn-pp--ghost filter-bar__reset" type="reset">Clear</button>
+    </form>
+
+    <div class="pp-container explore-layout">
+      <!-- Results -->
+      <section class="results" id="results" aria-labelledby="results-title">
+        <div class="results__bar">
+          <h2 id="results-title" class="results__count" aria-live="polite">Loading trails…</h2>
+          <button class="btn-pp btn-pp--ghost btn-pp--small map-toggle" id="map-toggle" type="button" aria-expanded="false" aria-controls="map-panel">Show map</button>
+        </div>
+        <div id="api-status"></div>
+        <div class="trail-grid" id="trail-list"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>No trails found</h3>
+          <p>Try another region, a longer maximum length, or clear the filters.</p>
+        </div>
+        <button class="btn-pp btn-pp--ghost load-more" id="load-more" type="button" hidden>Show more routes</button>
+      </section>
+
+      <!-- Map (split view on desktop) -->
+      <aside class="map-panel" id="map-panel" aria-label="Map of the results">
+        <div class="map" id="explore-map" role="region" aria-label="Map of trails in Kosovo"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="pp-container site-footer__grid">
+      <div class="site-footer__about">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-light.svg" alt="" width="34" height="34">
+          <span>Peak and Path</span>
+        </a>
+        <p>Find your trail. Follow your path. Discover your next adventure in the mountains of Kosovo.</p>
+      </div>
+      <nav aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
+        <ul>
+          <li><a href="explore.html">All trails</a></li>
+          <li><a href="explore.html?difficulty=easy">Easy trails</a></li>
+          <li><a href="explore.html?region=Rugova">Rugova</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-plan">
+        <h2 id="footer-plan">Plan</h2>
+        <ul>
+          <li><a href="planner.html">Adventure Planner</a></li>
+          <li><a href="blog.html">Guides and stories</a></li>
+          <li><a href="about.html#safety">Mountain safety</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company">
+        <h2 id="footer-company">Peak and Path</h2>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pp-container site-footer__bottom">
+      <p>© <span data-year>2026</span> Peak and Path · Student project, University of Prishtina, FIEK</p>
+      <p>Trail information is for planning only. Always check the weather before you go.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="data/trails.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/map.js"></script>
+  <script src="js/pages/explore.js"></script>
+</body>
+</html>
