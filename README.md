@@ -147,7 +147,7 @@ npm run dev
 | Orgesa Qamili ([@orgesaqamili](https://github.com/orgesaqamili)) | Member | About us, Blog | Global styles, header and footer, accessibility check |
 | Rina Troni ([@rinatroni-lab](https://github.com/rinatroni-lab)) | Member | Contact, Log in, Sign up | `js/auth.js`, cross-browser testing, slides |
 
-Mentor (read access): Ariana Kadriu
+Mentors (read access): Dhuratë Hyseni, Ariana Kadriu
 
 ---
 
@@ -171,7 +171,7 @@ We track the work on the [GitHub Projects board](https://github.com/users/anisas
 
 | Requirement | Weight | Where it is covered |
 |---|---|---|
-| GitHub management: Lead, PRs with approval, Kanban, mentor access | 5% | This repo, the Projects board, PR history |
+| GitHub management: Lead, PRs with approval, Kanban, 2 mentors | 5% | This repo, the Projects board, PR history |
 | HTML: semantic tags, headings, forms, tables, lists, SEO, accessibility, 1 + 4 pages | 20% | All pages; tables on Trail details and About; forms on Planner, Contact, Log in and Sign up |
 | CSS: Flexbox, Grid, responsive, pseudo-classes, transitions, transforms, keyframes | 20% | Every page has its own Grid or Flexbox layout and at least one animation |
 | JavaScript: validation, DOM, `map`/`filter`/`reduce`, `setTimeout`, dates and strings, jQuery | 20% | Filters on Explore, `reduce` on Trail details and About, dates on Planner and Contact, jQuery on 4+ pages |
