@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/components.css">
+  <title>Peak and Path | Hiking trails in Kosovo</title>
+  <meta name="description" content="Discover hiking trails in Kosovo: Rugova, Gjeravica, the Sharr Mountains, Mirusha and more. Difficulty, distance, time, live maps and weather for every trail.">
+  <link rel="stylesheet" href="css/pages/home.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="pp-container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Peak and Path home">
+        <img src="assets/img/logo.svg" alt="" width="34" height="34">
+        <span>Peak and Path</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Open menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-menu" aria-label="Main navigation">
+        <ul class="site-nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="site-nav__auth" data-auth-area>
+          <a class="btn-pp btn-pp--ghost btn-pp--small" href="login.html">Log In</a>
+          <a class="btn-pp btn-pp--accent btn-pp--small" href="signup.html">Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="hero__art" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <path d="M0 420 L180 330 L320 380 L520 250 L700 320 L860 200 L1000 120 L1120 230 L1260 180 L1440 290 L1440 620 L0 620 Z" fill="#c9d3c2"/>
+        <path d="M1000 120 L1050 167 L1030 164 L1012 182 L992 162 L960 170 Z" fill="#ffffff"/>
+        <path d="M1260 180 L1290 205 L1272 203 L1258 214 L1246 199 Z" fill="#ffffff"/>
+        <path class="hero__layer hero__layer--3" d="M0 470 L150 420 L300 452 L470 360 L620 430 L780 380 L940 440 L1100 352 L1260 410 L1440 370 L1440 620 L0 620 Z" fill="#91a88a"/>
+        <path class="hero__layer hero__layer--2" d="M0 540 L200 478 L380 520 L560 468 L760 530 L960 486 L1180 540 L1320 498 L1440 520 L1440 620 L0 620 Z" fill="#3f6354"/>
+        <path class="hero__layer hero__layer--1" d="M0 600 L240 560 L520 592 L800 552 L1080 596 L1300 562 L1440 586 L1440 620 L0 620 Z" fill="#173b32"/>
+        <path class="hero__route" d="M770 620 C 820 572, 900 586, 916 532 S 1000 470, 958 430 S 1030 330, 990 268 S 1010 170, 1000 128" fill="none" stroke="#d68a51" stroke-width="5" stroke-linecap="round"/>
+        <circle class="hero__summit" cx="1000" cy="120" r="10" fill="#d68a51" stroke="#173b32" stroke-width="3"/>
+      </svg>
+
+      <div class="pp-container hero__content">
+        <p class="hero__eyebrow">Kosovo only · hand-picked trails and every mapped route</p>
+        <h1 id="hero-title">Find your trail. Know the climb. Come home safe.</h1>
+        <p class="hero__lead">Trails in Rugova, the Accursed Mountains and the Sharr Mountains, each with its height, time, live weather and an honest difficulty rating.</p>
+
+        <form class="quick-search" id="quick-search" action="explore.html" method="get" role="search" aria-label="Quick trail search">
+          <div class="field quick-search__query">
+            <label for="qs-query">Trail, peak or place</label>
+            <input class="input" id="qs-query" name="q" type="search" placeholder="e.g. Gjeravica, Rugova, waterfall" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="qs-difficulty">Difficulty</label>
+            <select class="select" id="qs-difficulty" name="difficulty">
+              <option value="">Any level</option>
+              <option value="easy">Easy</option>
+              <option value="moderate">Moderate</option>
+              <option value="hard">Hard</option>
+              <option value="expert">Expert</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qs-length">Length</label>
+            <select class="select" id="qs-length" name="maxKm">
+              <option value="">Any length</option>
+              <option value="5">Up to 5 km</option>
+              <option value="10">Up to 10 km</option>
+              <option value="16">Up to 16 km</option>
+            </select>
+          </div>
+          <button class="btn-pp btn-pp--accent" type="submit">Find trails</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Regions -->
+    <section class="pp-container regions" aria-labelledby="regions-title">
+      <h2 id="regions-title" class="regions__title">Browse by region</h2>
+      <ul class="chip-list" id="region-chips">
+        <li><a class="chip" href="explore.html?region=Rugova">Rugova</a></li>
+        <li><a class="chip" href="explore.html?region=Accursed%20Mountains">Accursed Mountains</a></li>
+        <li><a class="chip" href="explore.html?region=Sharr%20Mountains">Sharr Mountains</a></li>
+      </ul>
+    </section>
+
+    <!-- Featured trails -->
+    <section class="section" aria-labelledby="featured-title">
+      <div class="pp-container">
+        <div class="section-head">
+          <div>
+            <h2 id="featured-title">Trails to start with</h2>
+            <p>Four trails picked by our team, from the Mirusha waterfalls to Kosovo's highest official peak.</p>
+          </div>
+          <a class="btn-pp btn-pp--ghost" href="explore.html">See all trails</a>
+        </div>
+        <div class="trail-grid" id="featured-list" aria-live="polite" aria-busy="true">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live data band -->
+    <section class="section section--dark live" aria-labelledby="live-title">
+      <div class="pp-container live__inner">
+        <div>
+          <h2 id="live-title">Every mapped hiking route in Kosovo</h2>
+          <p>Besides our picks, Explore shows the hiking routes mapped by the OpenStreetMap community, loaded live and drawn on a topographic map. Each one comes with a 7-day forecast from Open-Meteo.</p>
+          <a class="btn-pp btn-pp--accent" href="explore.html?source=osm">Explore mapped routes</a>
+        </div>
+        <dl class="live__stats">
+          <div><dt>Peak and Path picks</dt><dd id="stat-picks">12</dd></div>
+          <div><dt>Routes on OpenStreetMap</dt><dd id="stat-osm" aria-live="polite">…</dd></div>
+          <div><dt>Highest point</dt><dd>2,656 m</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Elevation profile -->
+    <section class="section" aria-labelledby="climb-title">
+      <div class="pp-container climb">
+        <div class="climb__text">
+          <h2 id="climb-title">See the whole climb before you go</h2>
+          <p>Every trail has an elevation profile, so you know where the steep part is and how much is left.</p>
+          <ul class="climb__list">
+            <li>Total climb and the highest point</li>
+            <li>Estimated time and the best season</li>
+            <li>Trailhead on the map and the gear you need</li>
+          </ul>
+          <a class="btn-pp btn-pp--primary" href="trail.html?id=gjeravica">View the Gjeravica trail</a>
+        </div>
+        <figure class="climb__figure">
+          <svg viewBox="0 0 560 250" role="img" aria-labelledby="profile-title profile-desc">
+            <title id="profile-title">Elevation profile of Gjeravica</title>
+            <desc id="profile-desc">The trail climbs from about 1,180 m past Gjeravica Lake to the 2,656 m summit.</desc>
+            <line x1="40" y1="200" x2="540" y2="200" stroke="#e2ded2"/>
+            <line x1="40" y1="130" x2="540" y2="130" stroke="#e2ded2" stroke-dasharray="3 5"/>
+            <line x1="40" y1="60" x2="540" y2="60" stroke="#e2ded2" stroke-dasharray="3 5"/>
+            <path d="M40 190 L90 182 L140 170 L190 150 L230 138 L270 132 L300 134 L340 112 L380 96 L420 84 L460 66 L500 52 L540 46 L540 200 L40 200 Z" fill="#e5ebe1"/>
+            <path d="M40 190 L90 182 L140 170 L190 150 L230 138 L270 132 L300 134 L340 112 L380 96 L420 84 L460 66 L500 52 L540 46" fill="none" stroke="#173b32" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="285" cy="133" r="6" fill="#fff" stroke="#173b32" stroke-width="3"/>
+            <circle cx="540" cy="46" r="7" fill="#d68a51" stroke="#173b32" stroke-width="3"/>
+            <text x="40" y="226" font-size="13" fill="#56605b">Start</text>
+            <text x="285" y="226" font-size="13" fill="#56605b" text-anchor="middle">Gjeravica Lake</text>
+            <text x="540" y="226" font-size="13" fill="#56605b" text-anchor="end">Summit, 2,656 m</text>
+          </svg>
+          <figcaption>Gjeravica: Kosovo's highest official peak.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <section class="section section--tint" aria-labelledby="map-title">
+      <div class="pp-container">
+        <div class="section-head">
+          <div>
+            <h2 id="map-title">All our picks on one map</h2>
+            <p>The map stays inside Kosovo's borders. Click a marker to open the trail.</p>
+          </div>
+        </div>
+        <div class="map" id="home-map" role="region" aria-label="Map of trails in Kosovo"></div>
+      </div>
+    </section>
+
+    <!-- Planner CTA -->
+    <section class="section" aria-labelledby="planner-title">
+      <div class="pp-container planner-cta">
+        <div>
+          <p class="eyebrow">Adventure Planner</p>
+          <h2 id="planner-title">Plan the day, not just the trail</h2>
+          <p>Choose a trail and a date. The planner works out your finish time from your pace, checks the forecast and builds a packing list. Save plans to your profile.</p>
+        </div>
+        <ol class="planner-cta__steps">
+          <li><strong>Pick a trail</strong> from our picks</li>
+          <li><strong>Set date, start time and pace</strong></li>
+          <li><strong>Get your timeline, weather and checklist</strong></li>
+        </ol>
+        <a class="btn-pp btn-pp--primary" href="planner.html">Open the Planner</a>
+      </div>
+    </section>
+
+    <!-- Blog teasers -->
+    <section class="section section--tint" aria-labelledby="blog-title">
+      <div class="pp-container">
+        <div class="section-head">
+          <div>
+            <h2 id="blog-title">From the blog</h2>
+            <p>Guides, gear lists and safety tips from the team.</p>
+          </div>
+          <a class="btn-pp btn-pp--ghost" href="blog.html">All articles</a>
+        </div>
+        <div class="post-grid" id="home-posts"></div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section" aria-labelledby="news-title">
+      <div class="pp-container">
+        <div class="newsletter">
+          <div>
+            <h2 id="news-title">New trails every month</h2>
+            <p>One email a month with new trails, mountain conditions and gear tips.</p>
+          </div>
+          <form class="newsletter__form" id="newsletter-form" novalidate>
+            <div class="field">
+              <label for="newsletter-email">Email address</label>
+              <input class="input" id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="newsletter-message" required>
+            </div>
+            <button class="btn-pp btn-pp--accent" type="submit">Subscribe</button>
+            <p class="form-message" id="newsletter-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="pp-container site-footer__grid">
+      <div class="site-footer__about">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-light.svg" alt="" width="34" height="34">
+          <span>Peak and Path</span>
+        </a>
+        <p>Find your trail. Follow your path. Discover your next adventure in the mountains of Kosovo.</p>
+      </div>
+      <nav aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
+        <ul>
+          <li><a href="explore.html">All trails</a></li>
+          <li><a href="explore.html?difficulty=easy">Easy trails</a></li>
+          <li><a href="explore.html?region=Rugova">Rugova</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-plan">
+        <h2 id="footer-plan">Plan</h2>
+        <ul>
+          <li><a href="planner.html">Adventure Planner</a></li>
+          <li><a href="blog.html">Guides and stories</a></li>
+          <li><a href="about.html#safety">Mountain safety</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company">
+        <h2 id="footer-company">Peak and Path</h2>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pp-container site-footer__bottom">
+      <p>© <span data-year>2026</span> Peak and Path · Student project, University of Prishtina, FIEK</p>
+      <p>Trail information is for planning only. Always check the weather before you go.</p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="data/trails.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="data/posts.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/map.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>
