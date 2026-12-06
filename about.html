@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <title>About Us | Peak and Path</title>
+  <meta name="description" content="Who we are and why we built Peak and Path: a hiking platform for Kosovo only, made by five students at the University of Prishtina.">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="pp-container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Peak and Path home">
+        <img src="assets/img/logo.svg" alt="" width="34" height="34">
+        <span>Peak and Path</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Open menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-menu" aria-label="Main navigation">
+        <ul class="site-nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="site-nav__auth" data-auth-area>
+          <a class="btn-pp btn-pp--ghost btn-pp--small" href="login.html">Log In</a>
+          <a class="btn-pp btn-pp--accent btn-pp--small" href="signup.html">Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="pp-container page-hero about-hero">
+      <h1>Kosovo's mountains, open to everyone</h1>
+      <p>Peak and Path makes it easier to find, plan and come home safely from Kosovo's trails, whether it's your first walk or your fiftieth summit.</p>
+    </header>
+
+    <section class="pp-container mission" aria-labelledby="mission-title">
+      <div class="mission__text">
+        <h2 id="mission-title">Our mission</h2>
+        <p>To inspire people to explore nature, discover Kosovo's hidden gems, and make every outdoor adventure easier to plan and more memorable.</p>
+        <p>Global apps cover the whole world but often miss the local details. We chose the opposite: only Kosovo, with care for every trail.</p>
+      </div>
+      <ul class="values">
+        <li class="value">
+          <h3>Kosovo only</h3>
+          <p>Every trail, every route and every map stays inside Kosovo's borders.</p>
+        </li>
+        <li class="value">
+          <h3>Honest data</h3>
+          <p>When a number is an estimate, we say so. Live routes always show their source.</p>
+        </li>
+        <li class="value">
+          <h3>Safety first</h3>
+          <p>Difficulty, season, weather and gear come with every trail.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section section--dark stats" aria-labelledby="stats-title">
+      <div class="pp-container">
+        <h2 id="stats-title">Peak and Path in numbers</h2>
+        <ul class="counters" id="counters">
+          <li class="counter"><span class="counter__value" data-target="0" data-key="totalTrails">0</span><span class="counter__label">hand-picked trails</span></li>
+          <li class="counter"><span class="counter__value" data-target="0" data-key="totalKm">0</span><span class="counter__label">km of trails</span></li>
+          <li class="counter"><span class="counter__value" data-target="0" data-key="totalGain">0</span><span class="counter__label">metres of climbing</span></li>
+          <li class="counter"><span class="counter__value" data-target="0" data-key="highest">0</span><span class="counter__label">m, highest summit</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pp-container section" aria-labelledby="regions-table-title">
+      <h2 id="regions-table-title">Trails by region</h2>
+      <div class="table-wrap">
+        <table class="region-table">
+          <caption>Number of trails, total kilometres and the highest point in each region, calculated with <code>reduce</code>.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Region</th>
+              <th scope="col">Trails</th>
+              <th scope="col">Total km</th>
+              <th scope="col">Highest point</th>
+            </tr>
+          </thead>
+          <tbody id="region-table-body">
+            <tr><td colspan="4">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="team-title">
+      <div class="pp-container">
+        <div class="section-head">
+          <div>
+            <h2 id="team-title">The team</h2>
+            <p>Five Computer Engineering students at FIEK. Each of us built our own pages from start to finish.</p>
+          </div>
+        </div>
+        <ul class="team">
+          <li class="member">
+            <img src="assets/img/team/a1.svg" alt="Avatar of Anisa Shabani" width="200" height="200">
+            <h3>Anisa Shabani</h3>
+            <p class="member__role">Project lead</p>
+            <p>Home, Profile, GitHub and code reviews.</p>
+          </li>
+          <li class="member">
+            <img src="assets/img/team/a2.svg" alt="Avatar of Anesa Sejdiu" width="200" height="200">
+            <h3>Anesa Sejdiu</h3>
+            <p class="member__role">Explore and the trail API</p>
+            <p>Filters, live OpenStreetMap routes and the React version.</p>
+          </li>
+          <li class="member">
+            <img src="assets/img/team/a3.svg" alt="Avatar of Lis Arifaj" width="200" height="200">
+            <h3>Lis Arifaj</h3>
+            <p class="member__role">Trail details and Planner</p>
+            <p>Maps, weather, elevation and the Adventure Planner.</p>
+          </li>
+          <li class="member">
+            <img src="assets/img/team/a4.svg" alt="Avatar of Orgesa Qamili" width="200" height="200">
+            <h3>Orgesa Qamili</h3>
+            <p class="member__role">About Us and Blog</p>
+            <p>Statistics, FAQ, articles and the accessibility audit.</p>
+          </li>
+          <li class="member">
+            <img src="assets/img/team/a5.svg" alt="Avatar of Rina Troni" width="200" height="200">
+            <h3>Rina Troni</h3>
+            <p class="member__role">Contact and accounts</p>
+            <p>Contact form, Log In, Sign Up and browser testing.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pp-container section" id="safety" aria-labelledby="safety-title">
+      <h2 id="safety-title">Mountain safety</h2>
+      <ol class="safety">
+        <li><strong>Plan.</strong> Choose a trail that fits your level and check the forecast.</li>
+        <li><strong>Tell someone.</strong> Share your route and when you'll be back.</li>
+        <li><strong>Pack well.</strong> Water, food, a jacket and a charged phone, even for short walks.</li>
+        <li><strong>Turn back in time.</strong> The summit isn't going anywhere. If the weather turns, head down.</li>
+        <li><strong>In an emergency</strong> call <a href="tel:112">112</a> (one-one-two).</li>
+      </ol>
+    </section>
+
+    <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+      <div class="pp-container faq-wrap">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div class="faq" id="faq-list">
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-1">Why only trails in Kosovo?</button></h3>
+            <div class="faq__a" id="faq-1" hidden><p>Because we want to know every trail we publish. Our map and our live route search are both limited to Kosovo.</p></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-2">How do you rate difficulty?</button></h3>
+            <div class="faq__a" id="faq-2" hidden><p>Easy: up to 300 m of climbing on a clear path. Moderate: up to 900 m. Hard: over 900 m with rocky ground. Expert: a long day on unmarked ground that needs map skills.</p></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-3">Where do the OpenStreetMap routes come from?</button></h3>
+            <div class="faq__a" id="faq-3" hidden><p>From OpenStreetMap, the free world map built by volunteers. We load the hiking routes inside Kosovo live through the Overpass API, and the weather and elevation from Open-Meteo. Details depend on what volunteers have mapped.</p></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-4">What is Kosovo's highest peak?</button></h3>
+            <div class="faq__a" id="faq-4" hidden><p>Officially Gjeravica (2,656 m) in the Accursed Mountains. Some measurements put Big Rudoka in the Sharr Mountains slightly higher, but it sits on the border with North Macedonia.</p></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5">When is the best season?</button></h3>
+            <div class="faq__a" id="faq-5" hidden><p>For summits above 2,000 m: June to September. Waterfalls and forests like Mirusha, Germia and Batllava are good almost all year.</p></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-6">Is my account safe?</button></h3>
+            <div class="faq__a" id="faq-6" hidden><p>This is a student project without a server. Your account is stored only in your own browser, and your password is stored as a salted hash, never as plain text. Please don't reuse an important password here.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="pp-container site-footer__grid">
+      <div class="site-footer__about">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-light.svg" alt="" width="34" height="34">
+          <span>Peak and Path</span>
+        </a>
+        <p>Find your trail. Follow your path. Discover your next adventure in the mountains of Kosovo.</p>
+      </div>
+      <nav aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
+        <ul>
+          <li><a href="explore.html">All trails</a></li>
+          <li><a href="explore.html?difficulty=easy">Easy trails</a></li>
+          <li><a href="explore.html?region=Rugova">Rugova</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-plan">
+        <h2 id="footer-plan">Plan</h2>
+        <ul>
+          <li><a href="planner.html">Adventure Planner</a></li>
+          <li><a href="blog.html">Guides and stories</a></li>
+          <li><a href="about.html#safety">Mountain safety</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company">
+        <h2 id="footer-company">Peak and Path</h2>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pp-container site-footer__bottom">
+      <p>© <span data-year>2026</span> Peak and Path · Student project, University of Prishtina, FIEK</p>
+      <p>Trail information is for planning only. Always check the weather before you go.</p>
+    </div>
+  </footer>
+</body>
+</html>
