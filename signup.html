@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <title>Sign Up | Peak and Path</title>
+  <meta name="description" content="Create a free Peak and Path account to save favourite trails in Kosovo, keep your hike plans and write reviews.">
+  <link rel="stylesheet" href="css/pages/auth.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Shared header (Issue #6): same markup on every page -->
+  <header class="site-header">
+    <div class="pp-container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Peak and Path home">
+        <img src="assets/img/logo.svg" alt="" width="34" height="34">
+        <span>Peak and Path</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Open menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-menu" aria-label="Main navigation">
+        <ul class="site-nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planner.html">Planner</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="site-nav__auth" data-auth-area>
+          <a class="btn-pp btn-pp--ghost btn-pp--small" href="login.html">Log In</a>
+          <a class="btn-pp btn-pp--accent btn-pp--small" href="signup.html">Sign Up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="auth-page">
+    <div class="pp-container auth">
+      <!-- Side panel: decorative drawing (hidden from screen readers) and account benefits -->
+      <aside class="auth__art" aria-label="Why create an account">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <path d="M0 200 L110 110 L170 170 L260 70 L330 140 L400 100 L400 300 L0 300 Z" fill="#91a88a"/>
+          <path d="M260 70 L286 96 L274 94 L264 104 L254 93 L240 97 Z" fill="#f7f5ee"/>
+          <path d="M0 250 L100 215 L210 250 L300 205 L400 235 L400 300 L0 300 Z" fill="#3f6354"/>
+          <path d="M40 300 C 110 280, 160 240, 200 190 S 245 110, 260 74" fill="none" stroke="#d68a51" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 10"/>
+          <circle cx="260" cy="72" r="7" fill="#d68a51" stroke="#173b32" stroke-width="3"/>
+        </svg>
+        <ul class="auth__perks">
+          <li>Save favourite trails</li>
+          <li>Keep your hike plans</li>
+          <li>Write trail reviews</li>
+        </ul>
+      </aside>
+
+      <!-- Sign-up panel: the only h1 on the page -->
+      <section class="auth__panel" aria-labelledby="signup-title">
+        <h1 id="signup-title">Create your account</h1>
+        <p class="auth__sub">Already have one? <a href="login.html">Log in</a></p>
+
+        <!-- Shown by JavaScript (Issue #37) when the user is already logged in -->
+        <div id="already" hidden></div>
+
+        <!-- novalidate: validation messages will come from our JavaScript (Issue #37) -->
+        <form class="auth__form" id="signup-form" novalidate>
+          <div class="field">
+            <label for="s-name">Full name</label>
+            <input class="input" id="s-name" name="name" type="text" autocomplete="name" required aria-describedby="s-name-error">
+            <p class="field-error" id="s-name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="s-email">Email</label>
+            <input class="input" id="s-email" name="email" type="email" autocomplete="email" required aria-describedby="s-email-error">
+            <p class="field-error" id="s-email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="s-password">Password</label>
+            <div class="password-wrap">
+              <input class="input" id="s-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="s-password-rules s-password-error">
+              <!-- Show/hide toggle: aria-pressed tells screen readers if the password is visible -->
+              <button class="password-toggle" type="button" aria-label="Show password" aria-controls="s-password" aria-pressed="false">Show</button>
+            </div>
+            <!-- Strength bar: filled by JavaScript as the user types -->
+            <div class="strength" aria-hidden="true"><span class="strength__bar" id="strength-bar"></span></div>
+            <!-- Password rules: JavaScript marks each rule (data-rule) as met -->
+            <ul class="password-rules" id="s-password-rules" aria-live="polite">
+              <li data-rule="length">At least 8 characters</li>
+              <li data-rule="upper">An uppercase letter</li>
+              <li data-rule="number">A number</li>
+              <li data-rule="symbol">A symbol, e.g. ! ? #</li>
+            </ul>
+            <p class="field-error" id="s-password-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="s-confirm">Confirm password</label>
+            <input class="input" id="s-confirm" name="confirm" type="password" autocomplete="new-password" required aria-describedby="s-confirm-error">
+            <p class="field-error" id="s-confirm-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="s-level">Hiking experience</label>
+            <select class="select" id="s-level" name="level">
+              <option value="">Prefer not to say</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+
+          <label class="check-line"><input type="checkbox" id="s-terms" name="terms" required aria-describedby="s-terms-error"> I understand this is a student demo and my account is stored only in this browser.</label>
+          <p class="field-error" id="s-terms-error"></p>
+
+          <button class="btn-pp btn-pp--accent auth__submit" type="submit">Create account</button>
+          <div class="form-result" id="signup-result" role="alert"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Shared footer (Issue #6): same markup on every page -->
+  <footer class="site-footer">
+    <div class="pp-container site-footer__grid">
+      <div class="site-footer__about">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-light.svg" alt="" width="34" height="34">
+          <span>Peak and Path</span>
+        </a>
+        <p>Find your trail. Follow your path. Discover your next adventure in the mountains of Kosovo.</p>
+      </div>
+      <nav aria-labelledby="footer-explore">
+        <h2 id="footer-explore">Explore</h2>
+        <ul>
+          <li><a href="explore.html">All trails</a></li>
+          <li><a href="explore.html?difficulty=easy">Easy trails</a></li>
+          <li><a href="explore.html?region=Rugova">Rugova</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-plan">
+        <h2 id="footer-plan">Plan</h2>
+        <ul>
+          <li><a href="planner.html">Adventure Planner</a></li>
+          <li><a href="blog.html">Guides and stories</a></li>
+          <li><a href="about.html#safety">Mountain safety</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company">
+        <h2 id="footer-company">Peak and Path</h2>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="pp-container site-footer__bottom">
+      <p>© <span data-year>2026</span> Peak and Path · Student project, University of Prishtina, FIEK</p>
+      <p>Trail information is for planning only. Always check the weather before you go.</p>
+    </div>
+  </footer>
+
+  <!-- Same script order as the other pages; js/pages/signup.js comes in Issue #37 -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="data/trails.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages/signup.js"></script>
+</body>
+</html>
