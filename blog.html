@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173b32">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
   <title>Blog | Peak and Path</title>
   <meta name="description" content="Hiking guides, gear lists, routes and mountain safety for Kosovo, from the Peak and Path team.">
+  <link rel="stylesheet" href="css/pages/blog.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,7 +67,7 @@
           </div>
           <div class="field blog-search">
             <label for="blog-search" class="visually-hidden">Search articles</label>
-            <input class="input" id="blog-search" type="search" placeholder="Search articles">
+            <input class="input" id="blog-search" name="q" type="search" placeholder="Search articles">
           </div>
         </div>
       </div>
@@ -113,5 +120,14 @@
     </div>
   </footer>
 
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="data/trails.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="data/posts.js"></script>
+  <script src="js/pages/blog.js"></script>
 </body>
 </html>
