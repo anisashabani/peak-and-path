@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="css/components.css">
   <title>Explore trails | Peak and Path</title>
   <meta name="description" content="Explore hiking trails in Kosovo: our hand-picked trails and every hiking route mapped in OpenStreetMap. Filter by region, difficulty and length, and see them on a topographic map.">
+  <meta property="og:title" content="Explore trails | Peak and Path">
+  <meta property="og:description" content="Explore hiking trails in Kosovo: our hand-picked trails and every hiking route mapped in OpenStreetMap.">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/pages/explore.css">
 </head>
 <body>
@@ -87,7 +90,10 @@
         </div>
       </fieldset>
       <div class="field">
-        <label for="f-maxkm">Max length: <output id="f-maxkm-value" for="f-maxkm">any</output></label>
+       <div class="field__label-row">
+  <label for="f-maxkm">Max length:</label>
+  <output id="f-maxkm-value" for="f-maxkm">any</output>
+</div>
         <input class="range" id="f-maxkm" name="maxKm" type="range" min="2" max="25" step="1" value="25">
       </div>
       <div class="field">
@@ -105,12 +111,12 @@
 
     <div class="pp-container explore-layout">
       <!-- Results -->
-      <section class="results" id="results" aria-labelledby="results-title">
+      <section class="results" id="results" role="tabpanel" aria-labelledby="src-picks">
         <div class="results__bar">
           <h2 id="results-title" class="results__count" aria-live="polite">Loading trails…</h2>
           <button class="btn-pp btn-pp--ghost btn-pp--small map-toggle" id="map-toggle" type="button" aria-expanded="false" aria-controls="map-panel">Show map</button>
         </div>
-        <div id="api-status"></div>
+       <div id="api-status" role="status"></div>
         <div class="trail-grid" id="trail-list"></div>
         <div class="empty-state" id="empty-state" hidden>
           <h3>No trails found</h3>
