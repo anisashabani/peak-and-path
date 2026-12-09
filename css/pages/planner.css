@@ -21,13 +21,21 @@
   box-shadow: var(--shadow-sm);
 }
 
+/* Fields may shrink on very narrow screens instead of pushing the card out */
+.planner__form > *,
+.planner__form .input,
+.planner__form .select,
+.planner__form .textarea {
+  min-width: 0;
+}
+
 .planner__title {
   font-size: var(--fs-h3);
 }
 
 .planner__row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space);
 }
 
@@ -65,7 +73,7 @@
 /* ---------- Pace picker: radio buttons that look like one switch ---------- */
 .segmented {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 4px;
   border-radius: 999px;
   background: var(--color-tint);
@@ -172,7 +180,7 @@
 /* ---------- Facts grid ---------- */
 .plan-facts {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-sm);
   margin: var(--space-md) 0 0;
 }
@@ -270,7 +278,7 @@
 /* ---------- Packing list ---------- */
 .pack-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px var(--space);
   margin: 0;
   padding: 0;
@@ -306,7 +314,7 @@
 /* ---------- Saved plans (cards made by JavaScript) ---------- */
 .plan-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: var(--space);
   margin: 0;
   padding: 0;
@@ -345,7 +353,7 @@
 /* Tablet (768px): one column, the plan goes under the form */
 @media (max-width: 960px) {
   .planner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .plan-card {
@@ -362,7 +370,7 @@
 
   .planner__row,
   .pack-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .plan-facts dd {
