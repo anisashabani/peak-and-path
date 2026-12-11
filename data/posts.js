@@ -1,6 +1,6 @@
 /*
  * Peak and Path: blog posts (array of objects).
- * OWNER: A2. Written by the team for this project.
+ * Written by the team for this project.
  * body: array of paragraphs; a string starting with "## " becomes a subheading.
  */
 window.PP_POSTS = [
