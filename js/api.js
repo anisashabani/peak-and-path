@@ -1,7 +1,5 @@
 /*
  * Peak and Path: the trail API layer. Every page gets its data from here.
- * OWNER: A2
-
  *
  * Tri burime, të gjitha të kufizuara në Kosovë:
  *  1. Zgjedhjet e Peak and Path: 12 shtigjet tona të kontrolluara me dorë te data/trails.js (punon pa internet).
