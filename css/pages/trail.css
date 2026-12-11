@@ -482,3 +482,35 @@
 .not-found {
   text-align: center;
 }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .trail-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .weather__days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lightbox {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .lightbox__figure {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .lightbox__nav--prev { justify-self: start; }
+  .lightbox__nav--next { justify-self: end; }
+}
