@@ -1,0 +1,379 @@
+/* Adventure Planner page (planner.html) */
+
+/* ---------- Two columns: form on the left, plan on the right (Grid) ---------- */
+.planner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-lg);
+}
+
+/* ---------- Form ---------- */
+.planner__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Fields may shrink on very narrow screens instead of pushing the card out */
+.planner__form > *,
+.planner__form .input,
+.planner__form .select,
+.planner__form .textarea {
+  min-width: 0;
+}
+
+.planner__title {
+  font-size: var(--fs-h3);
+}
+
+.planner__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space);
+}
+
+.planner__form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.planner__check {
+  justify-content: flex-end;
+}
+
+.planner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.check-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.check-line input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+/* ---------- Pace picker: radio buttons that look like one switch ---------- */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--color-tint);
+}
+
+.segmented label {
+  position: relative;
+  cursor: pointer;
+}
+
+/* The real radio stays in the page for the keyboard, but is invisible */
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--color-muted);
+  transition: background-color 0.2s var(--ease), color 0.2s;
+}
+
+.segmented label:hover span {
+  color: var(--color-primary);
+}
+
+.segmented input:checked + span {
+  background: var(--color-primary);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.segmented input:focus-visible + span {
+  outline: 3px solid var(--color-accent-dark);
+  outline-offset: 2px;
+}
+
+/* ---------- Plan card (dark) ---------- */
+.plan-card {
+  position: sticky;
+  top: calc(var(--header-h) + 16px);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-primary);
+  color: var(--color-sage-tint);
+}
+
+.plan-card h2,
+.plan-card h3 {
+  color: var(--color-surface);
+}
+
+.plan-card h3 {
+  margin-top: var(--space-md);
+  font-size: 1.2rem;
+}
+
+.plan-card .eyebrow {
+  color: var(--color-secondary);
+}
+
+.plan-card :focus-visible {
+  outline-color: var(--color-accent);
+}
+
+.plan-card__empty {
+  padding-block: var(--space-xl);
+  text-align: center;
+}
+
+.plan-card__empty p {
+  margin-inline: auto;
+  max-width: 34ch;
+}
+
+.plan-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space);
+}
+
+/* The plan fades in when JavaScript shows it */
+#plan-output:not([hidden]) {
+  animation: plan-in 0.45s var(--ease);
+}
+
+@keyframes plan-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Facts grid ---------- */
+.plan-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 0;
+}
+
+.plan-facts div {
+  padding: var(--space-sm) var(--space);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-surface) 8%, transparent);
+}
+
+.plan-facts dt {
+  font-size: var(--fs-sm);
+}
+
+.plan-facts dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-surface);
+}
+
+/* ---------- Timeline (line and dots with pseudo-elements) ---------- */
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+}
+
+/* The vertical line */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: color-mix(in srgb, var(--color-surface) 25%, transparent);
+}
+
+.timeline li {
+  position: relative;
+  padding: 6px 0;
+}
+
+/* A dot for every stop */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 12px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-secondary);
+}
+
+.timeline li:first-child::before,
+.timeline li:last-child::before {
+  background: var(--color-accent);
+}
+
+/* JavaScript puts the time in <strong> */
+.timeline strong {
+  display: inline-block;
+  min-width: 4.5ch;
+  margin-right: 8px;
+  color: var(--color-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Weather (filled by JavaScript) ---------- */
+.weather-days {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.weather-day {
+  flex: 0 0 88px;
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-surface) 8%, transparent);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.weather-day.is-selected {
+  outline: 2px solid var(--color-accent);
+}
+
+/* ---------- Packing list ---------- */
+.pack-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pack-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.pack-list input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+}
+
+/* Packed items get crossed out */
+.pack-list input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.map--plan {
+  height: 220px;
+  margin-top: var(--space-md);
+  border-radius: var(--radius);
+}
+
+/* ---------- Saved plans (cards made by JavaScript) ---------- */
+.plan-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: var(--space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s, border-color 0.2s;
+}
+
+.saved-plan:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-secondary);
+  box-shadow: var(--shadow);
+}
+
+.saved-plan h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.saved-plan p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablet (768px): one column, the plan goes under the form */
+@media (max-width: 960px) {
+  .planner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plan-card {
+    position: static;
+  }
+}
+
+/* Phone (375px) */
+@media (max-width: 520px) {
+  .planner__form,
+  .plan-card {
+    padding: var(--space-md);
+  }
+
+  .planner__row,
+  .pack-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plan-facts dd {
+    font-size: 1.25rem;
+  }
+}

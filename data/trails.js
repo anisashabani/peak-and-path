@@ -1,6 +1,6 @@
 /*
  * Peak and Path: trail data (array of objects).
- * OWNER: A2. Used by js/api.js, never read directly from page scripts.
+ * Used by js/api.js, never read directly from page scripts.
  *
  * Peak heights come from public sources (Wikipedia, List of mountains in Kosovo).
  * Distance, elevation gain and duration are ESTIMATES for a typical route (marked "approx")
