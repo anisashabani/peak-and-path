@@ -1,0 +1,208 @@
+/* ---------- Head + source switch ---------- */
+.explore-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  padding-block: var(--space-lg) var(--space-md);
+}
+
+.explore-head h1 {
+  margin: 0 0 6px;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem);
+}
+
+.explore-head p {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--color-muted);
+}
+
+.source-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--color-tint);
+}
+
+.source-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.source-switch__btn[aria-selected="true"] {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.source-switch__count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-sage-tint);
+  font-size: 0.8rem;
+}
+
+/* ---------- Filter bar (Flexbox, wraps on small screens) ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space);
+  padding: var(--space) var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.filter-bar > .field {
+  flex: 1 1 150px;
+}
+
+.filter-bar__query {
+  flex: 2 1 220px !important;
+}
+
+.filter-bar__difficulty {
+  flex: 2 1 300px !important;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filter-bar.is-osm .filter-bar__region-disabled {
+  opacity: 0.5;
+}
+
+.toggle-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.toggle-chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle-chip input {
+  position: absolute;
+  opacity: 0;
+}
+
+.toggle-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.toggle-chip:hover span {
+  border-color: var(--color-primary);
+}
+
+.toggle-chip input:checked + span {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.toggle-chip input:focus-visible + span {
+  outline: 3px solid var(--color-accent-dark);
+  outline-offset: 2px;
+}
+
+.range {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--color-primary);
+}
+
+output {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+/* ---------- Split layout: results + sticky map (Grid) ---------- */
+.explore-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+}
+
+.explore-layout .trail-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+.map-panel {
+  position: sticky;
+  top: calc(var(--header-h) + 16px);
+}
+
+.map-panel .map {
+  height: calc(100vh - var(--header-h) - 48px);
+  min-height: 420px;
+}
+
+.results__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space);
+  margin-bottom: var(--space);
+}
+
+.results__count {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.map-toggle {
+  display: none;
+}
+
+#api-status:not(:empty) {
+  margin-bottom: var(--space);
+}
+
+.load-more {
+  display: flex;
+  margin: var(--space-md) auto 0;
+}
+
+/* Staggered entry (nth-child) */
+.trail-grid.is-entering .trail-card {
+  animation: card-in 0.45s var(--ease) both;
+}
+
+.trail-grid.is-entering .trail-card:nth-child(2) { animation-delay: 0.05s; }
+.trail-grid.is-entering .trail-card:nth-child(3) { animation-delay: 0.1s; }
+.trail-grid.is-entering .trail-card:nth-child(4) { animation-delay: 0.15s; }
+.trail-grid.is-entering .trail-card:nth-child(n + 5) { animation-delay: 0.2s; }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
