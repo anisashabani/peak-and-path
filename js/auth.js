@@ -2,32 +2,51 @@
    auth.js – Llogaritë: regjistrimi, hyrja dhe sesioni
    Peak and Path (Issue #29)
 
-   - Përdoruesit ruhen në localStorage ("pp_users").
+   - Përdoruesit ruhen në localStorage ("pp-users").
    - Fjalëkalimi nuk ruhet kurrë si tekst: ruhet vetëm
-     hash SHA-256 i (salt + fjalëkalimi), me Web Crypto.
+     hash SHA-256 i (salt + ":" + fjalëkalimi), me Web Crypto.
    - Sesioni ruhet në localStorage nëse "Keep me logged in"
      është zgjedhur, përndryshe në sessionStorage.
+   - Faqet e përdorin si window.PeakAuth, p.sh. PeakAuth.currentUser().
+   Ky është demo pa server: llogaritë ekzistojnë vetëm në këtë browser.
    ========================================================= */
 
-const Auth = (function () {
-  const USERS_KEY = 'pp_users';
-  const SESSION_KEY = 'pp_session';
-  const DATA_PREFIX = 'pp_data_';
+(function () {
+  'use strict';
 
-  /* ---------- Ndihmës për localStorage ---------- */
+  const USERS_KEY = 'pp-users';
+  const SESSION_KEY = 'pp-session';
 
-  // Lexon listën e përdoruesve (ose listë bosh nëse s'ka asgjë)
-  function getUsers() {
+  /* ---------- Ndihmës për storage ---------- */
+  // localStorage mund të jetë i bllokuar (p.sh. në modalitet privat), prandaj try/catch
+
+  function read(storage, key, fallback) {
     try {
-      return JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+      const raw = storage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
     } catch (err) {
-      return [];
+      return fallback;
     }
   }
 
-  function saveUsers(users) {
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  function write(storage, key, value) {
+    try {
+      storage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
+
+  function remove(key) {
+    try {
+      localStorage.removeItem(key);
+      sessionStorage.removeItem(key);
+    } catch (err) { /* s'kemi çka të bëjmë */ }
+  }
+
+  function getUsers() { return read(localStorage, USERS_KEY, []); }
+  function saveUsers(users) { return write(localStorage, USERS_KEY, users); }
 
   // Email-i krahasohet gjithmonë pa hapësira dhe me shkronja të vogla
   function normalizeEmail(email) {
@@ -46,170 +65,176 @@ const Auth = (function () {
   // Salt = 16 bajte të rastësishme, ndryshe për çdo përdorues
   function makeSalt() {
     const bytes = new Uint8Array(16);
-    crypto.getRandomValues(bytes);
-    return toHex(bytes);
+    window.crypto.getRandomValues(bytes);
+    return toHex(bytes.buffer);
   }
 
-  // SHA-256 i (salt + fjalëkalimi). Kthen Promise me hash-in si tekst.
-  async function hashPassword(password, salt) {
-    const data = new TextEncoder().encode(salt + password);
-    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-    return toHex(hashBuffer);
+  // SHA-256 i (salt + ":" + fjalëkalimi). Kthen Promise me hash-in si tekst.
+  function hashPassword(password, salt) {
+    const data = new TextEncoder().encode(salt + ':' + password);
+    return window.crypto.subtle.digest('SHA-256', data).then(toHex);
   }
 
-  /* ---------- Sesioni ---------- */
-
-  function readSession() {
-    const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
-    try {
-      return raw ? JSON.parse(raw) : null;
-    } catch (err) {
-      return null;
-    }
-  }
-
-  function startSession(userId, remember) {
-    const session = { userId: userId, startedAt: new Date().toISOString() };
-    // "Më mbaj të kyçur": localStorage mbetet edhe pasi mbyllet browser-i
-    const storage = remember ? localStorage : sessionStorage;
-    storage.setItem(SESSION_KEY, JSON.stringify(session));
-  }
-
-  // Kthen përdoruesin pa salt dhe hash, që faqet të mos i shohin kurrë
+  // Pjesa publike e përdoruesit: faqet nuk e shohin kurrë salt-in dhe hash-in
   function publicUser(user) {
+    if (!user) return null;
     return {
       id: user.id,
       name: user.name,
       email: user.email,
-      level: user.level,
+      hometown: user.hometown || '',
+      level: user.level || '',
       createdAt: user.createdAt
     };
   }
 
-  /* ---------- Funksionet publike ---------- */
+  /* ---------- Sesioni ---------- */
 
-  // Regjistrimi. Kthen Promise me { ok, message, user }
-  async function signUp(details) {
-    const name = String(details.name || '').trim();
-    const email = normalizeEmail(details.email);
-    const password = String(details.password || '');
+  // Sesioni ruan vetëm ID-në e përdoruesit
+  function sessionUserId() {
+    return read(sessionStorage, SESSION_KEY, null) || read(localStorage, SESSION_KEY, null);
+  }
 
-    if (!name || !email || !password) {
-      return { ok: false, message: 'Please fill in your name, email and password.' };
-    }
-    if (password.length < 8) {
-      return { ok: false, message: 'Your password needs at least 8 characters.' };
-    }
+  function startSession(userId, remember) {
+    remove(SESSION_KEY);
+    // "Më mbaj të kyçur": localStorage mbetet edhe pasi mbyllet browser-i
+    write(remember ? localStorage : sessionStorage, SESSION_KEY, userId);
+  }
 
+  function findById(id) {
+    return getUsers().find(function (u) { return u.id === id; }) || null;
+  }
+
+  /* ---------- Regjistrimi dhe hyrja ---------- */
+
+  // Kthen Promise me përdoruesin e ri, ose refuzon me Error që mund t'i shfaqet përdoruesit
+  function signUp(data) {
+    const email = normalizeEmail(data.email);
     const users = getUsers();
-    const exists = users.find(function (u) { return u.email === email; });
-    if (exists) {
-      return { ok: false, message: 'An account with this email already exists. Try logging in.' };
+    if (users.some(function (u) { return u.email === email; })) {
+      return Promise.reject(new Error('An account with this email already exists. Try logging in.'));
     }
 
     const salt = makeSalt();
-    const user = {
-      id: 'u' + Date.now(),
-      name: name,
-      email: email,
-      level: details.level || '', // '' = "Prefer not to say"
-      salt: salt,
-      hash: await hashPassword(password, salt),
-      createdAt: new Date().toISOString()
-    };
-
-    users.push(user);
-    saveUsers(users);
-    startSession(user.id, true);
-
-    return { ok: true, message: 'Welcome, ' + name + '! Your account is ready.', user: publicUser(user) };
+    return hashPassword(data.password, salt).then(function (hash) {
+      const user = {
+        id: 'u-' + Date.now().toString(36),
+        name: String(data.name || '').trim().replace(/\s+/g, ' '),
+        email: email,
+        level: data.level || '',   // '' = "Prefer not to say"
+        hometown: '',
+        salt: salt,
+        passwordHash: hash,
+        createdAt: new Date().toISOString()
+      };
+      users.push(user);
+      if (!saveUsers(users)) {
+        throw new Error('Your browser is blocking storage, so we can\'t create the account.');
+      }
+      startSession(user.id, true);
+      return publicUser(user);
+    });
   }
 
-  // Hyrja. Kthen Promise me { ok, message, user }
-  async function logIn(email, password, remember) {
+  // Kthen Promise me përdoruesin, ose refuzon me Error
+  function logIn(email, password, remember) {
     const user = getUsers().find(function (u) { return u.email === normalizeEmail(email); });
 
     // I njëjti mesazh për email ose fjalëkalim të gabuar,
     // që askush të mos mësojë cilat email-a janë të regjistruar
-    const wrong = { ok: false, message: 'Email or password is incorrect.' };
-    if (!user) return wrong;
+    const failure = new Error('Email or password is incorrect.');
+    if (!user) return Promise.reject(failure);
 
-    const hash = await hashPassword(String(password || ''), user.salt);
-    if (hash !== user.hash) return wrong;
-
-    startSession(user.id, Boolean(remember));
-    return { ok: true, message: 'Welcome back, ' + user.name + '!', user: publicUser(user) };
+    return hashPassword(password, user.salt).then(function (hash) {
+      if (hash !== user.passwordHash) throw failure;
+      startSession(user.id, remember);
+      return publicUser(user);
+    });
   }
 
   function logOut() {
-    localStorage.removeItem(SESSION_KEY);
-    sessionStorage.removeItem(SESSION_KEY);
+    remove(SESSION_KEY);
   }
 
   // Përdoruesi i kyçur tani, ose null
-  function getCurrentUser() {
-    const session = readSession();
-    if (!session) return null;
-    const user = getUsers().find(function (u) { return u.id === session.userId; });
-    return user ? publicUser(user) : null;
+  function currentUser() {
+    const id = sessionUserId();
+    return id ? publicUser(findById(id)) : null;
   }
 
-  function isLoggedIn() {
-    return getCurrentUser() !== null;
+  /* ---------- Profili ---------- */
+
+  // Ndryshon emrin, qytetin ose nivelin e përdoruesit të kyçur
+  function updateProfile(changes) {
+    const id = sessionUserId();
+    const users = getUsers();
+    const user = users.find(function (u) { return u.id === id; });
+    if (!user) return null;
+    ['name', 'hometown', 'level'].forEach(function (key) {
+      if (typeof changes[key] === 'string') user[key] = changes[key].trim();
+    });
+    saveUsers(users);
+    return publicUser(user);
+  }
+
+  // Fshin llogarinë dhe të dhënat e saj, pastaj e nxjerr përdoruesin
+  function deleteAccount() {
+    const id = sessionUserId();
+    saveUsers(getUsers().filter(function (u) { return u.id !== id; }));
+    ['favourites', 'plans', 'reviews'].forEach(function (name) { remove('pp-' + name + '-' + id); });
+    logOut();
   }
 
   // Për faqet e mbrojtura: nëse s'je i kyçur, të dërgon te login.html
   // dhe e mban mend faqen ku ishe (?next=...) që të kthehesh pas hyrjes
   function requireLogin() {
-    if (isLoggedIn()) return true;
-    const here = location.pathname.split('/').pop() || 'index.html';
-    location.href = 'login.html?next=' + encodeURIComponent(here + location.search);
+    if (currentUser()) return true;
+    const here = window.location.pathname.split('/').pop() + window.location.search;
+    window.location.href = 'login.html?next=' + encodeURIComponent(here);
     return false;
   }
 
-  /* ---------- Të dhënat e përdoruesit (preferencat, planet) ---------- */
+  /* ---------- Të dhënat e përdoruesit (të preferuarat, planet) ---------- */
+  // Çdo përdorues ka çelësin e vet, p.sh. "pp-plans-u-lq3x9"
 
-  function dataKey() {
-    const user = getCurrentUser();
-    return user ? DATA_PREFIX + user.id : null;
+  function userKey(name) {
+    const id = sessionUserId();
+    return id ? 'pp-' + name + '-' + id : null;
   }
 
   // getData('plans', []) -> planet e përdoruesit të kyçur
-  function getData(key, fallback) {
-    const storeKey = dataKey();
-    if (!storeKey) return fallback;
-    try {
-      const all = JSON.parse(localStorage.getItem(storeKey)) || {};
-      return key in all ? all[key] : fallback;
-    } catch (err) {
-      return fallback;
-    }
+  function getData(name, fallback) {
+    const key = userKey(name);
+    return key ? read(localStorage, key, fallback) : fallback;
   }
 
   // setData('plans', [...]) -> ruan vetëm për përdoruesin e kyçur
-  function setData(key, value) {
-    const storeKey = dataKey();
-    if (!storeKey) return false;
-    let all = {};
-    try {
-      all = JSON.parse(localStorage.getItem(storeKey)) || {};
-    } catch (err) {
-      all = {};
-    }
-    all[key] = value;
-    localStorage.setItem(storeKey, JSON.stringify(all));
-    return true;
+  function setData(name, value) {
+    const key = userKey(name);
+    return key ? write(localStorage, key, value) : false;
+  }
+
+  // Inicialet për avatarin: "Arta Krasniqi" -> "AK"
+  function initials(name) {
+    return String(name || '?')
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(function (word) { return word.charAt(0).toUpperCase(); })
+      .join('');
   }
 
   // Vetëm këto funksione janë të dukshme për faqet e tjera
-  return {
+  window.PeakAuth = {
     signUp: signUp,
     logIn: logIn,
     logOut: logOut,
-    getCurrentUser: getCurrentUser,
-    isLoggedIn: isLoggedIn,
+    currentUser: currentUser,
+    updateProfile: updateProfile,
+    deleteAccount: deleteAccount,
     requireLogin: requireLogin,
     getData: getData,
-    setData: setData
+    setData: setData,
+    initials: initials
   };
 })();
