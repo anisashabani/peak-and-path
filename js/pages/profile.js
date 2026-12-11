@@ -12,6 +12,11 @@ $(function () {
   const api = window.PeakApi;
   const ui = window.PeakUI; // nga js/ui.js; nëse s'ka, përdorim kartat tona të thjeshta
 
+  // Nëse js/api.js s'është ngarkuar ende, kthejmë null që faqja të mos rrëzohet
+  function findTrail(id) {
+    return api ? api.getTrailById(id) : Promise.resolve(null);
+  }
+
   // Nëse s'je i kyçur, requireLogin të dërgon te login.html?next=profile.html
   if (!auth.requireLogin()) return;
   let user = auth.currentUser();
@@ -98,7 +103,7 @@ $(function () {
 
     // Promise.all: kërkojmë të gjitha shtigjet njëherësh dhe presim sa të vijnë të gjitha
     Promise.all(favs.map(function (fav) {
-      return fav.source === 'osm' ? Promise.resolve(null) : api.getTrailById(fav.id);
+      return fav.source === 'osm' ? Promise.resolve(null) : findTrail(fav.id);
     }))
       .then(function (trails) {
         const cards = favs.map(function (fav, i) {
@@ -165,7 +170,7 @@ $(function () {
     $('#stat-plans').text(upcoming.length);
 
     // reduce: sa km janë planifikuar gjithsej (nëse plani e ka distancën)
-    Promise.all(upcoming.map(function (p) { return api.getTrailById(p.trailId); }))
+    Promise.all(upcoming.map(function (p) { return findTrail(p.trailId); }))
       .then(function (trails) {
         const km = trails.reduce(function (sum, t) { return sum + (t ? t.distanceKm : 0); }, 0);
         $('#stat-km').text(Math.round(km));
