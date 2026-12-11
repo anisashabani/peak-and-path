@@ -1,19 +1,25 @@
 /* =========================================================
    login.js – Faqja Log In (Issue #37)
    - Validim i formës, butoni Show/Hide për fjalëkalimin
-   - Hyrja me Auth.logIn (js/auth.js)
+   - Hyrja me PeakAuth.logIn (js/auth.js)
    - Ridrejtim i sigurt pas hyrjes (?next=...)
    Përdor jQuery.
    ========================================================= */
 
 $(function () {
+  const auth = window.PeakAuth;
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  // Ridrejtim i sigurt: lejojmë vetëm faqe të këtij sajti, p.sh. "planner.html?id=3".
+  // Ridrejtim i sigurt: lejojmë vetëm faqe të këtij sajti, p.sh. "trail.html?id=hajla".
   // Kështu "?next=https://faqe-e-keqe.com" nuk e dërgon përdoruesin jashtë sajtit.
   function safeNext() {
     const next = new URLSearchParams(location.search).get('next') || '';
-    return /^[\w-]+\.html([?#][^\s]*)?$/.test(next) ? next : 'index.html';
+    return /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(next) ? next : 'profile.html';
+  }
+
+  // Lidhja "Create a free account" e mban faqen ku duhet kthyer
+  if (new URLSearchParams(location.search).get('next')) {
+    $('#to-signup').attr('href', 'signup.html?next=' + encodeURIComponent(safeNext()));
   }
 
   function setError($field, errorId, message) {
@@ -40,7 +46,7 @@ $(function () {
   });
 
   /* ---------- Nëse je tashmë i kyçur ---------- */
-  const current = Auth.getCurrentUser();
+  const current = auth.currentUser();
   if (current) {
     $('#already')
       .prop('hidden', false)
@@ -51,13 +57,13 @@ $(function () {
       .find('strong').text(current.name);
 
     $('#logout-btn').on('click', function () {
-      Auth.logOut();
+      auth.logOut();
       $('#already').prop('hidden', true).empty();
     });
   }
 
   /* ---------- Dërgimi i formës ---------- */
-  $('#login-form').on('submit', async function (event) {
+  $('#login-form').on('submit', function (event) {
     event.preventDefault();
     const $email = $('#l-email');
     const $password = $('#l-password');
@@ -75,20 +81,21 @@ $(function () {
       return;
     }
 
-    const $submit = $(this).find('[type="submit"]').prop('disabled', true);
-    const result = await Auth.logIn(email, password, $('#l-remember').is(':checked'));
+    const $submit = $(this).find('[type="submit"]').prop('disabled', true).text('Logging in…');
 
-    if (!result.ok) {
-      showResult('error', result.message);
-      $submit.prop('disabled', false);
-      $password.val('').trigger('focus');
-      return;
-    }
-
-    // Mesazhi shfaqet për pak, pastaj kalojmë te faqja tjetër
-    showResult('success', result.message + ' Taking you there…');
-    setTimeout(function () {
-      location.href = safeNext();
-    }, 1200);
+    // logIn kthen Promise: then = sukses, catch = gabim
+    auth.logIn(email, password, $('#l-remember').is(':checked'))
+      .then(function (user) {
+        // Mesazhi shfaqet për pak, pastaj kalojmë te faqja tjetër
+        showResult('success', 'Welcome back, ' + user.name.split(' ')[0] + '! Taking you there…');
+        setTimeout(function () {
+          location.href = safeNext();
+        }, 1000);
+      })
+      .catch(function (error) {
+        showResult('error', error.message);
+        $submit.prop('disabled', false).text('Log in');
+        $password.val('').trigger('focus');
+      });
   });
 });

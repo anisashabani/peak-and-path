@@ -2,11 +2,12 @@
    signup.js – Faqja Sign Up (Issue #37)
    - Fuqia e fjalëkalimit live (shiriti + lista e rregullave)
    - Validim i formës, butoni Show/Hide
-   - Regjistrimi me Auth.signUp (js/auth.js)
+   - Regjistrimi me PeakAuth.signUp (js/auth.js)
    Përdor jQuery.
    ========================================================= */
 
 $(function () {
+  const auth = window.PeakAuth;
   const NAME_RE = /^[\p{L}' -]{2,60}$/u;
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -21,7 +22,7 @@ $(function () {
   // I njëjti ridrejtim i sigurt si te login.js
   function safeNext() {
     const next = new URLSearchParams(location.search).get('next') || '';
-    return /^[\w-]+\.html([?#][^\s]*)?$/.test(next) ? next : 'index.html';
+    return /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(next) ? next : 'profile.html';
   }
 
   function setError($field, errorId, message) {
@@ -76,12 +77,12 @@ $(function () {
   $password.on('input', updateStrength);
 
   /* ---------- Nëse je tashmë i kyçur ---------- */
-  const current = Auth.getCurrentUser();
+  const current = auth.currentUser();
   if (current) {
     $('#already')
       .prop('hidden', false)
       .addClass('form-result form-result--success')
-      .html('<p>You\'re already logged in as <strong></strong>. <a href="index.html">Go to the home page</a></p>')
+      .html('<p>You\'re already logged in as <strong></strong>. <a href="profile.html">Go to your profile</a></p>')
       .find('strong').text(current.name);
   }
 
@@ -113,31 +114,32 @@ $(function () {
     return checks.every(Boolean);
   }
 
-  $('#signup-form').on('submit', async function (event) {
+  $('#signup-form').on('submit', function (event) {
     event.preventDefault();
     if (!validate()) {
       $(this).find('[aria-invalid="true"]').first().trigger('focus');
       return;
     }
 
-    const $submit = $(this).find('[type="submit"]').prop('disabled', true);
-    const result = await Auth.signUp({
+    const $submit = $(this).find('[type="submit"]').prop('disabled', true).text('Creating account…');
+
+    // signUp kthen Promise: then = llogaria u krijua, catch = gabim (p.sh. email-i ekziston)
+    auth.signUp({
       name: $('#s-name').val(),
       email: $('#s-email').val(),
       password: $password.val(),
       level: $('#s-level').val()
-    });
-
-    if (!result.ok) {
-      showResult('error', result.message);
-      $submit.prop('disabled', false);
-      if (result.message.indexOf('email') !== -1) $('#s-email').trigger('focus');
-      return;
-    }
-
-    showResult('success', result.message + ' Taking you to the site…');
-    setTimeout(function () {
-      location.href = safeNext();
-    }, 1500);
+    })
+      .then(function (user) {
+        showResult('success', 'Welcome, ' + user.name.split(' ')[0] + '! Your account is ready. Taking you to your profile…');
+        setTimeout(function () {
+          location.href = safeNext();
+        }, 1200);
+      })
+      .catch(function (error) {
+        showResult('error', error.message);
+        $submit.prop('disabled', false).text('Create account');
+        if (error.message.indexOf('email') !== -1) $('#s-email').trigger('focus');
+      });
   });
 });

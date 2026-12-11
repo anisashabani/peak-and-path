@@ -7,6 +7,9 @@
    ========================================================= */
 
 $(function () {
+  const api = window.PeakApi;
+  const user = window.PeakAuth ? window.PeakAuth.currentUser() : null;
+
   /* ---------- Rregullat (regex) ---------- */
   const NAME_RE = /^[\p{L}' -]{2,60}$/u;          // shkronja (edhe ë, ç), apostrof, hapësirë, vizë
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // diçka@diçka.domain
@@ -51,6 +54,14 @@ $(function () {
   }
   $message.on('input', updateCount);
 
+  // Nëse përdoruesi është i kyçur, emri dhe email-i plotësohen vetë
+  function fillUser() {
+    if (!user) return;
+    $('#c-name').val(user.name);
+    $('#c-email').val(user.email);
+  }
+  fillUser();
+
   function validateContact() {
     const name = $('#c-name').val().trim();
     const email = $('#c-email').val().trim();
@@ -93,6 +104,7 @@ $(function () {
 
     this.reset();
     updateCount();
+    fillUser();
   });
 
   /* =========================================================
@@ -103,20 +115,17 @@ $(function () {
   const $date = $('#r-date');
   let trails = [];
 
-  // Shtigjet merren vetëm nga js/api.js (getTrails kthen Promise)
+  // Shtigjet merren vetëm nga js/api.js (PeakApi.getTrails kthen Promise)
   function loadTrails() {
-    if (typeof getTrails !== 'function') {
+    if (!api) {
       $trail.prop('disabled', true).find('option').first().text('Trails are not available right now');
       return;
     }
-    getTrails()
+    api.getTrails({ sort: 'name' })
       .then(function (list) {
         trails = list;
-        // map: çdo shteg bëhet një <option>; sort sipas emrit
-        const options = list
-          .slice()
-          .sort(function (a, b) { return a.name.localeCompare(b.name); })
-          .map(function (t) { return $('<option>').val(t.id).text(t.name + ' (' + t.region + ')'); });
+        // map: çdo shteg bëhet një <option>
+        const options = list.map(function (t) { return $('<option>').val(t.id).text(t.name + ' (' + t.region + ')'); });
         $trail.append(options);
       })
       .catch(function () {
