@@ -1,6 +1,5 @@
 /*
  * Peak and Path: shared UI helpers (trail cards, difficulty badges, formatting).
- * OWNER: A3. Used by Home, Explore, Trail details, Planner and Profile.
  */
 (function () {
   "use strict";
