@@ -1,6 +1,5 @@
 /*
  * Peak and Path: shared behaviour for every page.
- * OWNER: A1 (Lead). Mobile menu, active link, logged-in header, keyboard support, footer year.
  */
 $(function () {
   "use strict";
