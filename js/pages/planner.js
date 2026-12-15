@@ -6,6 +6,7 @@
    - Uji për grupin dhe lista e gjërave me Set
    - Validimi i formës
    - Ruajtja, hapja dhe fshirja e planeve (PeakAuth.getData / setData)
+   - Rrugët nga OpenStreetMap (planner.html?trail=osm-123)
    Përdor jQuery.
    ========================================================= */
 
@@ -77,6 +78,56 @@ $(function () {
   // Kalendari lejon vetëm datat nga sot deri pas 6 muajsh
   $date.attr({ min: isoDate(today()), max: isoDate(lastAllowedDate()) });
 
+  /* ---------- Rrugët nga OpenStreetMap ---------- */
+
+  function addOption(t) {
+    $('<option>').val(t.id)
+      .text(t.name + ' · ' + ui.difficultyLabel(t.difficulty) + ' · ' + t.distanceKm + ' km')
+      .appendTo($trail);
+  }
+
+  // Rruga OSM s'ka kohë dhe ngjitje, prandaj i llogarisim nga profili i lartësisë
+  function toPlannerTrail(route) {
+    const points = (route.segments || []).reduce(function (all, seg) { return all.concat(seg); }, []);
+    return api.getElevationProfile(points)
+      .catch(function () { return null; }) // pa profil, koha llogaritet vetëm nga gjatësia
+      .then(function (profile) {
+        return {
+          id: route.id,
+          name: route.name,
+          difficulty: route.difficulty,
+          distanceKm: route.distanceKm,
+          elevationGainM: profile ? profile.gainM : null,
+          maxAltitudeM: profile ? profile.maxM : 0,
+          durationMin: api.estimateMinutes(route.distanceKm, profile ? profile.gainM : 0),
+          type: route.roundtrip ? 'loop' : 'point-to-point',
+          municipality: '',
+          gear: [],
+          start: route.start
+        };
+      });
+  }
+
+  // Kthen shtegun nga lista; rrugën OSM e merr nga API-ja dhe e shton në listë
+  function ensureTrail(id) {
+    const known = trails.find(function (t) { return t.id === id; });
+    if (known) return Promise.resolve(known);
+    if (!/^osm-\d+$/.test(id || '')) return Promise.reject(new Error("We couldn't find that trail. Please choose one from the list."));
+
+    return api.getAnyTrail(id)
+      .then(function (route) {
+        if (!route) throw new Error("We couldn't find that route on OpenStreetMap. Please choose a trail from the list.");
+        return toPlannerTrail(route);
+      })
+      .then(function (trail) {
+        if (!trails.some(function (t) { return t.id === trail.id; })) {
+          trails.push(trail);
+          addOption(trail);
+        }
+        return trail;
+      });
+  }
+
   /* ---------- Llogaritja e planit ---------- */
 
   function selectedPace() {
@@ -114,7 +165,7 @@ $(function () {
   function timelineSteps(plan) {
     const t = plan.trail;
     const total = plan.finishMin - plan.startMin;
-    const steps = [{ at: plan.startMin, text: 'Start at the trailhead (' + t.municipality + ')' }];
+    const steps = [{ at: plan.startMin, text: 'Start at the trailhead' + (t.municipality ? ' (' + t.municipality + ')' : '') }];
 
     if (t.type === 'out-and-back') {
       steps.push({ at: plan.startMin + total * 0.5, text: 'Highest point, ' + ui.formatMeters(t.maxAltitudeM) + '. Turn back here.' });
@@ -125,7 +176,7 @@ $(function () {
       // Pushimi i parë pas orës së parë të ecjes
       steps.splice(1, 0, { at: plan.startMin + 60, text: 'First break (10 min)' });
     }
-    steps.push({ at: plan.finishMin, text: 'Back at the trailhead' });
+    steps.push({ at: plan.finishMin, text: t.type === 'point-to-point' ? 'End of the trail' : 'Back at the trailhead' });
     return steps;
   }
 
@@ -185,7 +236,7 @@ $(function () {
     $('#fact-moving').text(ui.formatDuration(plan.moving) + (plan.breakMin ? ' + ' + ui.formatDuration(plan.breakMin) + ' breaks' : ''));
     $('#fact-finish').text(plan.finishMin === null ? '–' : toClock(plan.finishMin));
     $('#fact-water').text(plan.water + ' L');
-    $('#fact-distance').text(trail.distanceKm + ' km · ' + ui.formatMeters(trail.elevationGainM) + ' up');
+    $('#fact-distance').text(trail.distanceKm + ' km' + (trail.elevationGainM === null ? '' : ' · ' + ui.formatMeters(trail.elevationGainM) + ' up'));
 
     renderTimeline(plan);
     renderWeather(plan);
@@ -312,7 +363,22 @@ $(function () {
   }
 
   function showResult(type, html) {
-    $result.removeClass('form-result--success form-result--error').addClass('form-result--' + type).html(html);
+    $result.removeClass('form-result--success form-result--error').addClass(type ? 'form-result--' + type : '').html(html);
+  }
+
+  // E zgjedh shtegun në formë; për rrugët OSM tregon që po ngarkohet
+  function selectTrail(id, message) {
+    const before = $trail.val();
+    if (!trails.some(function (t) { return t.id === id; })) showResult('', 'Loading the route…');
+    return ensureTrail(id)
+      .then(function (trail) {
+        if ($trail.val() !== before) { showResult('', ''); return; } // ndërkohë u zgjodh shteg tjetër
+        $trail.val(trail.id);
+        setError($trail, '');
+        renderPlan();
+        showResult(message ? 'success' : '', message || '');
+      })
+      .catch(function (error) { showResult('error', ui.escapeHtml(error.message)); });
   }
 
   /* ---------- Planet e ruajtura ---------- */
@@ -353,15 +419,13 @@ $(function () {
     const id = String($(this).data('open'));
     const plan = savedPlans().find(function (p) { return p.id === id; });
     if (!plan) return;
-    $trail.val(plan.trailId);
     $date.val(plan.date);
     $start.val(plan.start);
     $people.val(plan.people);
     $breaks.prop('checked', plan.breaks !== false);
     $notes.val(plan.notes || '');
     $form.find('input[name="pace"][value="' + plan.pace + '"]').prop('checked', true);
-    renderPlan();
-    showResult('success', 'Plan opened. Change anything and save it again as a new plan.');
+    selectTrail(plan.trailId, 'Plan opened. Change anything and save it again as a new plan.');
     $form[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
     $trail.trigger('focus');
   });
@@ -438,17 +502,12 @@ $(function () {
   api.getTrails({ sort: 'name' })
     .then(function (list) {
       trails = list;
-      $trail.append(list.map(function (t) {
-        return $('<option>').val(t.id).text(t.name + ' · ' + ui.difficultyLabel(t.difficulty) + ' · ' + t.distanceKm + ' km');
-      }));
+      list.forEach(addOption);
 
       // planner.html?trail=gjeravica e zgjedh shtegun direkt (p.sh. nga faqja e shtegut)
       const params = new URLSearchParams(window.location.search);
       const wanted = params.get('trail') || params.get('id');
-      if (wanted && trails.some(function (t) { return t.id === wanted; })) {
-        $trail.val(wanted);
-        renderPlan();
-      }
+      if (wanted) selectTrail(wanted);
     })
     .catch(function () {
       $trail.prop('disabled', true).find('option').first().text('Trails could not be loaded');
