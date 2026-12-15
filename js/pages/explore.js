@@ -118,6 +118,10 @@ $(function () {
     $status.html('<div class="notice' + (kind === "warn" ? " notice--warn" : "") + '">' + html + "</div>");
   }
 
+  function showOsmNote() {
+    showStatus("<p>Live data from OpenStreetMap. Routes are mapped by volunteers, so details vary. Difficulty is shown only where the map has it.</p>");
+  }
+
   function search() {
     const f = readFilters();
     const id = ++requestId; // every new search makes older answers outdated
@@ -146,6 +150,7 @@ $(function () {
     // OpenStreetMap: load once, then filter in the browser
     if (osmRoutes) {
       $list.attr("aria-busy", "false");
+      showOsmNote(); // picks clears the status, so show it again after switching back
       render(filterOsm(osmRoutes, f), "route");
       return;
     }
@@ -161,11 +166,8 @@ $(function () {
         osmLoading = false;
         osmRoutes = routes;
         $("#count-osm").text(routes.length);
-        // Show the message only if the user is still on the OSM tab
-        if (source === "osm") {
-          showStatus("<p>Live data from OpenStreetMap. Routes are mapped by volunteers, so details vary. Difficulty is shown only where the map has it.</p>");
-          search();
-        }
+        // Show the routes only if the user is still on the OSM tab
+        if (source === "osm") search();
       },
       function (error) {
         osmLoading = false;
