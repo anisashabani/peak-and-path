@@ -1,11 +1,5 @@
-import Layout from "./components/Layout.jsx";
-import TrailsPage from "./pages/TrailsPage.jsx";
-import trails from "./data/trails.js";
+// Komponenti kryesor. Layout dhe TrailsPage lidhen te #42 dhe #44.
 
 export default function App() {
-  return (
-    <Layout>
-      <TrailsPage trails={trails} />
-    </Layout>
-  );
+  return <h1>Explore trails in Kosovo</h1>;
 }
