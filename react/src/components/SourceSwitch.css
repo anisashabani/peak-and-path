@@ -1,0 +1,38 @@
+.source-switch {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Bootstrap i bashkon butonat; këtu i ndajmë si dy pilula */
+.source-switch .source-switch__btn {
+  border-radius: 999px !important;
+  margin-left: 0 !important;
+  gap: 8px;
+}
+
+.source-switch__count {
+  min-width: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--pp-tint);
+  color: var(--pp-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.btn-check:checked + .source-switch__btn .source-switch__count {
+  background: var(--pp-accent);
+}
+
+@media (max-width: 575px) {
+  .source-switch {
+    width: 100%;
+  }
+
+  .source-switch .source-switch__btn {
+    flex: 1;
+    padding-inline: 10px;
+    font-size: 0.9rem;
+  }
+}
