@@ -6,7 +6,7 @@
 
 A hiking and trail discovery website built only for Kosovo. Every route, every map tile and every search stays inside Kosovo's borders.
 
-`HTML5` · `CSS3` · `JavaScript (ES6+)` · `jQuery` · `Bootstrap 5` · `Leaflet + OpenStreetMap` · `React` (separate module)
+`HTML5` · `CSS3` · `JavaScript (ES6+)` · `jQuery` · `Leaflet + OpenStreetMap` · `React` (separate module)
 
 [Kanban board](https://github.com/users/anisashabani/projects/9) · [Pull requests](../../pulls) · [React version](react/)
 
@@ -72,7 +72,7 @@ The course asks for 1 main page and 4 functional pages. Home is the main page an
 | Layer | Tools |
 |---|---|
 | Structure | Semantic HTML5 (`header`, `nav`, `main`, `section`, `article`, `footer`) |
-| Styling | CSS3 with custom properties, Flexbox, Grid, media queries, transitions, transforms and keyframes; Bootstrap 5 for utilities and form components |
+| Styling | CSS3 with custom properties, Flexbox, Grid, media queries, transitions, transforms and keyframes. No CSS framework on the main site |
 | Behaviour | Vanilla JavaScript (ES6+) with `map`, `filter`, `reduce`, `find`, `setTimeout`, dates and strings; jQuery for DOM effects |
 | Data | `data/trails.js` and `data/posts.js`, plus the free Overpass (OpenStreetMap) and Open-Meteo APIs, no API keys needed |
 | Map | Leaflet with OpenStreetMap tiles, locked to Kosovo |
