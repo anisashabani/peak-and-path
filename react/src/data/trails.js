@@ -1,10 +1,7 @@
-// Kopje e ../data/trails.js si ES module (të njëjtat të dhëna në anglisht si faqja klasike). Fotot ngarkohen nga public/img.
 /*
- * Peak and Path: të dhënat e shtigjeve (varg objektesh).
- *
- * Lartësitë e majave vijnë nga burime publike (Wikipedia, List of mountains in Kosovo).
- * Distanca, ngritja dhe kohëzgjatja janë VLERËSIME për një rrugë tipike (shënuar "approx")
- * dhe koordinatat e fillimit janë afërsisht ato të pikës së nisjes. Verifikoji para prezantimit final.
+ * Të dhënat e 12 shtigjeve në Kosovë.
+ * Lartësitë e majave janë nga Wikipedia. Distanca, ngritja dhe koha janë
+ * vlerësime për rrugën e zakonshme (të shënuara me "approx").
  *
  * difficulty: "easy" | "moderate" | "hard" | "expert"
  * type: "loop" | "out-and-back" | "point-to-point"
@@ -21,7 +18,7 @@ const trails = [
     maxAltitudeM: 2656,
     durationMin: 480, // approx
     type: "out-and-back",
-    season: "June – September",
+    season: "June - September",
     start: { lat: 42.505, lng: 20.205 }, // approx. trailhead above Jasiq village
     summit: { lat: 42.5336, lng: 20.14 },
     featured: true,
@@ -42,7 +39,7 @@ const trails = [
     maxAltitudeM: 2403,
     durationMin: 420, // approx
     type: "out-and-back",
-    season: "June – October",
+    season: "June - October",
     start: { lat: 42.735, lng: 20.205 }, // approx. near Pepaj village
     summit: { lat: 42.7733, lng: 20.2725 },
     featured: true,
@@ -63,7 +60,7 @@ const trails = [
     maxAltitudeM: 1050, // approx
     durationMin: 180, // approx
     type: "out-and-back",
-    season: "April – November",
+    season: "April - November",
     start: { lat: 42.665, lng: 20.255 }, // approx. gorge entrance west of Peja
     featured: true,
     description:
@@ -83,7 +80,7 @@ const trails = [
     maxAltitudeM: 520, // approx
     durationMin: 120, // approx
     type: "loop",
-    season: "April – October",
+    season: "April - October",
     start: { lat: 42.523, lng: 20.585 }, // approx
     featured: true,
     description:
@@ -123,7 +120,7 @@ const trails = [
     maxAltitudeM: 1986,
     durationMin: 360, // approx
     type: "out-and-back",
-    season: "May – October",
+    season: "May - October",
     start: { lat: 42.235, lng: 20.585 }, // approx
     summit: { lat: 42.2125, lng: 20.53 },
     featured: false,
@@ -144,7 +141,7 @@ const trails = [
     maxAltitudeM: 2498,
     durationMin: 480, // approx
     type: "out-and-back",
-    season: "June – September",
+    season: "June - September",
     start: { lat: 42.235, lng: 21.125 }, // approx
     summit: { lat: 42.2, lng: 21.105 },
     featured: false,
@@ -165,7 +162,7 @@ const trails = [
     maxAltitudeM: 2533,
     durationMin: 600, // approx
     type: "out-and-back",
-    season: "July – September",
+    season: "July - September",
     start: { lat: 42.555, lng: 20.215 }, // approx. Deçan gorge
     summit: { lat: 42.6142, lng: 20.1017 },
     featured: false,
@@ -186,7 +183,7 @@ const trails = [
     maxAltitudeM: 2393,
     durationMin: 450, // approx
     type: "out-and-back",
-    season: "June – September",
+    season: "June - September",
     start: { lat: 42.085, lng: 20.62 }, // approx
     summit: { lat: 42.0817, lng: 20.5625 },
     featured: false,
@@ -227,7 +224,7 @@ const trails = [
     maxAltitudeM: 720, // approx
     durationMin: 180, // approx
     type: "loop",
-    season: "April – November",
+    season: "April - November",
     start: { lat: 42.84, lng: 21.31 }, // approx
     featured: false,
     description:
@@ -247,7 +244,7 @@ const trails = [
     maxAltitudeM: 900, // approx
     durationMin: 210, // approx
     type: "point-to-point",
-    season: "April – October",
+    season: "April - October",
     start: { lat: 42.23, lng: 21.255 }, // approx
     featured: false,
     description:
