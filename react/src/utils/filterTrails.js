@@ -19,7 +19,7 @@ const SORTERS = {
   difficulty: (a, b) => DIFFICULTY_ORDER.indexOf(a.difficulty) - DIFFICULTY_ORDER.indexOf(b.difficulty)
 };
 
-// "Deçan" bëhet "decan", që kërkimi të mos varet nga shkronjat ç, ë dhe të mëdhatë
+// "Deçan" bëhet "decan", që kërkimi të mos varet nga shkronjat ç, ë dhe shkronjat e mëdha
 function normalize(text) {
   return String(text || "")
     .normalize("NFD")
@@ -86,7 +86,9 @@ export function getRegions(trails) {
 }
 
 // 480 -> "8 h", 75 -> "1 h 15 min", 40 -> "40 min"
+// Rrugët OSM nuk kanë kohë, prandaj për to kthehet "–"
 export function formatDuration(minutes) {
+  if (!Number.isFinite(minutes)) return "–";
   const h = Math.floor(minutes / 60);
   const m = Math.round(minutes % 60);
   if (!h) return `${m} min`;
