@@ -81,6 +81,7 @@ h3 {
   --bs-btn-hover-bg: var(--pp-primary-dark);
   --bs-btn-hover-border-color: var(--pp-primary-dark);
   --bs-btn-active-bg: var(--pp-primary-dark);
+  --bs-btn-focus-shadow-rgb: 23, 59, 50;
 }
 
 .btn-outline-primary {
@@ -89,6 +90,7 @@ h3 {
   --bs-btn-hover-bg: var(--pp-primary);
   --bs-btn-hover-border-color: var(--pp-primary);
   --bs-btn-active-bg: var(--pp-primary-dark);
+  --bs-btn-focus-shadow-rgb: 23, 59, 50;
   border-width: 2px;
 }
 
@@ -102,6 +104,7 @@ h3 {
   --bs-btn-hover-color: var(--pp-ink);
   --bs-btn-active-bg: var(--pp-accent-dark);
   --bs-btn-active-color: var(--pp-ink);
+  --bs-btn-focus-shadow-rgb: 214, 138, 81;
 }
 
 /* Fushat e formave */
