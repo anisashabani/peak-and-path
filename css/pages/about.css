@@ -257,7 +257,7 @@
   }
 }
 
-/* Bootstrap colours <code> pink (#e83e8c, 3.8:1, too low) and shrinks it to 12px. Keep it readable. */
+/* <code> in the page text: our green, close to the text size */
 #main code {
   color: var(--color-primary);
   font-size: 0.95em;

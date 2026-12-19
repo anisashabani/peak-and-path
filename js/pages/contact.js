@@ -1,5 +1,6 @@
 /* =========================================================
    contact.js – Faqja Contact (Issue #37)
+   - Skedat: kalimi mes dy formave, me klikim dhe me shigjeta
    - Forma "Send a message": validim me regex + numëruesi i shkronjave
    - Forma "Report a trail issue": shtigjet nga js/api.js,
      validim i datës, skedarit dhe telefonit, përmbledhja e raportit
@@ -9,6 +10,38 @@
 $(function () {
   const api = window.PeakApi;
   const user = window.PeakAuth ? window.PeakAuth.currentUser() : null;
+
+  /* ---------- Skedat ---------- */
+  const $tabs = $('#contact-tabs [role="tab"]');
+
+  function openTab($tab) {
+    $tabs.each(function () {
+      const selected = this === $tab[0];
+      $(this).attr({ 'aria-selected': String(selected), tabindex: selected ? null : '-1' });
+      $('#' + $(this).attr('aria-controls')).prop('hidden', !selected).toggleClass('is-entering', selected);
+    });
+  }
+
+  $tabs.on('click', function () {
+    openTab($(this));
+  });
+
+  // Shigjetat majtas/djathtas kalojnë te skeda tjetër (si te radio butonat)
+  $tabs.on('keydown', function (event) {
+    const index = $tabs.index(this);
+    let next = null;
+    if (event.key === 'ArrowRight') next = (index + 1) % $tabs.length;
+    if (event.key === 'ArrowLeft') next = (index - 1 + $tabs.length) % $tabs.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = $tabs.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    openTab($tabs.eq(next));
+    $tabs.eq(next).trigger('focus');
+  });
+
+  // contact.html#report hap direkt formën e raportit
+  if (window.location.hash === '#report') openTab($('#tab-report'));
 
   /* ---------- Rregullat (regex) ---------- */
   const NAME_RE = /^[\p{L}' -]{2,60}$/u;          // shkronja (edhe ë, ç), apostrof, hapësirë, vizë
