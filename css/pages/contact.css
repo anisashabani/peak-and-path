@@ -10,7 +10,7 @@
   padding-bottom: var(--space-xl);
 }
 
-/* ---------- Tabs (restyled Bootstrap nav-tabs) ---------- */
+/* ---------- Tabs ---------- */
 .pp-tabs {
   display: flex;
   gap: 6px;
@@ -20,39 +20,48 @@
   border: 0;
   border-radius: 999px;
   background: var(--color-tint);
-  list-style: none;
 }
 
-.pp-tabs .nav-item {
+.pp-tabs__tab {
   flex: 1;
-}
-
-.pp-tabs .nav-link {
-  width: 100%;
   min-height: 44px;
   padding: 10px 18px;
   border: 0;
   border-radius: 999px;
   background: transparent;
   color: var(--color-muted);
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
   transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease);
 }
 
-.pp-tabs .nav-link:hover {
+.pp-tabs__tab:hover {
   color: var(--color-primary);
   background: rgba(255, 255, 255, 0.6);
 }
 
-.pp-tabs .nav-link.active {
+.pp-tabs__tab[aria-selected="true"] {
   background: var(--color-primary);
   color: #fff;
   box-shadow: var(--shadow-sm);
 }
 
-.pp-tabs .nav-link:focus-visible {
+.pp-tabs__tab:focus-visible {
   outline: 3px solid var(--color-accent-dark);
   outline-offset: 2px;
+}
+
+/* The panel that opens fades in */
+.form-card.is-entering {
+  animation: panel-in 0.25s var(--ease);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 /* ---------- Form card ---------- */
@@ -247,7 +256,7 @@
     grid-template-columns: 1fr;
   }
 
-  .pp-tabs .nav-link {
+  .pp-tabs__tab {
     padding-inline: 10px;
     font-size: var(--fs-sm);
   }

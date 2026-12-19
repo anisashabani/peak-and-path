@@ -20,7 +20,7 @@ Inside a phase, start with the Issues the others depend on (see "Varet nga" in e
 
 ## Hard constraints (graded)
 
-- **Main site = plain HTML5 + CSS3 + vanilla JS + jQuery + Bootstrap 5.** No React, Vue, TypeScript, bundlers or build steps in the main site. It must open with Live Server.
+- **Main site = plain HTML5 + CSS3 + vanilla JS + jQuery.** No Bootstrap or other CSS framework (the mentors confirmed that only the React page may use one). No React, Vue, TypeScript, bundlers or build steps in the main site. It must open with Live Server.
 - **React lives only in `react/`** (Vite + React + React-Bootstrap) and rebuilds the Explore page.
 - Main page + at least 4 functional pages. Every page uses:
   - semantic tags (`header`, `nav`, `main`, `section`, `article`, `footer`)
@@ -28,7 +28,7 @@ Inside a phase, start with the Issues the others depend on (see "Varet nga" in e
   - `<title>`, `meta description` and `alt` on every image
   - a `label` for every form field
   - keyboard access and visible `:focus-visible` states
-- Every page has its own CSS Grid or Flexbox layout and at least one transition, transform or keyframe animation. Bootstrap is for utilities and form components only.
+- Every page has its own CSS Grid or Flexbox layout and at least one transition, transform or keyframe animation.
 - JS uses `map`, `filter`, `reduce`, `find`, callbacks, `setTimeout`, dates, strings, DOM manipulation and form validation. jQuery is used on at least 4 pages.
 - Works in Chrome and Firefox, at 375px, 768px and 1280px.
 
