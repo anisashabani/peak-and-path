@@ -39,7 +39,7 @@ function getStats(trail) {
 export default function TrailCard({ trail }) {
   const isOsm = trail.source === "osm";
   // React jeton te react/, faqja e detajeve është një dosje më lart
-  const url = `../trail.html?id=${encodeURIComponent(trail.id)}`;
+  const url = `../../trail.html?id=${encodeURIComponent(trail.id)}`;
   const image = isOsm ? OSM_IMAGE : trail.images[0];
   const time = isOsm ? trail.network : formatDuration(trail.durationMin);
 

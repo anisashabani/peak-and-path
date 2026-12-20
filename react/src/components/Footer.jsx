@@ -8,24 +8,24 @@ const GROUPS = [
   {
     title: "Explore",
     links: [
-      { label: "All trails", href: "../explore.html" },
-      { label: "Easy trails", href: "../explore.html?difficulty=easy" },
-      { label: "Rugova", href: "../explore.html?region=Rugova" }
+      { label: "All trails", href: "../../explore.html" },
+      { label: "Easy trails", href: "../../explore.html?difficulty=easy" },
+      { label: "Rugova", href: "../../explore.html?region=Rugova" }
     ]
   },
   {
     title: "Plan",
     links: [
-      { label: "Adventure Planner", href: "../planner.html" },
-      { label: "Guides and stories", href: "../blog.html" },
-      { label: "Mountain safety", href: "../about.html#safety" }
+      { label: "Adventure Planner", href: "../../planner.html" },
+      { label: "Guides and stories", href: "../../blog.html" },
+      { label: "Mountain safety", href: "../../about.html#safety" }
     ]
   },
   {
     title: "Peak and Path",
     links: [
-      { label: "About Us", href: "../about.html" },
-      { label: "Contact Us", href: "../contact.html" },
+      { label: "About Us", href: "../../about.html" },
+      { label: "Contact Us", href: "../../contact.html" },
       { label: "Map data © OpenStreetMap", href: "https://www.openstreetmap.org/copyright" }
     ]
   }
@@ -39,7 +39,7 @@ export default function Footer() {
       <Container>
         <Row className="g-4 site-footer__grid">
           <Col xs={12} lg={6}>
-            <a className="site-footer__brand" href="../index.html">
+            <a className="site-footer__brand" href="../../index.html">
               <img src="./img/logo-light.svg" alt="" width="34" height="34" />
               <span>Peak and Path</span>
             </a>
