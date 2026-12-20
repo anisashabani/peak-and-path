@@ -1,7 +1,8 @@
 import { Badge } from "react-bootstrap";
 import "./DifficultyBadge.css";
 
-const LEVELS = {
+// Eksportohet sepse TrailFilters i merr emrat e niveleve prej këtu
+export const DIFFICULTY = {
   easy: { label: "Easy", icon: "▲" },
   moderate: { label: "Moderate", icon: "▲▲" },
   hard: { label: "Hard", icon: "▲▲▲" },
@@ -9,7 +10,7 @@ const LEVELS = {
 };
 
 export default function DifficultyBadge({ difficulty }) {
-  const level = LEVELS[difficulty];
+  const level = DIFFICULTY[difficulty];
 
   if (!level) {
     return (
