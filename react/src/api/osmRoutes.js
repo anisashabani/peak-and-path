@@ -1,7 +1,7 @@
 // Every hiking route mapped in OpenStreetMap inside Kosovo, live from the Overpass API.
-// Same query, retry and cache rules as getOsmRoutes() in the classic js/api.js.
-// OWNER: A2
-import { KOSOVO_BOUNDS, isInKosovo } from "../utils/filterTrails.js";
+// Same query and retry rules as getOsmRoutes() in the classic js/api.js.
+// The result is cached in sessionStorage, so it lasts only as long as the browser tab.
+import { isInKosovo } from "../utils/filterTrails.js";
 
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
@@ -9,6 +9,9 @@ const OVERPASS_ENDPOINTS = [
 ];
 const CACHE_KEY = "pp-osm-routes-v1";
 const CACHE_HOURS = 12;
+
+// Bounding box of Kosovo, used when the search by country area returns nothing
+const KOSOVO_BOUNDS = { south: 41.85, west: 20.01, north: 43.27, east: 21.8 };
 
 const NETWORK_NAMES = { iwn: "International", nwn: "National", rwn: "Regional", lwn: "Local" };
 const NETWORK_RANK = { iwn: 0, nwn: 1, rwn: 2, lwn: 3 };
@@ -23,7 +26,7 @@ const SAC_TO_DIFFICULTY = {
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/* fetch() that gives up after `ms` milliseconds. */
+/** fetch() that gives up after `ms` milliseconds. */
 async function fetchJson(url, options, ms) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ms);
@@ -59,6 +62,7 @@ async function overpass(query) {
   throw lastError;
 }
 
+/** Turns an OSM relation into the same shape the trail cards use. */
 function toRoute(el) {
   const tags = el.tags || {};
   const km = parseFloat(String(tags.distance || "").replace(",", "."));
@@ -81,7 +85,7 @@ function toRoute(el) {
 
 function readCache() {
   try {
-    const item = JSON.parse(localStorage.getItem(CACHE_KEY));
+    const item = JSON.parse(sessionStorage.getItem(CACHE_KEY));
     if (item && Date.now() - item.time < CACHE_HOURS * 3600000) return item.value;
   } catch {
     /* no cache */
@@ -90,8 +94,9 @@ function readCache() {
 }
 
 function writeCache(routes) {
+  if (!routes.length) return; // an empty answer is not worth keeping for the whole session
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), value: routes }));
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), value: routes }));
   } catch {
     /* storage full or blocked */
   }
