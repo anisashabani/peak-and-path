@@ -1,0 +1,25 @@
+.diff-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.diff-badge__icon {
+  font-size: 0.55rem;
+  letter-spacing: 1px;
+}
+
+.diff-badge--easy { background: var(--pp-diff-easy); }
+.diff-badge--moderate { background: var(--pp-diff-moderate); }
+.diff-badge--hard { background: var(--pp-diff-hard); }
+.diff-badge--expert { background: var(--pp-diff-expert); }
+
+.diff-badge--none {
+  background: var(--pp-tint);
+  color: var(--pp-ink);
+}
