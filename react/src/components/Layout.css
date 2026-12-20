@@ -1,0 +1,23 @@
+/* Linku fshihet lart dhe shfaqet vetëm kur merr fokus me Tab */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--pp-primary);
+  color: #fff;
+  text-decoration: none;
+  transition: top 0.2s var(--pp-ease);
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: #fff;
+}
+
+/* Fokusi te main pas klikimit të linkut nuk ka nevojë për vijë */
+main:focus {
+  outline: none;
+}

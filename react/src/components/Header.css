@@ -1,0 +1,50 @@
+.site-header {
+  min-height: 72px;
+  background: rgba(247, 245, 238, 0.95);
+  border-bottom: 1px solid var(--pp-line);
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--pp-font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--pp-primary);
+}
+
+.site-header .nav-link {
+  font-weight: 500;
+  color: var(--pp-ink);
+}
+
+.site-header .nav-link:hover {
+  color: var(--pp-primary);
+}
+
+/* Faqja aktive (Explore) */
+.site-header .nav-link.active {
+  color: var(--pp-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--pp-accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.site-header__auth {
+  display: flex;
+  gap: 8px;
+}
+
+/* Në telefon menyja hapet poshtë logos */
+@media (max-width: 991px) {
+  .site-header__auth {
+    padding: 12px 0 16px;
+  }
+
+  .site-header__auth .btn {
+    flex: 1;
+  }
+}
