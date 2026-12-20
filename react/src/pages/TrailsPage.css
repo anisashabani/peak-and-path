@@ -1,0 +1,43 @@
+/* Titulli i faqes majtas, butonat e burimit djathtas */
+.pp-explore-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-top: 40px;
+  padding-bottom: 24px;
+}
+
+.pp-explore-head h1 {
+  font-size: 3.2rem;
+  font-weight: 700;
+}
+
+.pp-explore-head p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--pp-muted);
+}
+
+.pp-results {
+  padding-top: 32px;
+  padding-bottom: 16px;
+}
+
+.pp-results__count {
+  margin-bottom: 16px;
+  font-size: 1.45rem;
+}
+
+.pp-notice {
+  border: 1px solid var(--pp-line);
+  background: var(--pp-sage-tint);
+  color: var(--pp-ink);
+}
+
+@media (max-width: 767px) {
+  .pp-explore-head h1 {
+    font-size: 2.4rem;
+  }
+}

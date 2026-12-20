@@ -8,6 +8,7 @@ import TrailFilters from "../components/TrailFilters.jsx";
 import TrailList from "../components/TrailList.jsx";
 import { DEFAULT_FILTERS, filterTrails, filterOsmRoutes, getRegions } from "../utils/filterTrails.js";
 import { getOsmRoutes } from "../api/osmRoutes.js";
+import "./TrailsPage.css";
 
 // "1 trail" ose "5 trails" (njëjës/shumës)
 const countText = (n, noun) => (n === 0 ? `No ${noun}s found` : `${n} ${noun}${n === 1 ? "" : "s"}`);

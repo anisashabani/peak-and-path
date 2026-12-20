@@ -9,6 +9,7 @@
 // OWNER: A4
 import { Form, Button } from "react-bootstrap";
 import { DIFFICULTY } from "./DifficultyBadge.jsx";
+import "./TrailFilters.css";
 
 export default function TrailFilters({ filters, regions, regionDisabled, onChange, onReset }) {
   const update = (field, value) => onChange({ ...filters, [field]: value });
