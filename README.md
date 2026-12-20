@@ -61,7 +61,7 @@ Global hiking apps try to cover the whole world. We cover one country properly.
 | Blog and article | `blog.html`, `post.html` | Orgesa Qamili |
 | Contact us | `contact.html` | Rina Troni |
 | Log in and sign up | `login.html`, `signup.html` | Rina Troni |
-| React: Trails | `react/` | Anesa Sejdiu + team |
+| React: Explore | `react/` | Anesa Sejdiu + team |
 
 The course asks for 1 main page and 4 functional pages. Home is the main page and the others cover the rest.
 
@@ -109,7 +109,7 @@ peak-and-path/
 │   ├── trails.js         # 12 Kosovo trails (array of objects)
 │   └── posts.js          # Blog articles
 ├── assets/img/           # Logo, trail and team illustrations
-└── react/                # React + React-Bootstrap version of the Trails page
+└── react/                # Explore page in React + React-Bootstrap (see below)
 ```
 
 ---
@@ -127,13 +127,44 @@ Open `index.html` with the Live Server extension in VS Code, or run:
 npx serve .
 ```
 
-React module:
+The React version has its own setup, see the next section.
+
+---
+
+## React version
+
+The course asks for one page in React with a UI library. We rebuilt **Explore**, because it is the page with the most state: two data sources, five filters, and a list that changes while you type. It lives in `react/` and uses React 18, Vite and React-Bootstrap. Bootstrap is only used here, the main site is plain CSS.
+
+You need Node.js 18 or newer.
 
 ```bash
 cd react
 npm install
-npm run dev
+npm run dev       # http://localhost:5173
+npm run build     # builds into react/dist
+npm run preview   # serves the build
 ```
+
+### Components
+
+| File | What it does | Who |
+|---|---|---|
+| `Layout.jsx`, `Header.jsx`, `Footer.jsx` | Skip link, navbar and footer around every view | Rina |
+| `StatusMessage.jsx` | Spinner while loading, an alert with Try again on errors | Rina |
+| `TrailCard.jsx`, `DifficultyBadge.jsx` | One trail card, works for our picks and for OSM routes | Lis |
+| `TrailList.jsx` | The grid of cards, 24 at a time with Show more | Lis |
+| `TrailFilters.jsx` | Search, region, difficulty, max length and sort | Orgesa |
+| `api/osmRoutes.js` | Hiking routes from OpenStreetMap (Overpass), cached for the session | Orgesa |
+| `SourceSwitch.jsx` | Switch between our picks and OpenStreetMap routes | Anisa |
+| `utils/filterTrails.js` | Filtering and sorting, same rules as the classic page | Anisa |
+| `pages/TrailsPage.jsx` | Holds the state and puts everything together | Anesa |
+| `theme.css`, `data/trails.js` | Our colours and fonts on top of Bootstrap, the trail data | Anesa |
+
+### Props and state
+
+`TrailsPage` keeps the source and the filters in `useState`. `TrailFilters` and `SourceSwitch` don't store anything themselves: they get the current value as a prop and call `onChange` with a new one. The OSM routes are loaded in a `useEffect` the first time someone opens that tab. The only other state is in `TrailList`, which remembers how many cards are shown.
+
+React pull requests: [#104](../../pull/104), [#105](../../pull/105), [#106](../../pull/106), [#108](../../pull/108), [#109](../../pull/109), [#110](../../pull/110).
 
 ---
 
@@ -175,7 +206,7 @@ We track the work on the [GitHub Projects board](https://github.com/users/anisas
 | HTML: semantic tags, headings, forms, tables, lists, SEO, accessibility, 1 + 4 pages | 20% | All pages; tables on Trail details and About; forms on Planner, Contact, Log in and Sign up |
 | CSS: Flexbox, Grid, responsive, pseudo-classes, transitions, transforms, keyframes | 20% | Every page has its own Grid or Flexbox layout and at least one animation |
 | JavaScript: validation, DOM, `map`/`filter`/`reduce`, `setTimeout`, dates and strings, jQuery | 20% | Filters on Explore, `reduce` on Trail details and About, dates on Planner and Contact, jQuery on 4+ pages |
-| React + UI library, props and state | 20% | `react/`, the Trails page with React-Bootstrap |
+| React + UI library, props and state | 20% | `react/`, the Explore page with React-Bootstrap |
 | Presentation with every member | 15% | Final presentation, 14 Dec |
 | Usability: responsive, hover/focus states, clear form messages, `alt` text, 2 browsers | Part of HTML/CSS/JS | Tested at 375, 768 and 1280 px in Chrome and Firefox |
 
