@@ -1,0 +1,93 @@
+/* Shiriti i filtrave: fushat rreshtohen me flex dhe kalojnë poshtë kur s'ka vend */
+.pp-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 18px 24px;
+  border: 1px solid var(--pp-line);
+  border-radius: var(--pp-radius);
+  background: var(--pp-surface);
+}
+
+.pp-filter-bar > * {
+  flex: 1 1 160px;
+  margin: 0;
+}
+
+.pp-filter-bar__query {
+  flex-basis: 220px;
+}
+
+.pp-filter-bar__difficulty {
+  flex: 2 1 280px;
+}
+
+.pp-filter-bar__reset {
+  flex: 0 0 auto;
+}
+
+.pp-filter-bar .form-label,
+.pp-filter-bar legend {
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pp-filter-bar .form-control,
+.pp-filter-bar .form-select {
+  min-height: 44px;
+}
+
+/* Vështirësia: checkbox-i fshihet dhe etiketa duket si pilulë */
+.pp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pp-chip {
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.pp-chip .form-check-input {
+  position: absolute;
+  opacity: 0;
+  margin: 0;
+}
+
+.pp-chip .form-check-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--pp-line);
+  border-radius: 999px;
+  background: var(--pp-bg);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.pp-chip .form-check-label:hover {
+  border-color: var(--pp-secondary);
+}
+
+.pp-chip .form-check-input:checked + .form-check-label {
+  background: var(--pp-primary);
+  border-color: var(--pp-primary);
+  color: #fff;
+}
+
+.pp-chip .form-check-input:focus-visible + .form-check-label {
+  outline: 3px solid var(--pp-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 575px) {
+  .pp-filter-bar {
+    padding: 16px;
+  }
+}

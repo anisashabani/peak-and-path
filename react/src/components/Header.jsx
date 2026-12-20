@@ -5,19 +5,19 @@ import "./Header.css";
 
 // 6 linqet e menysë. Log In dhe Sign Up shfaqen më poshtë si butona.
 const LINKS = [
-  { label: "Home", href: "../index.html" },
-  { label: "Planner", href: "../planner.html" },
-  { label: "Explore", href: "../explore.html" },
-  { label: "Blog", href: "../blog.html" },
-  { label: "About Us", href: "../about.html" },
-  { label: "Contact Us", href: "../contact.html" }
+  { label: "Home", href: "../../index.html" },
+  { label: "Planner", href: "../../planner.html" },
+  { label: "Explore", href: "../../explore.html" },
+  { label: "Blog", href: "../../blog.html" },
+  { label: "About Us", href: "../../about.html" },
+  { label: "Contact Us", href: "../../contact.html" }
 ];
 
 export default function Header() {
   return (
     <Navbar expand="lg" sticky="top" className="site-header">
       <Container>
-        <Navbar.Brand href="../index.html" className="site-header__brand">
+        <Navbar.Brand href="../../index.html" className="site-header__brand">
           <img src="./img/logo.svg" alt="" width="34" height="34" />
           <span>Peak and Path</span>
         </Navbar.Brand>
@@ -40,10 +40,10 @@ export default function Header() {
           </Nav>
 
           <div className="site-header__auth">
-            <Button href="../login.html" variant="outline-primary" size="sm">
+            <Button href="../../login.html" variant="outline-primary" size="sm">
               Log In
             </Button>
-            <Button href="../signup.html" variant="warning" size="sm">
+            <Button href="../../signup.html" variant="warning" size="sm">
               Sign Up
             </Button>
           </div>

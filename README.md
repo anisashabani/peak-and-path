@@ -109,6 +109,7 @@ peak-and-path/
 │   ├── trails.js         # 12 Kosovo trails (array of objects)
 │   └── posts.js          # Blog articles
 ├── assets/img/           # Logo, trail and team illustrations
+├── docs/screenshots/     # Screenshots used in this README
 └── react/                # Explore page in React + React-Bootstrap (see below)
 ```
 
@@ -124,7 +125,7 @@ cd peak-and-path
 Open `index.html` with the Live Server extension in VS Code, or run:
 
 ```bash
-npx serve .
+npx http-server .
 ```
 
 The React version has its own setup, see the next section.
@@ -145,6 +146,8 @@ npm run build     # builds into react/dist
 npm run preview   # serves the build
 ```
 
+The header, footer and trail cards link back to the main site with `../../`, so they work from the build: run `npm run build`, start the main site from the repo root and open `/react/dist/index.html`. With `npm run dev` the React page itself works, but those links have nowhere to go.
+
 ### Components
 
 | File | What it does | Who |
@@ -164,7 +167,40 @@ npm run preview   # serves the build
 
 `TrailsPage` keeps the source and the filters in `useState`. `TrailFilters` and `SourceSwitch` don't store anything themselves: they get the current value as a prop and call `onChange` with a new one. The OSM routes are loaded in a `useEffect` the first time someone opens that tab. The only other state is in `TrailList`, which remembers how many cards are shown.
 
-React pull requests: [#104](../../pull/104), [#105](../../pull/105), [#106](../../pull/106), [#108](../../pull/108), [#109](../../pull/109), [#110](../../pull/110).
+React pull requests: [#104](../../pull/104), [#105](../../pull/105), [#106](../../pull/106), [#108](../../pull/108), [#109](../../pull/109), [#110](../../pull/110), [#112](../../pull/112).
+
+### React and the classic Explore page
+
+| | Classic `explore.html` | React `react/` |
+|---|---|---|
+| Data | Same 12 trails and the same Overpass query | Same |
+| Filters | Search, region, difficulty, max length, sort | Same fields, same rules (`filterTrails.js`) |
+| How the list updates | jQuery reads the form and redraws the list | The filters live in state, React redraws on its own |
+| Map | Leaflet map with a marker for each trail | No map, the list is the focus |
+| Shareable filters | Filters are saved in the URL | Not saved, they reset on reload |
+| Styling | Our own CSS | React-Bootstrap with our colours in `theme.css` |
+
+Both pages give the same results for the same filters. The React page is the one with props and state, the classic page is the one with the map.
+
+---
+
+## Screenshots
+
+Desktop, 1280 px. Profile is left out because it needs a logged-in account.
+
+| Home | Explore |
+|---|---|
+| ![Home](docs/screenshots/home.png) | ![Explore](docs/screenshots/explore.png) |
+| **Trail details** | **Adventure planner** |
+| ![Trail details](docs/screenshots/trail.png) | ![Planner](docs/screenshots/planner.png) |
+| **About us** | **Blog** |
+| ![About us](docs/screenshots/about.png) | ![Blog](docs/screenshots/blog.png) |
+| **Article** | **Contact us** |
+| ![Article](docs/screenshots/post.png) | ![Contact](docs/screenshots/contact.png) |
+| **Log in** | **Sign up** |
+| ![Log in](docs/screenshots/login.png) | ![Sign up](docs/screenshots/signup.png) |
+| **React: Explore** | |
+| ![React Explore](docs/screenshots/react-explore.png) | |
 
 ---
 
