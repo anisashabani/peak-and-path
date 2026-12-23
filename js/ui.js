@@ -114,17 +114,33 @@
     return trail.source === "osm" ? renderOsmCard(trail) : renderPickCard(trail);
   }
 
+  /** "2026-12-12" -> Date in local time, or null if the text is not a full date */
+  function parseDate(value) {
+    const parts = String(value || "").split("-").map(Number);
+    return parts.length === 3 ? new Date(parts[0], parts[1] - 1, parts[2]) : null;
+  }
+
+  /** Today at 00:00, so it can be compared with parseDate() */
+  function today() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+
+  /** Date -> "2026-12-12", the format used by <input type="date"> */
+  function toIsoDate(date) {
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return date.getFullYear() + "-" + month + "-" + day;
+  }
+
   /** "2026-12-12" -> "Sat, 12 Dec" */
   function formatDay(isoDate) {
-    const parts = isoDate.split("-").map(Number);
-    const d = new Date(parts[0], parts[1] - 1, parts[2]);
-    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+    return parseDate(isoDate).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
   }
 
   /** "2026-11-18" -> "18 November 2026" */
   function formatLongDate(isoDate) {
-    const parts = isoDate.split("-").map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    return parseDate(isoDate).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   }
 
   /** Card for a blog post (Home and Blog pages). */
@@ -150,6 +166,9 @@
     formatDuration: formatDuration,
     formatMeters: formatMeters,
     formatDay: formatDay,
+    parseDate: parseDate,
+    today: today,
+    toIsoDate: toIsoDate,
     difficultyLabel: difficultyLabel,
     difficultyBadge: difficultyBadge,
     renderTrailCard: renderTrailCard
