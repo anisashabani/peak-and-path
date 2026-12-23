@@ -423,9 +423,7 @@ $(function () {
 
       const reviews = readReviews();
       const others = (reviews[t.id] || []).filter(function (r) { return r.userId !== user.id; });
-      const today = new Date();
-      const iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-      reviews[t.id] = others.concat({ userId: user.id, name: user.name, trailName: t.name, rating: rating, text: text, date: iso });
+      reviews[t.id] = others.concat({ userId: user.id, name: user.name, trailName: t.name, rating: rating, text: text, date: ui.toIsoDate(ui.today()) });
       try { localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews)); } catch (e) { /* storage blocked */ }
       renderReviews(t);
     });
