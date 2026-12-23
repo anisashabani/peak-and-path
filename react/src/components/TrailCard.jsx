@@ -6,7 +6,7 @@ import DifficultyBadge from "./DifficultyBadge.jsx";
 import { formatDuration } from "../utils/filterTrails.js";
 import "./TrailCard.css";
 
-const OSM_IMAGE = "./img/trails/osm-route.svg";
+const OSM_IMAGE = "./img/trails/osm-route.jpg";
 
 // 2656 -> "2,656 m"
 function formatMeters(value) {

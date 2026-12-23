@@ -10,7 +10,7 @@ window.PP_POSTS = [
     category: "Guides",
     date: "2026-11-18",
     readMin: 5,
-    image: "assets/img/trails/germia-2.svg",
+    image: "assets/img/trails/germia-1.jpg",
     trailIds: ["germia", "mirusha", "radavc"],
     excerpt: "Never hiked before? Kosovo has short, well-trodden trails close to the cities. Here's how to pick one and what to bring.",
     body: [
@@ -30,7 +30,7 @@ window.PP_POSTS = [
     category: "Gear",
     date: "2026-11-04",
     readMin: 4,
-    image: "assets/img/trails/hajla-2.svg",
+    image: "assets/img/trails/hajla-1.jpg",
     trailIds: ["hajla", "pashtrik"],
     excerpt: "A simple checklist for longer days above the tree line, from water and layers to the small things people forget.",
     body: [
@@ -49,7 +49,7 @@ window.PP_POSTS = [
     category: "Routes",
     date: "2026-10-21",
     readMin: 6,
-    image: "assets/img/trails/marijash-1.svg",
+    image: "assets/img/trails/marijash-1.jpg",
     trailIds: ["gjeravica", "marijash"],
     excerpt: "The cross-border trail through Kosovo, Albania and Montenegro has some of its wildest stages in the Accursed Mountains.",
     body: [
@@ -68,7 +68,7 @@ window.PP_POSTS = [
     category: "Guides",
     date: "2026-10-07",
     readMin: 4,
-    image: "assets/img/trails/luboten-3.svg",
+    image: "assets/img/trails/luboten-1.jpg",
     trailIds: ["luboten", "batllava"],
     excerpt: "High peaks, waterfalls and forests each have their best months. A quick guide to the seasons.",
     body: [
@@ -87,7 +87,7 @@ window.PP_POSTS = [
     category: "Safety",
     date: "2026-09-23",
     readMin: 3,
-    image: "assets/img/trails/rugova-kanioni-2.svg",
+    image: "assets/img/trails/rugova-kanioni-1.jpg",
     trailIds: ["rugova-kanioni"],
     excerpt: "Small habits that keep Kosovo's trails clean and its wildlife wild.",
     body: [
@@ -103,7 +103,7 @@ window.PP_POSTS = [
     category: "Safety",
     date: "2026-09-09",
     readMin: 5,
-    image: "assets/img/trails/koritnik-1.svg",
+    image: "assets/img/trails/koritnik-1.jpg",
     trailIds: ["koritnik", "gjeravica"],
     excerpt: "Weather, timing and turning back in time: the decisions that matter most on a mountain day.",
     body: [
