@@ -30,6 +30,7 @@
 }
 
 .trail-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--color-surface);
@@ -86,6 +87,7 @@
 
 .trail-card__title {
   margin: 0;
+  font-family: var(--font-heading);
   font-size: 1.35rem;
 }
 
@@ -95,10 +97,6 @@
 }
 
 /* The whole card is clickable through the title link's pseudo-element */
-.trail-card {
-  position: relative;
-}
-
 .trail-card__title a::after {
   content: "";
   position: absolute;
@@ -109,9 +107,10 @@
   outline: none;
 }
 
-.trail-card:has(.trail-card__title a:focus-visible) {
+.trail-card__title a:focus-visible::after {
   outline: 3px solid var(--color-primary);
-  outline-offset: 3px;
+  outline-offset: -3px;
+  border-radius: var(--radius);
 }
 
 .trail-card__region {
@@ -245,10 +244,6 @@
   background: var(--color-sage-tint);
 }
 
-.trail-card__title {
-  font-family: var(--font-heading);
-}
-
 /* ---------- Notice (API status, demo notes) ---------- */
 .notice {
   display: flex;
@@ -349,4 +344,49 @@
 .post-card p {
   margin: 0;
   color: var(--color-muted);
+}
+
+/* ---------- Checkbox line ---------- */
+.check-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.check-line input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+}
+
+/* ---------- Side card ---------- */
+.side-card {
+  padding: var(--space-md);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb-pp ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: var(--space) 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+.breadcrumb-pp li + li::before {
+  content: "/";
+  margin-right: 6px;
+  color: var(--color-secondary);
+}
+
+/* ---------- Not found message ---------- */
+.not-found {
+  text-align: center;
 }
