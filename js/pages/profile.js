@@ -10,7 +10,7 @@
 $(function () {
   const auth = window.PeakAuth;
   const api = window.PeakApi;
-  const ui = window.PeakUI; // nga js/ui.js; nëse s'ka, përdorim kartat tona të thjeshta
+  const ui = window.PeakUI;
 
   // Nëse js/api.js s'është ngarkuar ende, kthejmë null që faqja të mos rrëzohet
   function findTrail(id) {
@@ -26,27 +26,12 @@ $(function () {
 
   /* ---------- Ndihmës ---------- */
 
-  function escapeHtml(text) {
-    return $('<div>').text(text == null ? '' : String(text)).html();
-  }
-
-  // "2026-12-20" -> Date në orën lokale (pa probleme me zonën kohore)
-  function parseDate(value) {
-    const parts = value.split('-').map(Number);
-    return new Date(parts[0], parts[1] - 1, parts[2]);
-  }
-
-  function today() {
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  }
-
   function daysUntil(isoDate) {
-    return Math.round((parseDate(isoDate) - today()) / 86400000);
+    return Math.round((ui.parseDate(isoDate) - ui.today()) / 86400000);
   }
 
   function formatDate(isoDate, options) {
-    return parseDate(isoDate).toLocaleDateString('en-GB', options);
+    return ui.parseDate(isoDate).toLocaleDateString('en-GB', options);
   }
 
   function emptyNote(text, tag) {
@@ -68,7 +53,7 @@ $(function () {
   // Pas regjistrimit: profile.html?welcome=1
   if (new URLSearchParams(location.search).get('welcome')) {
     $('#welcome').html(
-      '<div class="welcome"><p>Welcome, ' + escapeHtml(user.name.split(' ')[0]) +
+      '<div class="welcome"><p>Welcome, ' + ui.escapeHtml(user.name.split(' ')[0]) +
       '! Save trails you like and plan your first hike.</p>' +
       '<a class="btn-pp btn-pp--primary btn-pp--small" href="planner.html">Plan a hike</a></div>'
     );
@@ -76,20 +61,8 @@ $(function () {
 
   /* ---------- Të preferuarat (Promise.all) ---------- */
 
-  // Kartë e thjeshtë nëse js/ui.js s'e ka renderTrailCard
-  function simpleCard(trail, fav) {
-    const name = trail ? trail.name : fav.name || fav.id;
-    const info = trail ? trail.region + ' · ' + trail.distanceKm + ' km' : 'OpenStreetMap route';
-    return '<article class="trail-card"><div class="trail-card__body">' +
-      '<h3 class="trail-card__title"><a href="trail.html?id=' + encodeURIComponent(fav.id) + '">' + escapeHtml(name) + '</a></h3>' +
-      '<p class="trail-card__region">' + escapeHtml(info) + '</p></div></article>';
-  }
-
   function trailCard(trail, fav) {
-    if (ui && typeof ui.renderTrailCard === 'function') {
-      return ui.renderTrailCard(trail || { id: fav.id, name: fav.name, source: 'osm', difficulty: null, network: '', distanceKm: null });
-    }
-    return simpleCard(trail, fav);
+    return ui.renderTrailCard(trail || { id: fav.id, name: fav.name, source: 'osm', difficulty: null, network: '', distanceKm: null });
   }
 
   function renderFavourites() {
@@ -108,7 +81,7 @@ $(function () {
       .then(function (trails) {
         const cards = favs.map(function (fav, i) {
           const removeBtn = '<button class="btn-pp btn-pp--ghost btn-pp--small fav-remove" type="button" data-remove="' +
-            escapeHtml(fav.id) + '">Remove</button>';
+            ui.escapeHtml(fav.id) + '">Remove</button>';
           return trailCard(trails[i], fav).replace('</article>', removeBtn + '</article>');
         });
         $('#fav-list').html(cards.join(''));
@@ -130,7 +103,7 @@ $(function () {
 
   // Kthen tekstin e numërimit deri te data + ora e nisjes
   function countdownParts(plan) {
-    const start = parseDate(plan.date);
+    const start = ui.parseDate(plan.date);
     const time = (plan.start || '08:00').split(':').map(Number);
     start.setHours(time[0], time[1], 0, 0);
 
@@ -183,9 +156,9 @@ $(function () {
     if (next) {
       const people = Number(next.people) || 1;
       $('#next-hike').html(
-        '<div class="next-hike__card"><div><h3>' + escapeHtml(next.trailName) + '</h3><p>' +
+        '<div class="next-hike__card"><div><h3>' + ui.escapeHtml(next.trailName) + '</h3><p>' +
         formatDate(next.date, { weekday: 'long', day: 'numeric', month: 'long' }) +
-        ', ' + escapeHtml(next.start) + (next.finish ? '–' + escapeHtml(next.finish) : '') +
+        ', ' + ui.escapeHtml(next.start) + (next.finish ? '–' + ui.escapeHtml(next.finish) : '') +
         ' · ' + people + (people === 1 ? ' person' : ' people') + '</p></div>' +
         '<p class="countdown" id="countdown" aria-live="off"></p></div>'
       );
@@ -204,9 +177,9 @@ $(function () {
     $('#plan-list').html(plans.map(function (p) {
       const d = daysUntil(p.date);
       const label = d < 0 ? 'Done' : d === 0 ? 'Today' : 'In ' + d + (d === 1 ? ' day' : ' days');
-      return '<li class="plan-row' + (d < 0 ? ' plan-row--past' : '') + '"><p><strong>' + escapeHtml(p.trailName) + '</strong><br>' +
-        formatDate(p.date, { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + escapeHtml(p.start) +
-        (p.finish ? '–' + escapeHtml(p.finish) : '') + '</p><span class="tag">' + label + '</span></li>';
+      return '<li class="plan-row' + (d < 0 ? ' plan-row--past' : '') + '"><p><strong>' + ui.escapeHtml(p.trailName) + '</strong><br>' +
+        formatDate(p.date, { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + ui.escapeHtml(p.start) +
+        (p.finish ? '–' + ui.escapeHtml(p.finish) : '') + '</p><span class="tag">' + label + '</span></li>';
     }).join(''));
   }
 
@@ -228,8 +201,8 @@ $(function () {
     $('#my-reviews').html(mine.length
       ? mine.map(function (r) {
           return '<li class="my-review"><p><strong><a href="trail.html?id=' + encodeURIComponent(r.trailId) + '">' +
-            escapeHtml(r.trailName || r.trailId) + '</a></strong> · <span aria-label="' + r.rating + ' out of 5">' +
-            '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) + '</span><br>' + escapeHtml(r.text) + '</p></li>';
+            ui.escapeHtml(r.trailName || r.trailId) + '</a></strong> · <span aria-label="' + r.rating + ' out of 5">' +
+            '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) + '</span><br>' + ui.escapeHtml(r.text) + '</p></li>';
         }).join('')
       : emptyNote('You haven\'t reviewed any trails yet.', 'li'));
   }
