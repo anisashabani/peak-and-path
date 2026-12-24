@@ -1,16 +1,9 @@
-/*
- * Trail details page (trail.html?id=...)
- * Works for our picks (?id=gjeravica) and live OpenStreetMap routes (?id=osm-123456).
- * Shows: URLSearchParams, Promises and live APIs (Overpass, Open-Meteo), reduce, filter + slice,
- * SVG drawing, jQuery lightbox with keyboard support, reviews and favourites per user.
- */
 $(function () {
   "use strict";
 
   const api = window.PeakApi;
   const ui = window.PeakUI;
   const auth = window.PeakAuth;
-  const REVIEWS_KEY = "pp-reviews";
   const id = new URLSearchParams(window.location.search).get("id");
 
   if (!id) {
@@ -38,30 +31,10 @@ $(function () {
     document.title = "Trail not found | Peak and Path";
   }
 
-  // =====================================================================
-  // Render everything
-  // =====================================================================
   function render(t) {
     const isOsm = t.source === "osm";
 
-    document.title = t.name + " | Peak and Path";
-    $('meta[name="description"]').attr("content", describe(t));
-    $("#crumb-current").text(t.name);
-    if (isOsm) $("#crumb-explore").attr("href", "explore.html?source=osm");
-
-    $("#trail-name").text(t.name);
-    $("#trail-region").text(
-      isOsm ? (t.from && t.to ? t.from + " → " + t.to : (t.network || "Hiking") + " route") : t.region + " · " + t.municipality
-    );
-    $("#trail-badges").html(
-      ui.difficultyBadge(t.difficulty) + ' <span class="tag">' + (isOsm ? "OpenStreetMap route" : "Peak and Path pick") + "</span>"
-    );
-    $("#trail-hero-img").attr({
-      src: isOsm ? "assets/img/trails/osm-route.svg" : t.images[0],
-      alt: isOsm ? "" : "Illustration of the " + t.name + " landscape"
-    });
-    $("#plan-link").attr("href", "planner.html?trail=" + encodeURIComponent(t.id));
-
+    renderHead(t, isOsm);
     renderDescription(t, isOsm);
     renderStats(t, isOsm);
     renderMap(t, isOsm);
@@ -72,16 +45,44 @@ $(function () {
     setupFavourite(t);
     renderReviews(t);
 
-    if (isOsm) loadOsmElevation(t);
-    else drawProfile(t.profile, "Elevation from " + ui.formatMeters(t.profile[0]) + " at the start to " + ui.formatMeters(t.maxAltitudeM) + " at the top.");
+    if (isOsm) {
+      loadOsmElevation(t);
+    } else {
+      const start = ui.formatMeters(t.profile[0]);
+      const top = ui.formatMeters(t.maxAltitudeM);
+      drawProfile(t.profile, `Elevation from ${start} at the start to ${top} at the top.`);
+    }
 
     $("#trail-detail").attr("aria-busy", "false");
   }
 
-  function describe(t) {
-    return t.source === "osm"
-      ? t.name + ": a hiking route in Kosovo from OpenStreetMap, with map, elevation and weather."
-      : t.name + " in " + t.region + ": " + t.distanceKm + " km, " + ui.formatDuration(t.durationMin) + ", " + ui.difficultyLabel(t.difficulty).toLowerCase() + ".";
+  // Title and hero photo
+  function renderHead(t, isOsm) {
+    let place = "";
+    let label = "";
+    let summary = "";
+
+    if (isOsm) {
+      place = ui.routePlace(t);
+      label = "OpenStreetMap route";
+      summary = `${t.name}: a hiking route in Kosovo from OpenStreetMap, with map, elevation and weather.`;
+      $("#trail-hero-img").attr({ src: ui.OSM_IMAGE, alt: "" });
+      $("#crumb-explore").attr("href", "explore.html?source=osm");
+    } else {
+      const difficulty = ui.difficultyLabel(t.difficulty).toLowerCase();
+      place = `${t.region} · ${t.municipality}`;
+      label = "Peak and Path pick";
+      summary = `${t.name} in ${t.region}: ${t.distanceKm} km, ${ui.formatDuration(t.durationMin)}, ${difficulty}.`;
+      $("#trail-hero-img").attr({ src: t.images[0], alt: `Photo for ${t.name}` });
+    }
+
+    document.title = `${t.name} | Peak and Path`;
+    $('meta[name="description"]').attr("content", summary);
+    $("#crumb-current").text(t.name);
+    $("#trail-name").text(t.name);
+    $("#trail-region").text(place);
+    $("#trail-badges").html(`${ui.difficultyBadge(t.difficulty)} <span class="tag">${label}</span>`);
+    $("#plan-link").attr("href", `planner.html?trail=${encodeURIComponent(t.id)}`);
   }
 
   function renderDescription(t, isOsm) {
@@ -89,193 +90,238 @@ $(function () {
       $("#trail-description").text(t.description);
       return;
     }
-    const ends = t.from && t.to ? " from " + t.from + " to " + t.to : "";
-    $("#trail-description").text(
-      t.description || "A " + (t.network ? t.network.toLowerCase() + " " : "") + "hiking route" + ends + ", mapped by the OpenStreetMap community."
-    );
-    $("#trail-source-note").html(
-      '<div class="notice"><p>Route data © OpenStreetMap contributors. ' +
-      '<a href="https://www.openstreetmap.org/relation/' + t.osmId + '">View this route on OpenStreetMap</a>' +
-      (t.website ? ' · <a href="' + ui.escapeHtml(t.website) + '">Official website</a>' : "") + "</p></div>"
-    );
+
+    let text = t.description;
+    if (!text) {
+      const network = t.network ? `${t.network.toLowerCase()} ` : "";
+      const ends = t.from && t.to ? ` from ${t.from} to ${t.to}` : "";
+      text = `A ${network}hiking route${ends}, mapped by the OpenStreetMap community.`;
+    }
+    $("#trail-description").text(text);
+
+    let website = "";
+    if (t.website) {
+      website = ` · <a href="${ui.escapeHtml(t.website)}">Official website</a>`;
+    }
+    $("#trail-source-note").html(`
+      <div class="notice">
+        <p>Route data © OpenStreetMap contributors.
+        <a href="https://www.openstreetmap.org/relation/${t.osmId}">View this route on OpenStreetMap</a>${website}</p>
+      </div>
+    `);
   }
 
-  // ---------- Stats table ----------
-  function statsRows(t, isOsm) {
-    if (!isOsm) {
+  // Stats
+  function getStats(t, isOsm) {
+    if (isOsm) {
       return [
-        ["Length", t.distanceKm + " km"],
-        ["Elevation gain", ui.formatMeters(t.elevationGainM)],
-        ["High point", ui.formatMeters(t.maxAltitudeM)],
-        ["Estimated time", ui.formatDuration(t.durationMin)],
+        ["Length", t.distanceKm ? `${t.distanceKm} km` : "Unknown"],
+        ["Mapped line length", t.computedKm ? `${t.computedKm} km` : "–"],
         ["Difficulty", ui.difficultyLabel(t.difficulty)],
-        ["Route type", ui.TRAIL_TYPE[t.type] || t.type],
-        ["Best season", t.season],
-        ["Municipality", t.municipality]
+        ["Route type", t.roundtrip ? "Loop" : "Route"],
+        ["Network", t.network || "–"],
+        ["Maintained by", t.operator || "–"]
       ];
     }
     return [
-      ["Length", t.distanceKm ? t.distanceKm + " km" : "Unknown"],
-      ["Mapped line length", t.computedKm ? t.computedKm + " km" : "–"],
+      ["Length", `${t.distanceKm} km`],
+      ["Elevation gain", ui.formatMeters(t.elevationGainM)],
+      ["High point", ui.formatMeters(t.maxAltitudeM)],
+      ["Estimated time", ui.formatDuration(t.durationMin)],
       ["Difficulty", ui.difficultyLabel(t.difficulty)],
-      ["Route type", t.roundtrip ? "Loop" : "Route"],
-      ["Network", t.network || "–"],
-      ["Maintained by", t.operator || "–"]
+      ["Route type", ui.TRAIL_TYPE[t.type] || t.type],
+      ["Best season", t.season],
+      ["Municipality", t.municipality]
     ];
   }
 
-  function renderStats(t, isOsm) {
-    $("#stats-body").html(statsRows(t, isOsm).map(statRow).join(""));
-    if (isOsm) $("#stats-note").text("Calculated from OpenStreetMap and Open-Meteo data. Check conditions before you set off.");
-  }
-
   function statRow(row) {
-    return '<tr><th scope="row">' + ui.escapeHtml(row[0]) + "</th><td>" + ui.escapeHtml(row[1]) + "</td></tr>";
+    return `<tr><th scope="row">${ui.escapeHtml(row[0])}</th><td>${ui.escapeHtml(row[1])}</td></tr>`;
   }
 
-  // ---------- Elevation ----------
+  function renderStats(t, isOsm) {
+    $("#stats-body").html(getStats(t, isOsm).map(statRow).join(""));
+    if (isOsm) {
+      $("#stats-note").text("Calculated from OpenStreetMap and Open-Meteo data. Check conditions before you set off.");
+    }
+  }
+
+  // Elevation
   function loadOsmElevation(t) {
-    const points = (t.segments || []).reduce(function (all, seg) { return all.concat(seg); }, []);
+    // A route comes in several pieces: join them into one list of points
+    const points = (t.segments || []).reduce(function (all, segment) {
+      return all.concat(segment);
+    }, []);
+
     if (points.length < 2) {
       $("#profile-caption").text("This route has no mapped line, so there is no elevation profile.");
       return;
     }
+
     api.getElevationProfile(points)
-      .then(function (p) {
-        drawProfile(p.elevations, "Elevation along the route, from Open-Meteo. Highest point " + ui.formatMeters(p.maxM) + ".");
-        const minutes = api.estimateMinutes(t.distanceKm || t.computedKm, p.gainM);
-        $("#stats-body").append(
-          statRow(["Elevation gain (approx.)", ui.formatMeters(p.gainM)]) +
-          statRow(["High point", ui.formatMeters(p.maxM)]) +
-          statRow(["Estimated time (Naismith's rule)", ui.formatDuration(minutes)])
-        );
+      .then(function (result) {
+        const highest = ui.formatMeters(result.maxM);
+        const minutes = api.estimateMinutes(t.distanceKm || t.computedKm, result.gainM);
+
+        drawProfile(result.elevations, `Elevation along the route, from Open-Meteo. Highest point ${highest}.`);
+        $("#stats-body")
+          .append(statRow(["Elevation gain (approx.)", ui.formatMeters(result.gainM)]))
+          .append(statRow(["High point", highest]))
+          .append(statRow(["Estimated time (Naismith's rule)", ui.formatDuration(minutes)]));
       })
       .catch(function () {
         $("#profile-caption").text("The elevation service isn't available right now.");
       });
   }
 
-  /** Draws the elevation profile as an SVG area + line. */
-  function drawProfile(points, caption) {
-    if (!points || points.length < 2) return;
-    const W = 560, H = 220, PAD = 36;
-    const min = Math.min.apply(null, points);
-    const max = Math.max.apply(null, points);
-    const range = max - min || 1;
-    const x = function (i) { return PAD + (i * (W - PAD * 2)) / (points.length - 1); };
-    const y = function (v) { return H - PAD - ((v - min) / range) * (H - PAD * 2); };
-    const line = points.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join(" ");
-    const area = line + " L" + x(points.length - 1) + " " + (H - PAD) + " L" + PAD + " " + (H - PAD) + " Z";
-    const top = points.indexOf(max);
+  function drawProfile(heights, caption) {
+    if (!heights || heights.length < 2) return;
 
-    $("#profile-svg").html(
-      '<path d="' + area + '" fill="#e5ebe1"/>' +
-      '<path d="' + line + '" fill="none" stroke="#173b32" stroke-width="3" stroke-linejoin="round"/>' +
-      '<circle cx="' + x(top) + '" cy="' + y(max) + '" r="7" fill="#d68a51" stroke="#173b32" stroke-width="3"/>' +
-      '<text x="' + PAD + '" y="' + (H - 10) + '" font-size="13" fill="#56605b">' + ui.formatMeters(points[0]) + "</text>" +
-      '<text x="' + (W - PAD) + '" y="' + (H - 10) + '" font-size="13" fill="#56605b" text-anchor="end">Max ' + ui.formatMeters(max) + "</text>"
-    );
+    const width = 560;
+    const height = 220;
+    const padding = 36;
+    const bottom = height - padding;
+
+    const sorted = heights.slice().sort(function (a, b) { return a - b; });
+    const lowest = sorted[0];
+    const highest = sorted[sorted.length - 1];
+    const range = highest - lowest || 1; // a flat route would divide by 0
+
+    // From metres to a position inside the drawing. In SVG, y = 0 is at the top.
+    function getX(index) {
+      return padding + index * (width - padding * 2) / (heights.length - 1);
+    }
+    function getY(value) {
+      return bottom - (value - lowest) / range * (height - padding * 2);
+    }
+
+    const line = heights.map(function (value, i) {
+      return `${getX(i).toFixed(1)},${getY(value).toFixed(1)}`;
+    }).join(" ");
+    const area = `${padding},${bottom} ${line} ${width - padding},${bottom}`;
+    const topX = getX(heights.indexOf(highest));
+
+    $("#profile-svg").html(`
+      <polygon points="${area}" fill="#e5ebe1"/>
+      <polyline points="${line}" fill="none" stroke="#173b32" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="${topX}" cy="${getY(highest)}" r="7" fill="#d68a51" stroke="#173b32" stroke-width="3"/>
+      <text x="${padding}" y="${height - 10}" font-size="13" fill="#56605b">${ui.formatMeters(heights[0])}</text>
+      <text x="${width - padding}" y="${height - 10}" font-size="13" fill="#56605b" text-anchor="end">Max ${ui.formatMeters(highest)}</text>
+    `);
     $("#profile-caption").text(caption);
   }
 
-  // ---------- Weather (Open-Meteo) ----------
+  // Weather
   function renderWeather(t) {
     if (!t.start) {
       $("#weather").html('<div class="notice"><p>No location for this route, so no forecast.</p></div>');
       return;
     }
     api.getWeather(t.start.lat, t.start.lng)
-      .then(function (w) {
-        const now = w.current
-          ? '<div class="weather__now"><strong>' + w.current.tempC + "°C</strong><span>" + w.current.weather.icon + " " +
-            ui.escapeHtml(w.current.weather.text) + " now · wind " + w.current.windKmh + " km/h · forecast for about " + ui.formatMeters(w.elevationM) + "</span></div>"
-          : "";
-        const days = w.days.map(function (d) {
-          return (
-            '<li class="weather__day' + (d.rainChance >= 50 ? " weather__day--wet" : "") + '">' +
-            "<strong>" + ui.formatDay(d.date) + "</strong>" +
-            '<span class="weather__icon" aria-hidden="true">' + d.weather.icon + "</span>" +
-            '<span class="visually-hidden">' + ui.escapeHtml(d.weather.text) + "</span>" +
-            '<span class="weather__temp">' + d.maxC + "° / " + d.minC + "°</span>" +
-            '<span class="weather__meta">Rain ' + d.rainChance + "%</span>" +
-            '<span class="weather__meta">Sunset ' + d.sunset + "</span>" +
-            "</li>"
-          );
-        }).join("");
-        $("#weather").html(now + '<ul class="weather__days">' + days + "</ul>");
+      .then(function (weather) {
+        const days = weather.days.map(weatherDay).join("");
+        $("#weather").html(`${weatherNow(weather)}<ul class="weather__days">${days}</ul>`);
       })
       .catch(function (error) {
-        $("#weather").html('<div class="notice notice--warn"><p>' + ui.escapeHtml(error.message) + "</p></div>");
+        $("#weather").html(`<div class="notice notice--warn"><p>${ui.escapeHtml(error.message)}</p></div>`);
       });
   }
 
-  // ---------- Map ----------
+  function weatherNow(weather) {
+    const now = weather.current;
+    if (!now) return "";
+    return `
+      <div class="weather__now">
+        <strong>${now.tempC}°C</strong>
+        <span>${now.weather.icon} ${ui.escapeHtml(now.weather.text)} now · wind ${now.windKmh} km/h · forecast for about ${ui.formatMeters(weather.elevationM)}</span>
+      </div>
+    `;
+  }
+
+  function weatherDay(day) {
+    const wetClass = day.rainChance >= 50 ? "weather__day--wet" : "";
+    return `
+      <li class="weather__day ${wetClass}">
+        <strong>${ui.formatDay(day.date)}</strong>
+        <span class="weather__icon" aria-hidden="true">${day.weather.icon}</span>
+        <span class="visually-hidden">${ui.escapeHtml(day.weather.text)}</span>
+        <span class="weather__temp">${day.maxC}° / ${day.minC}°</span>
+        <span class="weather__meta">Rain ${day.rainChance}%</span>
+        <span class="weather__meta">Sunset ${day.sunset}</span>
+      </li>
+    `;
+  }
+
+  // Map
   function renderMap(t, isOsm) {
     if (!t.start) return;
     const map = window.PeakMap.createKosovoMap("trail-map", { center: [t.start.lat, t.start.lng], zoom: 12 });
     if (isOsm) window.PeakMap.drawRoute(map, t.segments);
     window.PeakMap.addTrailMarkers(map, [t]);
-    $("#trail-coords").text(
-      (isOsm ? "Route start (approx.): " : "Trailhead (approx.): ") + t.start.lat.toFixed(4) + "° N, " + t.start.lng.toFixed(4) + "° E"
-    );
+
+    const label = isOsm ? "Route start" : "Trailhead";
+    $("#trail-coords").text(`${label} (approx.): ${t.start.lat.toFixed(4)}° N, ${t.start.lng.toFixed(4)}° E`);
   }
 
-  // ---------- Gear checklist (reduce counts ticked items) ----------
+  // Gear checklist
   function renderGear(t, isOsm) {
-    const gear = isOsm
-      ? ["Hiking boots", "Water (0.5 l per hour)", "Food", "Windproof jacket", "Offline map", "Charged phone"]
-      : t.gear;
-    $("#gear-list").html(
-      gear.map(function (item, i) {
-        return '<li><label><input type="checkbox" id="gear-' + i + '"><span>' + ui.escapeHtml(item) + "</span></label></li>";
-      }).join("")
-    );
-    const update = function () {
-      const boxes = $("#gear-list input").get();
-      const done = boxes.reduce(function (sum, box) { return sum + (box.checked ? 1 : 0); }, 0);
-      $("#gear-progress").text(done === boxes.length ? "Ready! You have everything." : done + " of " + boxes.length + " packed.");
-    };
-    $("#gear-list").on("change", "input", update);
-    update();
+    let gear = t.gear;
+    if (isOsm) {
+      gear = ["Hiking boots", "Water (0.5 l per hour)", "Food", "Windproof jacket", "Offline map", "Charged phone"];
+    }
+
+    const items = gear.map(function (item) {
+      return `<li><label><input type="checkbox"><span>${ui.escapeHtml(item)}</span></label></li>`;
+    });
+    $("#gear-list").html(items.join(""));
+    $("#gear-list").on("change", "input", updateGearProgress);
+    updateGearProgress();
   }
 
-  // ---------- Gallery + lightbox (our picks only) ----------
+  function updateGearProgress() {
+    const total = $("#gear-list input").length;
+    const packed = $("#gear-list input:checked").length;
+    if (packed === total) {
+      $("#gear-progress").text("Ready! You have everything.");
+    } else {
+      $("#gear-progress").text(`${packed} of ${total} packed.`);
+    }
+  }
+
+  // Gallery
   function renderGallery(t, isOsm) {
     if (isOsm) {
       $("#gallery-section").prop("hidden", true);
       return;
     }
-    $("#gallery").html(
-      t.images.map(function (src, i) {
-        const alt = "Illustration " + (i + 1) + " of " + t.name;
-        return (
-          '<li><button type="button" data-index="' + i + '" aria-label="Enlarge image ' + (i + 1) + '">' +
-          '<img src="' + ui.escapeHtml(src) + '" alt="' + ui.escapeHtml(alt) + '" loading="lazy" width="400" height="240"></button></li>'
-        );
-      }).join("")
-    );
+    const photos = t.images.map(function (src, i) {
+      const alt = `Photo ${i + 1} for ${t.name}`;
+      return `
+        <li>
+          <button type="button" data-index="${i}" aria-label="Enlarge photo ${i + 1}">
+            <img src="${ui.escapeHtml(src)}" alt="${ui.escapeHtml(alt)}" loading="lazy" width="400" height="240">
+          </button>
+        </li>
+      `;
+    });
+    $("#gallery").html(photos.join(""));
     setupLightbox(t);
   }
 
   function setupLightbox(t) {
     const $box = $("#lightbox");
-    const $img = $box.find(".lightbox__img");
-    const $caption = $box.find(".lightbox__caption");
     let current = 0;
     let $opener = null;
 
-    function show(index) {
-      current = (index + t.images.length) % t.images.length; // wrap around
-      $img.attr({ src: t.images[current], alt: "Illustration " + (current + 1) + " of " + t.name });
-      $caption.text(t.name + " · " + (current + 1) + " / " + t.images.length);
-    }
+    $box.find(".lightbox__nav").prop("hidden", t.images.length < 2);
 
-    function open(index, $from) {
-      $opener = $from;
-      show(index);
-      $box.prop("hidden", false).hide().fadeIn(200);
-      $("body").css("overflow", "hidden");
-      $box.find(".lightbox__close").trigger("focus");
+    function show(index) {
+      current = index;
+      if (current < 0) current = t.images.length - 1;
+      if (current >= t.images.length) current = 0;
+
+      $box.find(".lightbox__img").attr({ src: t.images[current], alt: `Photo ${current + 1} for ${t.name}` });
+      $box.find(".lightbox__caption").text(`${t.name} · ${current + 1} / ${t.images.length}`);
     }
 
     function close() {
@@ -286,146 +332,221 @@ $(function () {
       });
     }
 
-    $("#gallery").on("click", "button", function () { open(Number($(this).data("index")), $(this)); });
+    $("#gallery").on("click", "button", function () {
+      $opener = $(this);
+      show(Number($opener.data("index")));
+      $box.prop("hidden", false).hide().fadeIn(200);
+      $("body").css("overflow", "hidden");
+      $box.find(".lightbox__close").trigger("focus");
+    });
+
     $box.find(".lightbox__close").on("click", close);
     $box.find(".lightbox__nav--prev").on("click", function () { show(current - 1); });
     $box.find(".lightbox__nav--next").on("click", function () { show(current + 1); });
-    $box.on("click", function (e) { if (e.target === this) close(); });
-
-    $(document).on("keydown", function (e) {
-      if ($box.prop("hidden")) return;
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") show(current - 1);
-      if (e.key === "ArrowRight") show(current + 1);
-      if (e.key === "Tab") {
-        const $focusable = $box.find("button");
-        const first = $focusable.first()[0];
-        const last = $focusable.last()[0];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
+    $box.on("click", function (event) {
+      if (event.target === this) close();
     });
+
+    $(document).on("keydown", function (event) {
+      if ($box.prop("hidden")) return;
+      if (event.key === "Escape") close();
+      if (event.key === "ArrowLeft") show(current - 1);
+      if (event.key === "ArrowRight") show(current + 1);
+      if (event.key === "Tab") keepFocusInside(event);
+    });
+
+    function keepFocusInside(event) {
+      const $buttons = $box.find("button:visible");
+      const first = $buttons.first()[0];
+      const last = $buttons.last()[0];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   }
 
-  // ---------- Nearby ----------
+  // Nearby
   function renderNearby(t, isOsm) {
-    const done = function (list) { $("#nearby-list").html(list.map(ui.renderTrailCard).join("")); };
     if (isOsm) {
       if (!t.start) return;
       $("#nearby-title").text("Peak and Path picks near this route");
-      api.getNearestTrails(t.start, 3).then(done);
+      api.getNearestTrails(t.start, 3).then(showNearby);
       return;
     }
+
+    function isOther(trail) { return trail.id !== t.id; }
+
     api.getTrails({ region: t.region }).then(function (trails) {
-      const others = trails.filter(function (o) { return o.id !== t.id; }).slice(0, 3);
-      if (others.length) {
-        $("#nearby-title").text("More trails in " + t.region);
-        done(others);
-      } else {
-        api.getNearestTrails(t.start, 4).then(function (near) {
-          done(near.filter(function (o) { return o.id !== t.id; }).slice(0, 3));
-        });
+      const others = trails.filter(isOther).slice(0, 3);
+      if (others.length > 0) {
+        $("#nearby-title").text(`More trails in ${t.region}`);
+        showNearby(others);
+        return;
       }
+      // Ask for 4, because the nearest one is this trail itself
+      api.getNearestTrails(t.start, 4).then(function (nearest) {
+        showNearby(nearest.filter(isOther).slice(0, 3));
+      });
     });
   }
 
-  // ---------- Favourites (logged-in users) ----------
+  function showNearby(trails) {
+    $("#nearby-list").html(trails.map(ui.renderTrailCard).join(""));
+  }
+
+  // Favourites
   function setupFavourite(t) {
     const $btn = $("#fav-btn");
     const $note = $("#fav-note");
-    const user = auth.currentUser();
-    const isFav = function () {
-      return auth.getData("favourites", []).some(function (f) { return f.id === t.id; });
-    };
-    const paint = function () {
-      const fav = isFav();
-      $btn.attr("aria-pressed", String(fav)).text(fav ? "♥ Saved to favourites" : "♡ Save to favourites");
-    };
 
-    if (!user) {
+    if (!auth.currentUser()) {
       $btn.text("♡ Save to favourites").on("click", function () {
-        $note.html('<a href="login.html?next=' + encodeURIComponent("trail.html?id=" + t.id) + '">Log in</a> or <a href="signup.html">sign up</a> to save favourites.');
+        $note.html(`${loginLink(t)} or <a href="signup.html">sign up</a> to save favourites.`);
       });
       return;
     }
-    paint();
-    $btn.on("click", function () {
-      const favs = auth.getData("favourites", []);
-      const next = isFav()
-        ? favs.filter(function (f) { return f.id !== t.id; })
-        : favs.concat({ id: t.id, name: t.name, source: t.source, savedAt: new Date().toISOString() });
-      auth.setData("favourites", next);
-      paint();
-      $note.text(isFav() ? "Saved. You'll find it on your profile." : "Removed from favourites.");
-    });
-  }
 
-  // ---------- Reviews (stored in this browser) ----------
-  function readReviews() {
-    try { return JSON.parse(localStorage.getItem(REVIEWS_KEY)) || {}; } catch (e) { return {}; }
-  }
+    let favourites = auth.getData("favourites", []);
+    let saved = favourites.find(function (f) { return f.id === t.id; }) !== undefined;
 
-  function renderReviews(t) {
-    const all = readReviews();
-    const list = (all[t.id] || []).slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
-    const stars = function (n) { return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n); };
-
-    if (list.length) {
-      const average = list.reduce(function (sum, r) { return sum + r.rating; }, 0) / list.length;
-      $("#reviews-summary").html(
-        "<strong>" + average.toFixed(1) + '</strong><span class="stars" aria-hidden="true">' + stars(Math.round(average)) +
-        "</span><span>" + list.length + (list.length === 1 ? " review" : " reviews") + "</span>"
-      );
-    } else {
-      $("#reviews-summary").html("<p>No reviews yet. Hiked it? Be the first to share how it went.</p>");
+    function updateButton() {
+      $btn.attr("aria-pressed", String(saved));
+      $btn.text(saved ? "♥ Saved to favourites" : "♡ Save to favourites");
     }
 
-    $("#reviews-list").html(
-      list.map(function (r) {
-        return (
-          '<li class="review"><div class="review__head"><span><strong>' + ui.escapeHtml(r.name) + '</strong> · <span class="stars" aria-label="' +
-          r.rating + ' out of 5 stars">' + stars(r.rating) + "</span></span><time datetime=\"" + r.date + "\">" + ui.formatLongDate(r.date) +
-          "</time></div><p>" + ui.escapeHtml(r.text) + "</p></li>"
-        );
-      }).join("")
-    );
+    $btn.on("click", function () {
+      favourites = auth.getData("favourites", []).filter(function (f) { return f.id !== t.id; });
+      saved = !saved;
+      if (saved) {
+        favourites.push({ id: t.id, name: t.name, source: t.source, savedAt: new Date().toISOString() });
+        $note.text("Saved. You'll find it on your profile.");
+      } else {
+        $note.text("Removed from favourites.");
+      }
+      auth.setData("favourites", favourites);
+      updateButton();
+    });
 
+    updateButton();
+  }
+
+  function loginLink(t) {
+    const next = encodeURIComponent(`trail.html?id=${t.id}`);
+    return `<a href="login.html?next=${next}">Log in</a>`;
+  }
+
+  // Reviews
+  function renderReviews(t) {
     const user = auth.currentUser();
-    if (!user) {
-      $("#review-area").html('<p><a href="login.html?next=' + encodeURIComponent("trail.html?id=" + t.id) + '">Log in</a> to write a review.</p>');
+    const reviews = ui.getReviews()[t.id] || [];
+    reviews.sort(function (a, b) { return b.date.localeCompare(a.date); }); // newest first
+
+    renderReviewsSummary(reviews);
+    $("#reviews-list").html(reviews.map(reviewItem).join(""));
+
+    if (user) {
+      renderReviewForm(t, user, reviews);
+    } else {
+      $("#review-area").html(`<p>${loginLink(t)} to write a review.</p>`);
+    }
+  }
+
+  function renderReviewsSummary(reviews) {
+    if (reviews.length === 0) {
+      $("#reviews-summary").html("<p>No reviews yet. Hiked it? Be the first to share how it went.</p>");
       return;
     }
-    const mine = list.find(function (r) { return r.userId === user.id; });
-    $("#review-area").html(
-      '<form class="review-form" id="review-form" novalidate>' +
-      "<h3>" + (mine ? "Update your review" : "Write a review") + "</h3>" +
-      '<fieldset class="rating-input"><legend class="visually-hidden">Rating</legend>' +
-      [5, 4, 3, 2, 1].map(function (n) {
-        return '<label><input type="radio" name="rating" value="' + n + '"' + (mine && mine.rating === n ? " checked" : "") + "> " + n + " ★</label>";
-      }).join("") +
-      "</fieldset>" +
-      '<p class="field-error" id="rating-error"></p>' +
-      '<div class="field"><label for="review-text">Your review</label>' +
-      '<textarea class="textarea" id="review-text" rows="4" maxlength="400" aria-describedby="review-text-error"></textarea>' +
-      '<p class="field-error" id="review-text-error"></p></div>' +
-      '<button class="btn-pp btn-pp--primary" type="submit">Post review</button></form>'
-    );
-    if (mine) $("#review-text").val(mine.text);
+    const total = reviews.reduce(function (sum, review) { return sum + review.rating; }, 0);
+    const average = total / reviews.length;
+    $("#reviews-summary").html(`
+      <strong>${average.toFixed(1)}</strong>
+      <span class="stars" aria-hidden="true">${ui.stars(Math.round(average))}</span>
+      <span>${reviews.length} ${reviews.length === 1 ? "review" : "reviews"}</span>
+    `);
+  }
 
+  function reviewItem(review) {
+    return `
+      <li class="review">
+        <div class="review__head">
+          <span><strong>${ui.escapeHtml(review.name)}</strong> ·
+            <span class="stars" role="img" aria-label="${review.rating} out of 5 stars">${ui.stars(review.rating)}</span>
+          </span>
+          <time datetime="${review.date}">${ui.formatLongDate(review.date)}</time>
+        </div>
+        <p>${ui.escapeHtml(review.text)}</p>
+      </li>
+    `;
+  }
+
+  function renderReviewForm(t, user, reviews) {
+    const mine = reviews.find(function (review) { return review.userId === user.id; });
+    const ratings = [5, 4, 3, 2, 1].map(function (n) {
+      return `<label><input type="radio" name="rating" value="${n}"> ${n} ★</label>`;
+    }).join("");
+
+    $("#review-area").html(`
+      <form class="review-form" id="review-form" novalidate>
+        <h3>${mine ? "Update your review" : "Write a review"}</h3>
+        <fieldset class="rating-input"><legend class="visually-hidden">Rating</legend>${ratings}</fieldset>
+        <p class="field-error" id="rating-error"></p>
+        <div class="field">
+          <label for="review-text">Your review</label>
+          <textarea class="textarea" id="review-text" rows="4" maxlength="400" aria-describedby="review-text-error"></textarea>
+          <p class="field-error" id="review-text-error"></p>
+        </div>
+        <button class="btn-pp btn-pp--primary" type="submit">Post review</button>
+      </form>
+    `);
+
+    if (mine) {
+      $(`input[name="rating"][value="${mine.rating}"]`).prop("checked", true);
+      $("#review-text").val(mine.text);
+      markRating();
+    }
+
+    $("#review-form").on("change", 'input[name="rating"]', markRating);
     $("#review-form").on("submit", function (event) {
       event.preventDefault();
-      const rating = Number($('input[name="rating"]:checked').val());
-      const text = $("#review-text").val().trim();
-      $("#rating-error").text(rating ? "" : "Choose a rating from 1 to 5.");
-      $("#review-text-error").text(text.length >= 10 ? "" : "Write at least 10 characters.");
-      $("#review-text").attr("aria-invalid", String(text.length < 10));
-      if (!rating || text.length < 10) return;
-
-      const reviews = readReviews();
-      const others = (reviews[t.id] || []).filter(function (r) { return r.userId !== user.id; });
-      reviews[t.id] = others.concat({ userId: user.id, name: user.name, trailName: t.name, rating: rating, text: text, date: ui.toIsoDate(ui.today()) });
-      try { localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews)); } catch (e) { /* storage blocked */ }
-      renderReviews(t);
+      submitReview(t, user);
     });
+  }
+
+  function markRating() {
+    $(".rating-input label").removeClass("is-selected");
+    $('input[name="rating"]:checked').closest("label").addClass("is-selected");
+  }
+
+  function submitReview(t, user) {
+    const rating = Number($('input[name="rating"]:checked').val());
+    const text = $("#review-text").val().trim();
+    const isShort = text.length < 10;
+
+    $("#rating-error").text(rating ? "" : "Choose a rating from 1 to 5.");
+    $("#review-text-error").text(isShort ? "Write at least 10 characters." : "");
+    $("#review-text").attr("aria-invalid", String(isShort));
+    if (!rating || isShort) return;
+
+    // Remove my old review for this trail, then add the new one
+    const reviews = ui.getReviews();
+    reviews[t.id] = (reviews[t.id] || []).filter(function (review) { return review.userId !== user.id; });
+    reviews[t.id].push({
+      userId: user.id,
+      name: user.name,
+      trailName: t.name,
+      rating: rating,
+      text: text,
+      date: ui.toIsoDate(ui.today())
+    });
+
+    if (ui.saveReviews(reviews)) {
+      renderReviews(t);
+    } else {
+      $("#review-text-error").text("Your browser is blocking storage, so the review can't be saved.");
+    }
   }
 });

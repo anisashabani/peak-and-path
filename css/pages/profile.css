@@ -1,8 +1,4 @@
-/*
- * Profile page (profile.html) – Issue #39
- * Layout: Flexbox te koka dhe karta, Grid te kolonat dhe listat.
- * Animacione: slide-down te mirëseardhja, pulse te numërimi kur vjen dita e ecjes.
- */
+/* Profile page (profile.html) */
 
 #welcome:not(:empty) {
   padding-top: var(--space-md);
@@ -31,13 +27,14 @@
   to { opacity: 1; transform: none; }
 }
 
-/* ---------- Head (Flexbox) ---------- */
+/* Head */
 .profile-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-md);
-  padding-block: var(--space-lg);
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-lg);
 }
 
 .profile-head__avatar {
@@ -56,7 +53,7 @@
 
 .profile-head h1 {
   margin: 0;
-  font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  font-size: 2.8rem;
 }
 
 .profile-head p {
@@ -92,7 +89,7 @@
   color: var(--color-primary);
 }
 
-/* ---------- Layout (Grid) ---------- */
+/* Layout */
 .profile-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
@@ -144,7 +141,7 @@
   color: var(--color-muted);
 }
 
-/* ---------- Next hike ---------- */
+/* Next hike */
 .next-hike__card {
   display: flex;
   flex-wrap: wrap;
@@ -184,7 +181,6 @@
   text-align: center;
 }
 
-/* Kur kalon ora e nisjes */
 .next-hike__card.is-today .countdown {
   animation: pulse 1.6s ease-in-out infinite;
 }
@@ -201,7 +197,7 @@
   color: #c9d5c4;
 }
 
-/* ---------- Lists ---------- */
+/* Lists */
 .plan-list,
 .my-reviews {
   display: grid;
@@ -242,6 +238,7 @@
   position: relative;
   z-index: 2;
   align-self: flex-start;
+  margin: 0 0 var(--space) 20px;
 }
 
 .empty-note {
@@ -255,7 +252,7 @@
   margin: 0;
 }
 
-/* ---------- Danger zone ---------- */
+/* Danger zone */
 .danger {
   display: grid;
   gap: 10px;
@@ -298,7 +295,7 @@
   }
 }
 
-/* ---------- Responsive ---------- */
+/* Responsive */
 /* Tablet (768px): kolona anësore shkon poshtë */
 @media (max-width: 960px) {
   .profile-layout {
@@ -319,7 +316,12 @@
 /* Telefon (375px): statistikat dy nga dy */
 @media (max-width: 560px) {
   .profile-head {
-    padding-block: var(--space-md);
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
+  }
+
+  .profile-head h1 {
+    font-size: 2rem;
   }
 
   .profile-head__avatar {
