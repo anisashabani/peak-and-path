@@ -6,6 +6,7 @@ import { Container, Alert, Spinner } from "react-bootstrap";
 import SourceSwitch from "../components/SourceSwitch.jsx";
 import TrailFilters from "../components/TrailFilters.jsx";
 import TrailList from "../components/TrailList.jsx";
+import StatusMessage from "../components/StatusMessage.jsx";
 import { DEFAULT_FILTERS, filterTrails, filterOsmRoutes, getRegions } from "../utils/filterTrails.js";
 import { getOsmRoutes } from "../api/osmRoutes.js";
 import "./TrailsPage.css";
@@ -32,7 +33,7 @@ export default function TrailsPage({ trails }) {
 
   const osmCount = { idle: "live", loading: "…", ready: osm.routes.length, error: "offline" }[osm.status];
   const loading = source === "osm" && osm.status === "loading";
-
+  const retryOsm = () => setOsm({ status: "idle", routes: [], error: "" });
   return (
     <>
       <Container as="header" className="pp-explore-head">
@@ -65,7 +66,7 @@ export default function TrailsPage({ trails }) {
           </Alert>
         )}
         {source === "osm" && osm.status === "error" && (
-          <Alert variant="warning" className="pp-notice">{osm.error}</Alert>
+          <StatusMessage error={osm.error} onRetry={retryOsm} />
         )}
         {source === "osm" && osm.status === "ready" && (
           <Alert variant="light" className="pp-notice">

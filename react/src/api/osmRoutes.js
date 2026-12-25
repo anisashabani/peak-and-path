@@ -24,42 +24,29 @@ const SAC_TO_DIFFICULTY = {
   difficult_alpine_hiking: "expert"
 };
 
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
 /** fetch() that gives up after `ms` milliseconds. */
-async function fetchJson(url, options, ms) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), ms);
-  try {
-    const res = await fetch(url, { ...options, signal: controller.signal });
+function fetchJson(url, options, ms) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error("Timeout")), ms);
+  });
+  const request = fetch(url, options).then((res) => {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
+    return res.json();
+  });
+  return Promise.race([request, timeout]).finally(() => clearTimeout(timer));
 }
 
-/**
- * Runs an Overpass query. The public servers are often busy (30–45 s answers, or an instant
- * "502 at capacity"), so: 60 s per try, one retry on the main server, then the next server.
- */
-async function overpass(query) {
+/** Tries the main Overpass server, then the second one. */
+function overpass(query) {
   const options = {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: "data=" + encodeURIComponent(query)
   };
-  const tries = [OVERPASS_ENDPOINTS[0], ...OVERPASS_ENDPOINTS];
-  let lastError;
-  for (const [i, url] of tries.entries()) {
-    if (i) await wait(2000);
-    try {
-      return await fetchJson(url, options, 60000);
-    } catch (error) {
-      lastError = error;
-    }
-  }
-  throw lastError;
+  return fetchJson(OVERPASS_ENDPOINTS[0], options, 60000).catch(() =>
+    fetchJson(OVERPASS_ENDPOINTS[1], options, 60000)
+  );
 }
 
 /** Turns an OSM relation into the same shape the trail cards use. */
@@ -103,9 +90,9 @@ function writeCache(routes) {
 }
 
 /** @returns {Promise<object[]>} the routes, or rejects with a message that can be shown */
-export async function getOsmRoutes() {
+export function getOsmRoutes() {
   const cached = readCache();
-  if (cached) return cached;
+  if (cached) return Promise.resolve(cached);
 
   const byArea =
     '[out:json][timeout:25];' +
@@ -114,16 +101,17 @@ export async function getOsmRoutes() {
   const b = KOSOVO_BOUNDS;
   const byBox = `[out:json][timeout:25];relation["route"="hiking"](${b.south},${b.west},${b.north},${b.east});out tags center;`;
 
-  try {
-    let data = await overpass(byArea);
-    if (!data.elements?.length) data = await overpass(byBox);
-    const routes = (data.elements || [])
-      .map(toRoute)
-      .filter((r) => r.start && isInKosovo(r.start))
-      .sort((x, y) => x.networkRank - y.networkRank || x.name.localeCompare(y.name));
-    writeCache(routes);
-    return routes;
-  } catch {
-    throw new Error("We couldn't reach OpenStreetMap right now. Showing Peak and Path picks only.");
-  }
+  return overpass(byArea)
+    .then((data) => (data.elements?.length ? data : overpass(byBox)))
+    .then((data) => {
+      const routes = (data.elements || [])
+        .map(toRoute)
+        .filter((r) => r.start && isInKosovo(r.start))
+        .sort((x, y) => x.networkRank - y.networkRank || x.name.localeCompare(y.name));
+      writeCache(routes);
+      return routes;
+    })
+    .catch(() => {
+      throw new Error("We couldn't reach OpenStreetMap right now. Switch to Peak and Path picks to see our trails.");
+    });
 }

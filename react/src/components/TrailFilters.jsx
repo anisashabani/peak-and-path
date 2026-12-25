@@ -6,7 +6,7 @@
 //   onChange  - function(newFilters) that TrailsPage uses to update its state
 //   onReset   - function() that clears every filter
 // This component doesn't keep the filters itself: it shows them and reports changes ("lifting state up").
-// OWNER: A4
+
 import { Form, Button } from "react-bootstrap";
 import { DIFFICULTY } from "./DifficultyBadge.jsx";
 import "./TrailFilters.css";
