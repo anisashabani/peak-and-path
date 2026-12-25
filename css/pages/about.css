@@ -60,7 +60,7 @@
 
 .counter__value {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  font-size: 3.5rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -250,10 +250,22 @@
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .counter__value {
+    font-size: 3rem;
+  }
+}
+
 @media (max-width: 860px) {
   .mission {
     grid-template-columns: 1fr;
     gap: var(--space-lg);
+  }
+}
+
+@media (max-width: 560px) {
+  .counter__value {
+    font-size: 2.5rem;
   }
 }
 
