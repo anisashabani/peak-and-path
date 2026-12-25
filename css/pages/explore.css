@@ -235,9 +235,9 @@ output {
 }
 
 @media (max-width: 600px) {
-  .source-switch {
-    width: 100%;
   .explore-head h1 { font-size: 2rem; }
+  .source-switch {
+  width: 100%;
   }
 
   .source-switch__btn {
