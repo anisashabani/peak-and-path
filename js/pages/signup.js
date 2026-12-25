@@ -1,5 +1,5 @@
 /* =========================================================
-   signup.js – Faqja Sign Up (Issue #37)
+   signup.js – Faqja Sign Up
    - Fuqia e fjalëkalimit live (shiriti + lista e rregullave)
    - Validim i formës, butoni Show/Hide
    - Regjistrimi me PeakAuth.signUp (js/auth.js)
@@ -8,22 +8,6 @@
 
 $(function () {
   const auth = window.PeakAuth;
-  const NAME_RE = /^[\p{L}' -]{2,60}$/u;
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-  // Rregullat e fjalëkalimit. "id" përputhet me data-rule te <li> në signup.html
-  const RULES = [
-    { id: 'length', test: function (p) { return p.length >= 8; } },
-    { id: 'upper', test: function (p) { return /[A-Z]/.test(p); } },
-    { id: 'number', test: function (p) { return /\d/.test(p); } },
-    { id: 'symbol', test: function (p) { return /[^A-Za-z0-9\s]/.test(p); } }
-  ];
-
-  // I njëjti ridrejtim i sigurt si te login.js
-  function safeNext() {
-    const next = new URLSearchParams(location.search).get('next') || '';
-    return /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(next) ? next : 'profile.html';
-  }
 
   function setError($field, errorId, message) {
     $('#' + errorId).text(message || '');
@@ -49,32 +33,55 @@ $(function () {
   });
 
   /* ---------- Fuqia e fjalëkalimit (live) ---------- */
-  const $password = $('#s-password');
-  const $bar = $('#strength-bar');
+  const RULES_COUNT = 4;
 
-  // Kthen listën e rregullave që i plotëson fjalëkalimi
-  function metRules(password) {
-    return RULES.filter(function (rule) { return rule.test(password); });
+  // Kontrollon çdo shkronjë. Emrat e rregullave janë si data-rule te signup.html
+  function checkPassword(password) {
+    const rules = { length: password.length >= 8, upper: false, number: false, symbol: false };
+
+    for (const char of password) {
+      if (auth.hasNumber(char)) {
+        rules.number = true;
+      } else if (char.toUpperCase() !== char.toLowerCase()) {
+        // Vetëm shkronjat kanë formë të madhe dhe të vogël
+        if (char === char.toUpperCase()) rules.upper = true;
+      } else if (char !== ' ') {
+        rules.symbol = true;
+      }
+    }
+    return rules;
+  }
+
+  // Sa rregulla janë plotësuar
+  function countRules(rules) {
+    let count = 0;
+    for (const name in rules) {
+      if (rules[name]) count++;
+    }
+    return count;
   }
 
   function updateStrength() {
-    const password = $password.val();
-    const met = metRules(password);
+    const password = $('#s-password').val();
+    const rules = checkPassword(password);
+    const count = countRules(rules);
 
     // Shëno çdo rregull si të plotësuar ose jo
-    RULES.forEach(function (rule) {
-      const done = met.some(function (m) { return m.id === rule.id; });
-      $('#s-password-rules [data-rule="' + rule.id + '"]').toggleClass('is-met', done);
-    });
+    for (const name in rules) {
+      $('#s-password-rules [data-rule="' + name + '"]').toggleClass('is-met', rules[name]);
+    }
 
     // Shiriti: 25% për çdo rregull; ngjyra sipas numrit të rregullave
-    const level = met.length <= 2 ? 'is-weak' : met.length === 3 ? 'is-ok' : 'is-strong';
-    $bar
-      .css('width', password ? (met.length / RULES.length) * 100 + '%' : '0')
-      .removeClass('is-weak is-ok is-strong')
-      .addClass(password ? level : '');
+    let level = 'is-weak';
+    if (count === 3) level = 'is-ok';
+    if (count === RULES_COUNT) level = 'is-strong';
+
+    $('#strength-bar').removeClass('is-weak is-ok is-strong').css('width', '0');
+    if (password !== '') {
+      $('#strength-bar').addClass(level).css('width', count * 25 + '%');
+    }
   }
-  $password.on('input', updateStrength);
+  $('#s-password').on('input', updateStrength);
 
   /* ---------- Nëse je tashmë i kyçur ---------- */
   const current = auth.currentUser();
@@ -86,60 +93,73 @@ $(function () {
       .find('strong').text(current.name);
   }
 
-  /* ---------- Dërgimi i formës ---------- */
-  function validate() {
-    const name = $('#s-name').val().trim();
-    const email = $('#s-email').val().trim();
-    const password = $password.val();
-    const confirm = $('#s-confirm').val();
-    const missing = RULES.length - metRules(password).length;
+  /* ---------- Validimi: çdo funksion kthen mesazhin e gabimit, ose '' ---------- */
 
-    const checks = [
-      setError($('#s-name'), 's-name-error',
-        !name ? 'Please enter your name.' :
-        !NAME_RE.test(name) ? 'Use letters only (at least 2).' : ''),
-      setError($('#s-email'), 's-email-error',
-        !email ? 'Please enter your email.' :
-        !EMAIL_RE.test(email) ? 'This email doesn\'t look right, e.g. name@example.com.' : ''),
-      setError($password, 's-password-error',
-        !password ? 'Please choose a password.' :
-        missing > 0 ? 'Your password still misses ' + missing + (missing === 1 ? ' rule' : ' rules') + ' from the list.' : ''),
-      setError($('#s-confirm'), 's-confirm-error',
-        !confirm ? 'Please type your password again.' :
-        confirm !== password ? 'The passwords don\'t match.' : ''),
-      setError($('#s-terms'), 's-terms-error',
-        !$('#s-terms').is(':checked') ? 'Please tick this box to continue.' : '')
-    ];
-
-    return checks.every(Boolean);
+  function nameError(name) {
+    if (name === '') return 'Please enter your name.';
+    if (name.length < 2 || auth.hasNumber(name)) return 'Use letters only (at least 2).';
+    return '';
   }
 
+  function emailError(email) {
+    if (email === '') return 'Please enter your email.';
+    if (!auth.isValidEmail(email)) return 'This email doesn\'t look right, e.g. name@example.com.';
+    return '';
+  }
+
+  function passwordError(password) {
+    if (password === '') return 'Please choose a password.';
+    const missing = RULES_COUNT - countRules(checkPassword(password));
+    if (missing === 1) return 'Your password still misses 1 rule from the list.';
+    if (missing > 1) return 'Your password still misses ' + missing + ' rules from the list.';
+    return '';
+  }
+
+  function confirmError(confirm, password) {
+    if (confirm === '') return 'Please type your password again.';
+    if (confirm !== password) return 'The passwords don\'t match.';
+    return '';
+  }
+
+  // Kthen true nëse të gjitha fushat janë në rregull
+  function validate() {
+    const password = $('#s-password').val();
+    const termsError = $('#s-terms').is(':checked') ? '' : 'Please tick this box to continue.';
+
+    const checks = [
+      setError($('#s-name'), 's-name-error', nameError($('#s-name').val().trim())),
+      setError($('#s-email'), 's-email-error', emailError($('#s-email').val().trim())),
+      setError($('#s-password'), 's-password-error', passwordError(password)),
+      setError($('#s-confirm'), 's-confirm-error', confirmError($('#s-confirm').val(), password)),
+      setError($('#s-terms'), 's-terms-error', termsError)
+    ];
+    return !checks.includes(false);
+  }
+
+  /* ---------- Dërgimi i formës ---------- */
   $('#signup-form').on('submit', function (event) {
     event.preventDefault();
     if (!validate()) {
-      $(this).find('[aria-invalid="true"]').first().trigger('focus');
+      $(this).find('[aria-invalid="true"]').first().focus();
       return;
     }
 
-    const $submit = $(this).find('[type="submit"]').prop('disabled', true).text('Creating account…');
-
-    // signUp kthen Promise: then = llogaria u krijua, catch = gabim (p.sh. email-i ekziston)
-    auth.signUp({
+    const result = auth.signUp({
       name: $('#s-name').val(),
       email: $('#s-email').val(),
-      password: $password.val(),
+      password: $('#s-password').val(),
       level: $('#s-level').val()
-    })
-      .then(function (user) {
-        showResult('success', 'Welcome, ' + user.name.split(' ')[0] + '! Your account is ready. Taking you to your profile…');
-        setTimeout(function () {
-          location.href = safeNext();
-        }, 1200);
-      })
-      .catch(function (error) {
-        showResult('error', error.message);
-        $submit.prop('disabled', false).text('Create account');
-        if (error.message.indexOf('email') !== -1) $('#s-email').trigger('focus');
-      });
+    });
+    if (result.error) {
+      showResult('error', result.error);
+      $('#s-email').focus();
+      return;
+    }
+
+    $(this).find('[type="submit"]').prop('disabled', true);
+    showResult('success', 'Welcome, ' + result.user.name.split(' ')[0] + '! Your account is ready. Taking you there…');
+    setTimeout(function () {
+      location.href = auth.safeNext();
+    }, 1200);
   });
 });

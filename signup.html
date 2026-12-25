@@ -72,10 +72,10 @@
         <h1 id="signup-title">Create your account</h1>
         <p class="auth__sub">Already have one? <a href="login.html">Log in</a></p>
 
-        <!-- Shown by JavaScript (Issue #37) when the user is already logged in -->
+        <!-- Shown by JavaScript when the user is already logged in -->
         <div id="already" hidden></div>
 
-        <!-- novalidate: validation messages will come from our JavaScript (Issue #37) -->
+        <!-- novalidate: validation messages come from our JavaScript -->
         <form class="auth__form" id="signup-form" novalidate>
           <div class="field">
             <label for="s-name">Full name</label>
@@ -92,10 +92,11 @@
           <div class="field">
             <label for="s-password">Password</label>
             <div class="password-wrap">
-              <input class="input" id="s-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="s-password-rules s-password-error">
+              <input class="input" id="s-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="s-password-hint s-password-rules s-password-error">
               <!-- Show/hide toggle: aria-pressed tells screen readers if the password is visible -->
               <button class="password-toggle" type="button" aria-label="Show password" aria-controls="s-password" aria-pressed="false">Show</button>
             </div>
+            <p class="field-hint" id="s-password-hint">This is a demo. Don't use a real password.</p>
             <!-- Strength bar: filled by JavaScript as the user types -->
             <div class="strength" aria-hidden="true"><span class="strength__bar" id="strength-bar"></span></div>
             <!-- Password rules: JavaScript marks each rule (data-rule) as met -->
@@ -124,7 +125,7 @@
             </select>
           </div>
 
-          <label class="check-line"><input type="checkbox" id="s-terms" name="terms" required aria-describedby="s-terms-error"> I understand this is a student demo and my account is stored only in this browser.</label>
+          <label class="check-line"><input type="checkbox" id="s-terms" name="terms" required aria-describedby="s-terms-error"> I understand this is a student demo: my account is stored only in this browser.</label>
           <p class="field-error" id="s-terms-error"></p>
 
           <button class="btn-pp btn-pp--accent auth__submit" type="submit">Create account</button>
@@ -174,7 +175,7 @@
     </div>
   </footer>
 
-  <!-- Same script order as the other pages; js/pages/signup.js comes in Issue #37 -->
+  <!-- Same script order as the other pages -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="data/trails.js"></script>
   <script src="js/api.js"></script>
