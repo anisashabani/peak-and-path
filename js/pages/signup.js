@@ -1,5 +1,5 @@
 /* =========================================================
-   signup.js – Faqja Sign Up (Issue #37)
+   signup.js – Faqja Sign Up
    - Fuqia e fjalëkalimit live (shiriti + lista e rregullave)
    - Validim i formës, butoni Show/Hide
    - Regjistrimi me PeakAuth.signUp (js/auth.js)
@@ -18,12 +18,6 @@ $(function () {
     { id: 'number', test: function (p) { return /\d/.test(p); } },
     { id: 'symbol', test: function (p) { return /[^A-Za-z0-9\s]/.test(p); } }
   ];
-
-  // I njëjti ridrejtim i sigurt si te login.js
-  function safeNext() {
-    const next = new URLSearchParams(location.search).get('next') || '';
-    return /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(next) ? next : 'profile.html';
-  }
 
   function setError($field, errorId, message) {
     $('#' + errorId).text(message || '');
@@ -133,7 +127,7 @@ $(function () {
       .then(function (user) {
         showResult('success', 'Welcome, ' + user.name.split(' ')[0] + '! Your account is ready. Taking you to your profile…');
         setTimeout(function () {
-          location.href = safeNext();
+          location.href = auth.safeNext();
         }, 1200);
       })
       .catch(function (error) {

@@ -1,6 +1,6 @@
 /* =========================================================
    auth.js – Llogaritë: regjistrimi, hyrja dhe sesioni
-   Peak and Path (Issue #29)
+   Peak and Path
 
    - Përdoruesit ruhen në localStorage ("pp-users").
    - Fjalëkalimi nuk ruhet kurrë si tekst: ruhet vetëm
@@ -194,6 +194,13 @@
     return false;
   }
 
+  // Faqja ku kthehet përdoruesi pas hyrjes (?next=...).
+  // Lejohen vetëm faqet e këtij sajti, p.sh. "trail.html?id=hajla".
+  function safeNext() {
+    const next = new URLSearchParams(window.location.search).get('next') || '';
+    return /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(next) ? next : 'profile.html';
+  }
+
   /* ---------- Të dhënat e përdoruesit (të preferuarat, planet) ---------- */
   // Çdo përdorues ka çelësin e vet, p.sh. "pp-plans-u-lq3x9"
 
@@ -233,6 +240,7 @@
     updateProfile: updateProfile,
     deleteAccount: deleteAccount,
     requireLogin: requireLogin,
+    safeNext: safeNext,
     getData: getData,
     setData: setData,
     initials: initials
