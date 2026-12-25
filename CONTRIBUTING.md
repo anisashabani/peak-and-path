@@ -37,7 +37,7 @@ Inside a phase, start with the Issues the others depend on (see "Varet nga" in e
 - Pages get trail data only through `js/api.js` (`getTrails`, `getTrailById`, `getRegions`, `getStats`, plus the OpenStreetMap and weather helpers). The functions that load data return a Promise.
 - `api.js` checks every trail against the Kosovo bounding box: `lat 41.85–43.27`, `lng 20.01–21.80`. A trail outside it is dropped with a `console.warn`.
 - `js/map.js` creates Leaflet maps with `maxBounds` set to that box, `maxBoundsViscosity: 1.0` and `minZoom: 8`, so the map can't leave Kosovo.
-- Region names are the ones used in `data/trails.js`: Rugova, Accursed Mountains, Sharr Mountains, Pashtrik, Koritnik, Mirusha, Germia, Batllava, Kaçanik.
+- Region names are the ones used in `data/trails.js`: Rugova, Bjeshkët e Nemuna, Malet e Sharrit, Pashtrik, Koritnik, Mirusha, Germia, Batllava, Kaçanik.
 
 ## Data honesty
 

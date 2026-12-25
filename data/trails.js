@@ -13,7 +13,7 @@ window.PP_TRAILS = [
   {
     id: "gjeravica",
     name: "Gjeravica Summit",
-    region: "Accursed Mountains",
+    region: "Bjeshkët e Nemuna",
     municipality: "Deçan",
     difficulty: "hard",
     distanceKm: 16, // approx
@@ -47,7 +47,7 @@ window.PP_TRAILS = [
     summit: { lat: 42.7733, lng: 20.2725 },
     featured: true,
     description:
-      "The highest peak in the northern part of the Accursed Mountains, on the border with Montenegro. From Pepaj the trail climbs through pastures to a ridge with views over the whole Rugova Gorge.",
+      "The highest peak in the northern part of Bjeshkët e Nemuna, on the border with Montenegro. From Pepaj the trail climbs through pastures to a ridge with views over the whole Rugova Gorge.",
     gear: ["Hiking boots", "Jacket", "1.5 litres of water", "Food", "Sun cream", "Offline map"],
     images: ["assets/img/trails/hajla-1.jpg"],
     profile: [1300, 1420, 1560, 1700, 1820, 1950, 2050, 2160, 2250, 2330, 2380, 2403]
@@ -136,7 +136,7 @@ window.PP_TRAILS = [
   {
     id: "luboten",
     name: "Luboten Summit",
-    region: "Sharr Mountains",
+    region: "Malet e Sharrit",
     municipality: "Ferizaj / Shtërpcë",
     difficulty: "hard",
     distanceKm: 15, // approx
@@ -149,7 +149,7 @@ window.PP_TRAILS = [
     summit: { lat: 42.2, lng: 21.105 },
     featured: false,
     description:
-      "The pyramid you can see from Ferizaj. A long, steady climb to the cone-shaped summit, with views over the Sharr Mountains and North Macedonia.",
+      "The pyramid you can see from Ferizaj. A long, steady climb to the cone-shaped summit, with views over Malet e Sharrit and North Macedonia.",
     gear: ["Hiking boots", "Trekking poles", "Jacket", "2 litres of water", "Food", "Head torch"],
     images: ["assets/img/trails/luboten-1.jpg"],
     profile: [1200, 1330, 1460, 1600, 1740, 1880, 2000, 2110, 2220, 2330, 2420, 2498]
@@ -157,7 +157,7 @@ window.PP_TRAILS = [
   {
     id: "marijash",
     name: "Marijash Peak",
-    region: "Accursed Mountains",
+    region: "Bjeshkët e Nemuna",
     municipality: "Deçan",
     difficulty: "expert",
     distanceKm: 22, // approx
@@ -170,7 +170,7 @@ window.PP_TRAILS = [
     summit: { lat: 42.6142, lng: 20.1017 },
     featured: false,
     description:
-      "One of the highest peaks of the Accursed Mountains, near the Montenegrin border. A long day with route-finding on unmarked ground: only for experienced hikers or with a guide.",
+      "One of the highest peaks of Bjeshkët e Nemuna, near the Montenegrin border. A long day with route-finding on unmarked ground: only for experienced hikers or with a guide.",
     gear: ["Hiking boots", "GPS or offline map", "3 litres of water", "Food for 2 meals", "First-aid kit", "Head torch"],
     images: ["assets/img/trails/marijash-1.jpg"],
     profile: [930, 1100, 1300, 1500, 1690, 1860, 2010, 2150, 2280, 2390, 2480, 2533]
@@ -191,7 +191,7 @@ window.PP_TRAILS = [
     summit: { lat: 42.0817, lng: 20.5625 },
     featured: false,
     description:
-      "The main summit of Koritnik in southern Kosovo, on the border with Albania. Wide pastures and views over Opoja and the Sharr Mountains.",
+      "The main summit of Koritnik in southern Kosovo, on the border with Albania. Wide pastures and views over Opoja and Malet e Sharrit.",
     gear: ["Hiking boots", "Jacket", "2 litres of water", "Food", "Hat"],
     images: ["assets/img/trails/koritnik-1.jpg"],
     profile: [1190, 1320, 1450, 1580, 1710, 1840, 1960, 2070, 2170, 2260, 2340, 2393]
@@ -251,7 +251,7 @@ window.PP_TRAILS = [
     start: { lat: 42.23, lng: 21.255 }, // approx
     featured: false,
     description:
-      "A trail above the gorge where the Lepenc river cuts between the Sharr and Karadak mountains, with views over the river and the old railway. The photo shows the Lepenc river near Shtërpcë, upstream of the gorge.",
+      "A trail above the gorge where the Lepenc river cuts between Malet e Sharrit and Karadak, with views over the river and the old railway. The photo shows the Lepenc river near Shtërpcë, upstream of the gorge.",
     gear: ["Hiking boots", "1.5 litres of water", "Food", "Jacket"],
     images: ["assets/img/trails/kacanik-1.jpg"],
     profile: [450, 520, 590, 650, 710, 770, 820, 860, 890, 900, 880, 840]

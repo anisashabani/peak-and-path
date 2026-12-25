@@ -51,9 +51,9 @@ window.PP_POSTS = [
     readMin: 6,
     image: "assets/img/trails/marijash-1.jpg",
     trailIds: ["gjeravica", "marijash"],
-    excerpt: "The cross-border trail through Kosovo, Albania and Montenegro has some of its wildest stages in the Accursed Mountains.",
+    excerpt: "The cross-border trail through Kosovo, Albania and Montenegro has some of its wildest stages in Bjeshkët e Nemuna.",
     body: [
-      "Peaks of the Balkans is a long-distance, multi-day trail that loops through the mountains where Kosovo, Albania and Montenegro meet. Several of its stages run through western Kosovo, in the Accursed Mountains (Bjeshkët e Nemuna) above Peja and Deçan.",
+      "Peaks of the Balkans is a long-distance, multi-day trail that loops through the mountains where Kosovo, Albania and Montenegro meet. Several of its stages run through western Kosovo, in Bjeshkët e Nemuna above Peja and Deçan.",
       "## What it's like",
       "Expect long days, big climbs, high pastures and nights in village guesthouses. Many hikers walk only part of it, which is a good way to try the route.",
       "## Crossing borders",
