@@ -16,12 +16,12 @@ window.PP_POSTS = [
     body: [
       "You don't need a mountain summit for your first hike. The best first trail is short, close to home and easy to leave if the weather turns. In Kosovo that means forests at the edge of town and short walks to waterfalls and springs.",
       "## Pick an easy trail",
-      "Look for trails marked Easy on Peak and Path: under 300 m of climbing and a clear path. Germia, right next to Prishtina, has marked loops through beech and oak forest. The Mirusha waterfalls and the White Drin spring near Peja are short walks with a big reward at the end.",
+      "Look for trails marked Easy on Peak and Path: under 300 m of climbing and a clear path. Germia, right next to Prishtina, has marked loops through beech and oak forest. The Mirusha waterfalls and the Drini i Bardhë spring near Peja are short walks with a big reward at the end.",
       "## Plan the time",
       "Take the estimated time on the trail page and add breaks. A two-hour trail easily becomes three with photos and a snack. Start in the morning, so you have daylight to spare.",
       "## Bring the basics",
       "Comfortable shoes with grip, water, a snack, a light jacket and a charged phone. That's enough for an easy trail. Tell someone where you're going, even for a short walk.",
-      "When the easy trails feel comfortable, try a Moderate one like the Rugova Gorge Trail. The Adventure Planner can build a checklist for you."
+      "When the easy trails feel comfortable, try a Moderate one like Gryka e Rugovës. The Adventure Planner can build a checklist for you."
     ]
   },
   {
@@ -91,7 +91,7 @@ window.PP_POSTS = [
     trailIds: ["rugova-kanioni"],
     excerpt: "Small habits that keep Kosovo's trails clean and its wildlife wild.",
     body: [
-      "Popular places like the Rugova Gorge get busier every year. These seven habits help keep them beautiful.",
+      "Popular places like Gryka e Rugovës get busier every year. These seven habits help keep them beautiful.",
       "## The habits",
       "1. Plan ahead and know the rules of national parks. 2. Stay on the path. 3. Take all your rubbish home. 4. Leave flowers, stones and wood where you find them. 5. Don't light fires outside marked places. 6. Keep your distance from animals and never feed them. 7. Keep noise down so everyone can enjoy the quiet.",
       "If you see rubbish on the trail, picking up one or two pieces makes a real difference."

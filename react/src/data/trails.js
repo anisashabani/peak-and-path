@@ -9,7 +9,7 @@
 const trails = [
   {
     id: "gjeravica",
-    name: "Gjeravica Summit",
+    name: "Maja e Gjeravicës",
     region: "Bjeshkët e Nemuna",
     municipality: "Deçan",
     difficulty: "hard",
@@ -30,7 +30,7 @@ const trails = [
   },
   {
     id: "hajla",
-    name: "Hajla Peak",
+    name: "Maja e Hajlës",
     region: "Rugova",
     municipality: "Pejë",
     difficulty: "hard",
@@ -44,14 +44,14 @@ const trails = [
     summit: { lat: 42.7733, lng: 20.2725 },
     featured: true,
     description:
-      "The highest peak in the northern part of Bjeshkët e Nemuna, on the border with Montenegro. From Pepaj the trail climbs through pastures to a ridge with views over the whole Rugova Gorge.",
+      "Hajla is the highest peak in the northern part of Bjeshkët e Nemuna, on the border with Montenegro. From Pepaj the trail climbs through pastures to a ridge with views over the whole of Gryka e Rugovës.",
     gear: ["Hiking boots", "Jacket", "1.5 litres of water", "Food", "Sun cream", "Offline map"],
     images: ["./img/trails/hajla-1.jpg"],
     profile: [1300, 1420, 1560, 1700, 1820, 1950, 2050, 2160, 2250, 2330, 2380, 2403]
   },
   {
     id: "rugova-kanioni",
-    name: "Rugova Gorge Trail",
+    name: "Gryka e Rugovës",
     region: "Rugova",
     municipality: "Pejë",
     difficulty: "moderate",
@@ -71,7 +71,7 @@ const trails = [
   },
   {
     id: "mirusha",
-    name: "Mirusha Waterfalls",
+    name: "Ujëvarat e Mirushës",
     region: "Mirusha",
     municipality: "Malishevë / Klinë",
     difficulty: "easy",
@@ -91,7 +91,7 @@ const trails = [
   },
   {
     id: "germia",
-    name: "Germia Forest Loop",
+    name: "Shtegu i Gërmisë",
     region: "Germia",
     municipality: "Prishtinë",
     difficulty: "easy",
@@ -111,7 +111,7 @@ const trails = [
   },
   {
     id: "pashtrik",
-    name: "Pashtrik Summit",
+    name: "Maja e Pashtrikut",
     region: "Pashtrik",
     municipality: "Prizren / Gjakovë",
     difficulty: "moderate",
@@ -132,7 +132,7 @@ const trails = [
   },
   {
     id: "luboten",
-    name: "Luboten Summit",
+    name: "Maja e Lubotenit",
     region: "Malet e Sharrit",
     municipality: "Ferizaj / Shtërpcë",
     difficulty: "hard",
@@ -153,7 +153,7 @@ const trails = [
   },
   {
     id: "marijash",
-    name: "Marijash Peak",
+    name: "Maja e Marijashit",
     region: "Bjeshkët e Nemuna",
     municipality: "Deçan",
     difficulty: "expert",
@@ -174,7 +174,7 @@ const trails = [
   },
   {
     id: "koritnik",
-    name: "Pikëllima Peak (Koritnik)",
+    name: "Maja e Pikëllimës (Koritnik)",
     region: "Koritnik",
     municipality: "Dragash",
     difficulty: "hard",
@@ -188,14 +188,14 @@ const trails = [
     summit: { lat: 42.0817, lng: 20.5625 },
     featured: false,
     description:
-      "The main summit of Koritnik in southern Kosovo, on the border with Albania. Wide pastures and views over Opoja and Malet e Sharrit.",
+      "Pikëllima is the main summit of Koritnik in southern Kosovo, on the border with Albania. Wide pastures and views over Opoja and Malet e Sharrit.",
     gear: ["Hiking boots", "Jacket", "2 litres of water", "Food", "Hat"],
     images: ["./img/trails/koritnik-1.jpg"],
     profile: [1190, 1320, 1450, 1580, 1710, 1840, 1960, 2070, 2170, 2260, 2340, 2393]
   },
   {
     id: "radavc",
-    name: "White Drin Spring",
+    name: "Burimi i Drinit të Bardhë",
     region: "Rugova",
     municipality: "Pejë",
     difficulty: "easy",
@@ -208,14 +208,14 @@ const trails = [
     start: { lat: 42.73, lng: 20.205 }, // approx. Radavc village
     featured: false,
     description:
-      "A short walk to the spring of the White Drin and the waterfall next to Radavc Cave. Easy and beautiful in every season.",
+      "A short walk to the spring of Drini i Bardhë (White Drin) and the waterfall next to Shpella e Radavcit. Easy and beautiful in every season.",
     gear: ["Trainers", "Water", "Light jacket"],
     images: ["./img/trails/radavc-1.jpg"],
     profile: [500, 520, 540, 560, 575, 590, 600, 610, 620, 615, 600, 590]
   },
   {
     id: "batllava",
-    name: "Batllava Lake Loop",
+    name: "Liqeni i Batllavës",
     region: "Batllava",
     municipality: "Podujevë",
     difficulty: "easy",
@@ -228,14 +228,14 @@ const trails = [
     start: { lat: 42.84, lng: 21.31 }, // approx
     featured: false,
     description:
-      "A quiet walk around Batllava Lake, through woods and fields. Good on warm days and for large groups.",
+      "A quiet walk around the lake, through woods and fields. Good on warm days and for large groups.",
     gear: ["Trainers", "Water", "Hat", "Picnic food"],
     images: ["./img/trails/batllava-1.jpg"],
     profile: [600, 620, 650, 680, 700, 720, 700, 670, 640, 620, 610, 600]
   },
   {
     id: "kacanik",
-    name: "Kaçanik Gorge",
+    name: "Gryka e Kaçanikut",
     region: "Kaçanik",
     municipality: "Kaçanik",
     difficulty: "moderate",
