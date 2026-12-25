@@ -48,18 +48,16 @@
     });
   }
 
-  /** fetch() that gives up after `ms` milliseconds. */
+  /** $.ajax that gives up after `ms` milliseconds. */
   function fetchJson(url, options, ms) {
-    const controller = new AbortController();
-    const timer = setTimeout(function () { controller.abort(); }, ms || 20000);
-    return fetch(url, Object.assign({}, options, { signal: controller.signal }))
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .finally(function () { clearTimeout(timer); });
+    const settings = Object.assign({ url: url, dataType: "json", timeout: ms || 20000 }, options);
+    return new Promise(function (resolve, reject) {
+      $.ajax(settings).then(resolve, function (xhr, status) {
+        reject(new Error(status === "timeout" ? "Timeout" : "HTTP " + xhr.status));
+      });
+    });
   }
-
+  
   /** localStorage cache with an expiry time (kept between visits, so slow Overpass calls run rarely). */
   const cache = {
     get: function (key) {
@@ -165,25 +163,13 @@
   // 2. OpenStreetMap hiking routes (Overpass API)
   // =====================================================================
 
-  /** Waits `ms` milliseconds (used between Overpass retries). */
-  function wait(ms) {
-    return new Promise(function (resolve) { setTimeout(resolve, ms); });
-  }
 
-  /**
-   * Runs an Overpass query. The public servers are often busy: an answer can take 30–45 s,
-   * and a full server replies "502 at capacity" at once. So we allow 60 s per try,
-   * retry the main server once after a short pause, then try the next server.
-   */
+    /** Tries the main Overpass server, then the second one. */
   function overpass(query) {
-    const body = "data=" + encodeURIComponent(query);
-    const options = { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body };
-    const tries = [OVERPASS_ENDPOINTS[0], OVERPASS_ENDPOINTS[0]].concat(OVERPASS_ENDPOINTS.slice(1));
-    return tries.reduce(function (attempt, url, i) {
-      return attempt.catch(function () {
-        return wait(i ? 2000 : 0).then(function () { return fetchJson(url, options, 60000); });
-      });
-    }, Promise.reject(new Error("start")));
+    const options = { method: "POST", data: { data: query } };
+    return fetchJson(OVERPASS_ENDPOINTS[0], options, 60000).catch(function () {
+      return fetchJson(OVERPASS_ENDPOINTS[1], options, 60000);
+    });
   }
 
   const NETWORK_NAMES = { iwn: "International", nwn: "National", rwn: "Regional", lwn: "Local" };
@@ -252,8 +238,7 @@
         return routes;
       })
       .catch(function () {
-        throw new Error("We couldn't reach OpenStreetMap right now. Showing Peak and Path picks only.");
-      });
+        throw new Error("We couldn't reach OpenStreetMap right now. Switch to Peak and Path picks to see our trails.");      });
   }
 
   /** One OSM route with its full line geometry (for drawing it on the map). */
