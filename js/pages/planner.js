@@ -181,6 +181,20 @@ $(function () {
     loadWeather(trail);
   }
 
+  function daylightText(plan) {
+    const sunset = sunsetFor(plan);
+    const margin = toMinutes(sunset.time) - plan.finishMin;
+    const about = sunset.exact ? '' : 'about ';
+
+    if (margin < 0) {
+      return 'Warning: you would finish after sunset (' + about + sunset.time + '). Start earlier or pick a shorter trail.';
+    }
+    if (margin < 30) {
+      return 'Tight: sunset is at ' + about + sunset.time + ', only ' + margin + ' min after you finish. Take a head torch.';
+    }
+    return 'Daylight is fine: sunset is at ' + about + sunset.time + '.';
+  }
+
   function renderTimeline(plan) {
     const $list = $('#plan-timeline').empty();
     let $note = $('#plan-daylight');
@@ -194,18 +208,7 @@ $(function () {
       $('<li>').append($('<strong>').text(toClock(step.at)), ' ', document.createTextNode(step.text)).appendTo($list);
     });
 
-    const sunset = sunsetFor(plan);
-    const margin = toMinutes(sunset.time) - plan.finishMin;
-    const about = sunset.exact ? '' : 'about ';
-    let text;
-    if (margin < 0) {
-      text = 'Warning: you would finish after sunset (' + about + sunset.time + '). Start earlier or pick a shorter trail.';
-    } else if (margin < 30) {
-      text = 'Tight: sunset is at ' + about + sunset.time + ', only ' + margin + ' min after you finish. Take a head torch.';
-    } else {
-      text = 'Daylight is fine: sunset is at ' + about + sunset.time + '.';
-    }
-    $note.text(text);
+    $note.text(daylightText(plan));
   }
 
   function renderWeather(plan) {
@@ -283,8 +286,8 @@ $(function () {
       setError($trail, $trail.val() ? '' : 'Please choose a trail.'),
       setError($date,
         !date ? 'Please choose a date.' :
-        date < today() ? 'This date is in the past.' :
-        date > lastAllowedDate() ? 'Please choose a date within the next 6 months.' : ''),
+          date < today() ? 'This date is in the past.' :
+            date > lastAllowedDate() ? 'Please choose a date within the next 6 months.' : ''),
       setError($start, toMinutes($start.val()) === null ? 'Please choose a start time.' : ''),
       setError($people,
         !Number.isInteger(people) || people < 1 || people > 20 ? 'Enter a number from 1 to 20.' : '')
@@ -401,6 +404,24 @@ $(function () {
     renderPlan();
   });
 
+  function createSavedPlan(trail) {
+    const plan = buildPlan(trail);
+
+    return {
+      id: 'plan-' + Date.now().toString(36),
+      trailId: trail.id,
+      trailName: trail.name,
+      date: plan.date,
+      start: plan.start,
+      finish: toClock(plan.finishMin),
+      pace: String(plan.pace),
+      people: plan.people,
+      breaks: $breaks.is(':checked'),
+      notes: $notes.val().trim(),
+      createdAt: new Date().toISOString()
+    };
+  }
+
   $form.on('submit', function (event) {
     event.preventDefault();
     if (!validate()) {
@@ -414,20 +435,7 @@ $(function () {
     }
 
     const trail = trails.find(function (t) { return t.id === $trail.val(); });
-    const plan = buildPlan(trail);
-    const saved = {
-      id: 'plan-' + Date.now().toString(36),
-      trailId: trail.id,
-      trailName: trail.name,
-      date: plan.date,
-      start: plan.start,
-      finish: toClock(plan.finishMin),
-      pace: String(plan.pace),
-      people: plan.people,
-      breaks: $breaks.is(':checked'),
-      notes: $notes.val().trim(),
-      createdAt: new Date().toISOString()
-    };
+    const saved = createSavedPlan(trail);
 
     if (!auth.setData('plans', savedPlans().concat(saved))) {
       showResult('error', 'Your browser is blocking storage, so the plan could not be saved.');
