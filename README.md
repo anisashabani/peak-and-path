@@ -70,12 +70,12 @@ Global hiking apps try to cover the whole world. We cover one country properly.
 | Layer | Tools |
 |---|---|
 | Structure | Semantic HTML5 (`header`, `nav`, `main`, `section`, `article`, `footer`) |
-| Styling | CSS3 with custom properties, Flexbox, Grid, media queries, transitions, transforms and keyframes. No CSS framework on the main site |
-| Behaviour | Vanilla JavaScript (ES6+) with `map`, `filter`, `reduce`, `find`, `setTimeout`, dates and strings; jQuery for DOM effects |
-| Data | `data/trails.js` and `data/posts.js`, plus the free Overpass (OpenStreetMap) and Open-Meteo APIs, no API keys needed |
+| Styling | CSS3 with custom properties, Flexbox, Grid, media queries, transitions, transforms and keyframes. Fonts from Google Fonts. No CSS framework on the main site |
+| Behaviour | Vanilla JavaScript (ES6+) with `map`, `filter`, `reduce`, `find`, `setTimeout`, dates and strings; jQuery for events, effects and API calls |
+| Data | `data/trails.js` and `data/posts.js`, plus the free Overpass (OpenStreetMap) and Open-Meteo APIs, no API keys needed. Accounts, plans and favourites in `localStorage` |
 | Map | Leaflet with OpenStreetMap tiles, locked to Kosovo |
 | React module | React + Vite + React-Bootstrap, with props and state |
-| Quality | W3C validator, Lighthouse, tested in Chrome and Firefox |
+| Quality | W3C validator, checked at 375, 768 and 1280 px |
 | Workflow | GitHub Issues, GitHub Projects (Kanban), pull requests reviewed by the Lead |
 
 ---
@@ -145,7 +145,7 @@ There is no server. Accounts, plans and favourites are kept only in your browser
 
 ## React version
 
-The course asks for one page in React with a UI library. We rebuilt **Explore**, because it is the page with the most state: two data sources, five filters, and a list that changes while you type. It lives in `react/` and uses React 18, Vite and React-Bootstrap. Bootstrap is only used here, the main site is plain CSS.
+We also rebuilt the **Explore** page in React with a UI library, because it is the page with the most state: two data sources, five filters, and a list that changes while you type. It lives in `react/` and uses React 18, Vite and React-Bootstrap. Bootstrap is only used here, the main site is plain CSS.
 
 You need Node.js 18 or newer.
 
@@ -219,11 +219,11 @@ Desktop, 1280 px. Profile is left out because it needs a logged-in account.
 
 | Member | Role | Pages | Shared work |
 |---|---|---|---|
-| Anisa Shabani ([@anisashabani](https://github.com/anisashabani)) | Project Lead | Home, Planner | Repo, Kanban, PR reviews, README |
-| Anesa Sejdiu ([@anesasejdiu1](https://github.com/anesasejdiu1)) | Member | Explore | `data/trails.js`, `js/api.js`, React setup |
-| Lis Arifaj ([@lisarifaj1](https://github.com/lisarifaj1)) | Member | Trail details, Profile | Trail cards and badges, `js/map.js`, `js/ui.js` |
-| Orgesa Qamili ([@orgesaqamili](https://github.com/orgesaqamili)) | Member | About us, Blog | Global styles, header and footer, accessibility check |
-| Rina Troni ([@rinatroni-lab](https://github.com/rinatroni-lab)) | Member | Contact, Log in, Sign up | `js/auth.js`, cross-browser testing |
+| Anisa Shabani ([@anisashabani](https://github.com/anisashabani)) | Project Lead | Home, Planner | Repo, Kanban, PR reviews, README, scripts for Blog and Article, styles for Log in and Sign up |
+| Anesa Sejdiu ([@anesasejdiu1](https://github.com/anesasejdiu1)) | Member | Explore | `data/trails.js`, `data/posts.js`, `js/api.js`, React setup |
+| Lis Arifaj ([@lisarifaj1](https://github.com/lisarifaj1)) | Member | Trail details | Trail cards and badges, `js/map.js`, `js/ui.js`, trail photos, final Profile changes |
+| Orgesa Qamili ([@orgesaqamili](https://github.com/orgesaqamili)) | Member | About us, Blog, Article | Global styles, header and footer, `js/main.js` |
+| Rina Troni ([@rinatroni-lab](https://github.com/rinatroni-lab)) | Member | Contact, Log in, Sign up, Profile | `js/auth.js` |
 
 Mentors: Dhuratë Hyseni ([@dhuratehyseni](https://github.com/dhuratehyseni)), Ariana Kadriu ([@arianakadriu](https://github.com/arianakadriu))
 
@@ -240,22 +240,6 @@ We track the work on the [GitHub Projects board](https://github.com/users/anisas
 5. The Lead reviews PRs within 24 hours.
 6. Each member works only in their own page's files. Ask the Lead before changing `style.css`, the header or the footer.
 7. Keep commits small with clear messages, for example `Add difficulty filter to explore page`.
-
----
-
-## Course requirements and where we cover them
-
-*Programimi në Ueb nga Ana e Klientit, University of Prishtina, FIEK, 2026*
-
-| Requirement | Weight | Where it is covered |
-|---|---|---|
-| GitHub management: Lead, PRs with approval, Kanban, 2 mentors | 5% | This repo, the Projects board, PR history |
-| HTML: semantic tags, headings, forms, tables, lists, SEO, accessibility, 1 + 4 pages | 20% | All pages; tables on Trail details and About; forms on Planner, Contact, Log in and Sign up |
-| CSS: Flexbox, Grid, responsive, pseudo-classes, transitions, transforms, keyframes | 20% | Every page has its own Grid or Flexbox layout and at least one animation |
-| JavaScript: validation, DOM, `map`/`filter`/`reduce`, `setTimeout`, dates and strings, jQuery | 20% | Filters on Explore, `reduce` on Trail details and About, dates on Planner and Contact, jQuery on 4+ pages |
-| React + UI library, props and state | 20% | `react/`, the Explore page with React-Bootstrap |
-| Presentation with every member | 15% | Project defence with a live demo, every member shows their part |
-| Usability: responsive, hover/focus states, clear form messages, `alt` text, 2 browsers | Part of HTML/CSS/JS | Tested at 375, 768 and 1280 px in Chrome and Firefox |
 
 ---
 
