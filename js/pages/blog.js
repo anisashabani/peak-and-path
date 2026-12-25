@@ -1,13 +1,4 @@
-/* =========================================================
-   blog.js – Faqja Blog (Issue #61)
-   - Artikulli kryesor (më i riu) në krye të faqes
-   - Butonat e kategorive me numrin e artikujve (reduce)
-   - Kërkimi në titull, përmbledhje dhe tekst (normalizeText)
-   - Kategoria dhe kërkimi ruhen në URL (URLSearchParams)
-   - Mesazh kur s'ka asnjë artikull që përputhet
-   Përdor jQuery.
-   ========================================================= */
-
+// Faqja Blog: artikulli kryesor, filtrimi sipas kategorisë dhe kërkimi (ruhen në URL)
 $(function () {
   const api = window.PeakApi;
   const ui = window.PeakUI;

@@ -1,14 +1,4 @@
-/* =========================================================
-   post.js – Faqja e artikullit (Issue #61)
-   - Artikulli gjendet me ?id= nga URL-ja
-   - Teksti ndërtohet nga lista e paragrafëve ("## " = nëntitull)
-   - Shtigjet e përmendura merren nga js/api.js
-   - "Keep reading": artikuj të tjerë, së pari nga e njëjta kategori
-   - Kopjimi i linkut me Clipboard API dhe mesazh për përdoruesin
-   - Mesazh "not found" kur id-ja s'ekziston
-   Përdor jQuery.
-   ========================================================= */
-
+// Faqja e artikullit: artikulli gjendet me ?id= nga URL-ja
 $(function () {
   const api = window.PeakApi;
   const ui = window.PeakUI;
@@ -58,9 +48,14 @@ $(function () {
     $('#related-trails-section').prop('hidden', true);
   } else {
     $related.attr('aria-busy', 'true');
-    Promise.all(trailIds.map(function (trailId) { return api.getTrailById(trailId); }))
+    api.getTrails()
       .then(function (trails) {
-        const found = trails.filter(Boolean); // heqim ato që s'u gjetën
+        // ruhet renditja e artikullit; shtigjet që s'gjenden hiqen
+        const found = trailIds
+          .map(function (trailId) {
+            return trails.filter(function (t) { return t.id === trailId; })[0];
+          })
+          .filter(Boolean);
         $related.attr('aria-busy', 'false');
         if (!found.length) {
           $('#related-trails-section').prop('hidden', true);
@@ -112,17 +107,19 @@ $(function () {
     return ok;
   }
 
+  function copyFallback(link) {
+    showCopyStatus(copyWithTextarea(link) ? 'Link copied.' : 'Could not copy. Copy the address from the browser bar.');
+  }
+
   $('#copy-link').on('click', function () {
     const link = window.location.href;
 
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(link)
         .then(function () { showCopyStatus('Link copied.'); })
-        .catch(function () {
-          showCopyStatus(copyWithTextarea(link) ? 'Link copied.' : 'Could not copy. Copy the address from the browser bar.');
-        });
+        .catch(function () { copyFallback(link); });
       return;
     }
-    showCopyStatus(copyWithTextarea(link) ? 'Link copied.' : 'Could not copy. Copy the address from the browser bar.');
+    copyFallback(link);
   });
 });

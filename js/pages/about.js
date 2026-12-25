@@ -54,10 +54,6 @@ $(function () {
   });
 
   // ---------- 2. Animated counters ----------
-  function formatNumber(n) {
-    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  }
-
   // Counts from 0 to the target in 40 small steps, one every 30 ms (setTimeout)
   function animateCounter(el) {
     const target = Number(el.getAttribute("data-target"));
@@ -66,27 +62,31 @@ $(function () {
     (function tick() {
       step += 1;
       const eased = 1 - Math.pow(1 - step / steps, 3); // ease-out
-      el.textContent = formatNumber(Math.round(target * eased));
+      el.textContent = Math.round(target * eased).toLocaleString("en-US");
       if (step < steps) setTimeout(tick, 30);
     })();
   }
 
+  // Starts each counter once, when its middle comes above the bottom of the screen
+  function checkCounters() {
+    const screenBottom = $(window).scrollTop() + $(window).height();
+    $(".counter__value").not(".is-counted").each(function () {
+      if (screenBottom > $(this).offset().top + $(this).height() / 2) {
+        $(this).addClass("is-counted");
+        animateCounter(this);
+      }
+    });
+  }
+
   function startCountersWhenVisible() {
-    const counters = document.querySelectorAll(".counter__value");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      counters.forEach(function (el) { el.textContent = formatNumber(Math.round(Number(el.getAttribute("data-target")))); });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      $(".counter__value").each(function () {
+        $(this).text(Number($(this).attr("data-target")).toLocaleString("en-US", { maximumFractionDigits: 0 }));
+      });
       return;
     }
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          observer.unobserve(entry.target); // only once
-        }
-      });
-    }, { threshold: 0.5 });
-    counters.forEach(function (el) { observer.observe(el); });
+    $(window).on("scroll", checkCounters);
+    checkCounters(); // for counters that are already visible
   }
 
   // ---------- 3. FAQ with jQuery slideToggle ----------
