@@ -1,30 +1,15 @@
-/* =========================================================
-   profile.js – Faqja Profile (Issue #39)
-   - Faqe e mbrojtur (vetëm për përdorues të kyçur)
-   - Statistikat (reduce), numërimi mbrapsht për ecjen e radhës (setInterval)
-   - Të preferuarat me Promise.all, planet, review-t e mia
-   - Ndryshimi i të dhënave, dalja, fshirja e llogarisë me konfirmim në faqe
-   Përdor jQuery.
-   ========================================================= */
-
+/* Faqja Profile: vetëm për përdorues të kyçur */
 $(function () {
   const auth = window.PeakAuth;
   const api = window.PeakApi;
   const ui = window.PeakUI;
 
-  // Nëse js/api.js s'është ngarkuar ende, kthejmë null që faqja të mos rrëzohet
-  function findTrail(id) {
-    return api ? api.getTrailById(id) : Promise.resolve(null);
-  }
-
-  // Nëse s'je i kyçur, requireLogin të dërgon te login.html?next=profile.html
   if (!auth.requireLogin()) return;
   let user = auth.currentUser();
 
   const LEVELS = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
+  // Shkronja të çdo alfabeti (edhe ë, ç), apostrof, hapësirë dhe vizë, si te Sign Up
   const NAME_RE = /^[\p{L}' -]{2,60}$/u;
-
-  /* ---------- Ndihmës ---------- */
 
   function daysUntil(isoDate) {
     return Math.round((ui.parseDate(isoDate) - ui.today()) / 86400000);
@@ -35,60 +20,71 @@ $(function () {
   }
 
   function emptyNote(text, tag) {
-    const el = tag || 'div';
-    return '<' + el + ' class="empty-note"><p>' + text + '</p></' + el + '>';
+    return `<${tag} class="empty-note"><p>${text}</p></${tag}>`;
   }
 
-  /* ---------- Koka e profilit ---------- */
+  /* Koka e profilit */
   function renderHead() {
     $('#avatar').text(auth.initials(user.name));
     $('#profile-name').text(user.name);
     const since = new Date(user.createdAt).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-    const level = LEVELS[user.level] ? LEVELS[user.level] + ' hiker' : '';
-    // filter(Boolean) heq pjesët bosh, p.sh. qytetin nëse s'është plotësuar
-    $('#profile-meta').text([user.email, user.hometown, level, 'Member since ' + since].filter(Boolean).join(' · '));
-    document.title = user.name + ' | Peak and Path';
+
+    const details = [user.email];
+    if (user.hometown) details.push(user.hometown);
+    if (LEVELS[user.level]) details.push(`${LEVELS[user.level]} hiker`);
+    details.push(`Member since ${since}`);
+    $('#profile-meta').text(details.join(' · '));
+    document.title = `${user.name} | Peak and Path`;
   }
 
-  // Pas regjistrimit: profile.html?welcome=1
   if (new URLSearchParams(location.search).get('welcome')) {
-    $('#welcome').html(
-      '<div class="welcome"><p>Welcome, ' + ui.escapeHtml(user.name.split(' ')[0]) +
-      '! Save trails you like and plan your first hike.</p>' +
-      '<a class="btn-pp btn-pp--primary btn-pp--small" href="planner.html">Plan a hike</a></div>'
-    );
+    const firstName = user.name.split(' ')[0];
+    $('#welcome').html(`
+      <div class="welcome">
+        <p>Welcome, ${ui.escapeHtml(firstName)}! Save trails you like and plan your first hike.</p>
+        <a class="btn-pp btn-pp--primary btn-pp--small" href="planner.html">Plan a hike</a>
+      </div>
+    `);
   }
 
-  /* ---------- Të preferuarat (Promise.all) ---------- */
+  let trails = [];
 
-  function trailCard(trail, fav) {
-    return ui.renderTrailCard(trail || { id: fav.id, name: fav.name, source: 'osm', difficulty: null, network: '', distanceKm: null });
+  // Një thirrje e vetme: të preferuarat dhe planet kërkojnë pastaj me find te kjo listë
+  function loadTrails() {
+    api.getTrails()
+      .then(function (list) {
+        trails = list;
+        renderFavourites();
+        renderPlannedKm();
+      })
+      .catch(function () {
+        $('#fav-list').html(emptyNote('Your favourites could not be loaded. Please try again later.', 'div'));
+        $('#stat-km').text('–');
+      });
+  }
+
+  function findTrail(id) {
+    return trails.find(function (t) { return t.id === id; });
+  }
+
+  /* Të preferuarat */
+
+  function favouriteCard(fav) {
+    // Rrugët OSM s'janë te lista jonë, prandaj kartela bëhet me emrin e ruajtur
+    const trail = findTrail(fav.id) || { id: fav.id, name: fav.name, source: 'osm' };
+    const button = `<button class="btn-pp btn-pp--ghost btn-pp--small fav-remove" type="button" data-remove="${ui.escapeHtml(fav.id)}">Remove</button>`;
+    return ui.renderTrailCard(trail).replace('</article>', `${button}</article>`);
   }
 
   function renderFavourites() {
     const favs = auth.getData('favourites', []);
     $('#stat-favs').text(favs.length);
 
-    if (!favs.length) {
-      $('#fav-list').html(emptyNote('No favourites yet. Open any trail and press "Save to favourites".'));
+    if (favs.length === 0) {
+      $('#fav-list').html(emptyNote('No favourites yet. Open any trail and press "Save to favourites".', 'div'));
       return;
     }
-
-    // Promise.all: kërkojmë të gjitha shtigjet njëherësh dhe presim sa të vijnë të gjitha
-    Promise.all(favs.map(function (fav) {
-      return fav.source === 'osm' ? Promise.resolve(null) : findTrail(fav.id);
-    }))
-      .then(function (trails) {
-        const cards = favs.map(function (fav, i) {
-          const removeBtn = '<button class="btn-pp btn-pp--ghost btn-pp--small fav-remove" type="button" data-remove="' +
-            ui.escapeHtml(fav.id) + '">Remove</button>';
-          return trailCard(trails[i], fav).replace('</article>', removeBtn + '</article>');
-        });
-        $('#fav-list').html(cards.join(''));
-      })
-      .catch(function () {
-        $('#fav-list').html(emptyNote('Your favourites could not be loaded. Please try again later.'));
-      });
+    $('#fav-list').html(favs.map(favouriteCard).join(''));
   }
 
   // Heqja nga të preferuarat (event delegation, sepse kartat krijohen me JS)
@@ -98,17 +94,16 @@ $(function () {
     $(this).closest('.trail-card').fadeOut(250, renderFavourites);
   });
 
-  /* ---------- Planet dhe numërimi mbrapsht ---------- */
+  /* Planet dhe numërimi mbrapsht */
   let countdownTimer = null;
 
-  // Kthen tekstin e numërimit deri te data + ora e nisjes
   function countdownParts(plan) {
     const start = ui.parseDate(plan.date);
     const time = (plan.start || '08:00').split(':').map(Number);
     start.setHours(time[0], time[1], 0, 0);
 
     const msLeft = start - new Date();
-    if (msLeft <= 0) return null; // ora e nisjes ka kaluar
+    if (msLeft <= 0) return null;
 
     const minutes = Math.floor(msLeft / 60000);
     return {
@@ -127,87 +122,127 @@ $(function () {
       clearInterval(countdownTimer);
       return;
     }
-    $('#countdown').html(
-      '<span class="countdown__units">' +
-      '<span>' + parts.days + '<small>' + (parts.days === 1 ? 'day' : 'days') + '</small></span>' +
-      '<span>' + parts.hours + '<small>hours</small></span>' +
-      '<span>' + parts.minutes + '<small>min</small></span>' +
-      '</span>'
-    );
+    $('#countdown').html(`
+      <span class="countdown__units">
+        <span>${parts.days}<small>${parts.days === 1 ? 'day' : 'days'}</small></span>
+        <span>${parts.hours}<small>hours</small></span>
+        <span>${parts.minutes}<small>min</small></span>
+      </span>
+    `);
+  }
+
+  function getPlans() {
+    return auth.getData('plans', []).sort(function (a, b) { return a.date.localeCompare(b.date); });
+  }
+
+  function isUpcoming(plan) {
+    return daysUntil(plan.date) >= 0;
+  }
+
+  function planTime(plan) {
+    if (!plan.finish) return ui.escapeHtml(plan.start);
+    return `${ui.escapeHtml(plan.start)}–${ui.escapeHtml(plan.finish)}`;
+  }
+
+  function renderPlannedKm() {
+    const km = getPlans().filter(isUpcoming).reduce(function (sum, plan) {
+      const trail = findTrail(plan.trailId);
+      return trail ? sum + trail.distanceKm : sum;
+    }, 0);
+    $('#stat-km').text(Math.round(km));
+  }
+
+  function renderNextHike(plan) {
+    clearInterval(countdownTimer);
+    if (!plan) {
+      $('#next-hike').html(emptyNote('No upcoming hikes. <a href="planner.html">Plan one now</a>.', 'div'));
+      return;
+    }
+
+    const date = formatDate(plan.date, { weekday: 'long', day: 'numeric', month: 'long' });
+    const people = Number(plan.people) || 1;
+    $('#next-hike').html(`
+      <div class="next-hike__card">
+        <div>
+          <h3>${ui.escapeHtml(plan.trailName)}</h3>
+          <p>${date}, ${planTime(plan)} · ${people} ${people === 1 ? 'person' : 'people'}</p>
+        </div>
+        <p class="countdown" id="countdown" aria-live="off"></p>
+      </div>
+    `);
+    // Përditësohet çdo 30 sekonda
+    countdownTimer = setInterval(function () { renderCountdown(plan); }, 30000);
+    renderCountdown(plan);
+  }
+
+  function planLabel(days) {
+    if (days < 0) return 'Done';
+    if (days === 0) return 'Today';
+    if (days === 1) return 'In 1 day';
+    return `In ${days} days`;
+  }
+
+  function planRow(plan) {
+    const days = daysUntil(plan.date);
+    const pastClass = days < 0 ? 'plan-row--past' : '';
+    const date = formatDate(plan.date, { day: 'numeric', month: 'short', year: 'numeric' });
+    return `
+      <li class="plan-row ${pastClass}">
+        <p><strong>${ui.escapeHtml(plan.trailName)}</strong><br>${date} · ${planTime(plan)}</p>
+        <span class="tag">${planLabel(days)}</span>
+      </li>
+    `;
   }
 
   function renderPlans() {
-    // sort: planet sipas datës, nga më i afërti
-    const plans = auth.getData('plans', []).slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
-    const upcoming = plans.filter(function (p) { return daysUntil(p.date) >= 0; });
+    const plans = getPlans();
+    const upcoming = plans.filter(isUpcoming);
     $('#stat-plans').text(upcoming.length);
+    renderNextHike(upcoming[0]);
 
-    // reduce: sa km janë planifikuar gjithsej (nëse plani e ka distancën)
-    Promise.all(upcoming.map(function (p) { return findTrail(p.trailId); }))
-      .then(function (trails) {
-        const km = trails.reduce(function (sum, t) { return sum + (t ? t.distanceKm : 0); }, 0);
-        $('#stat-km').text(Math.round(km));
-      })
-      .catch(function () { $('#stat-km').text('–'); });
-
-    // Ecja e radhës
-    clearInterval(countdownTimer);
-    const next = upcoming[0];
-    if (next) {
-      const people = Number(next.people) || 1;
-      $('#next-hike').html(
-        '<div class="next-hike__card"><div><h3>' + ui.escapeHtml(next.trailName) + '</h3><p>' +
-        formatDate(next.date, { weekday: 'long', day: 'numeric', month: 'long' }) +
-        ', ' + ui.escapeHtml(next.start) + (next.finish ? '–' + ui.escapeHtml(next.finish) : '') +
-        ' · ' + people + (people === 1 ? ' person' : ' people') + '</p></div>' +
-        '<p class="countdown" id="countdown" aria-live="off"></p></div>'
-      );
-      renderCountdown(next);
-      // Përditësohet çdo 30 sekonda
-      countdownTimer = setInterval(function () { renderCountdown(next); }, 30000);
+    if (plans.length > 0) {
+      $('#plan-list').html(plans.map(planRow).join(''));
     } else {
-      $('#next-hike').html(emptyNote('No upcoming hikes. <a href="planner.html">Plan one now</a>.'));
-    }
-
-    // Lista e të gjitha planeve
-    if (!plans.length) {
       $('#plan-list').html(emptyNote('No saved plans yet.', 'li'));
-      return;
     }
-    $('#plan-list').html(plans.map(function (p) {
-      const d = daysUntil(p.date);
-      const label = d < 0 ? 'Done' : d === 0 ? 'Today' : 'In ' + d + (d === 1 ? ' day' : ' days');
-      return '<li class="plan-row' + (d < 0 ? ' plan-row--past' : '') + '"><p><strong>' + ui.escapeHtml(p.trailName) + '</strong><br>' +
-        formatDate(p.date, { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' + ui.escapeHtml(p.start) +
-        (p.finish ? '–' + ui.escapeHtml(p.finish) : '') + '</p><span class="tag">' + label + '</span></li>';
-    }).join(''));
   }
 
-  /* ---------- Review-t e mia ---------- */
-  // trail.js i ruan review-t në "pp-reviews" si { trailId: [review, ...] }
+  /* Review-t e mia */
+
+  function getMyReviews() {
+    const all = ui.getReviews();
+    const mine = [];
+    Object.keys(all).forEach(function (trailId) {
+      all[trailId].forEach(function (r) {
+        if (r.userId === user.id) {
+          mine.push({ trailId: trailId, trailName: r.trailName || trailId, rating: r.rating, text: r.text });
+        }
+      });
+    });
+    return mine;
+  }
+
+  function reviewRow(r) {
+    return `
+      <li class="my-review">
+        <p><strong><a href="trail.html?id=${encodeURIComponent(r.trailId)}">${ui.escapeHtml(r.trailName)}</a></strong> ·
+          <span role="img" aria-label="${r.rating} out of 5 stars">${ui.stars(r.rating)}</span><br>
+          ${ui.escapeHtml(r.text)}</p>
+      </li>
+    `;
+  }
+
   function renderReviews() {
-    let all = {};
-    try { all = JSON.parse(localStorage.getItem('pp-reviews')) || {}; } catch (err) { all = {}; }
-
-    // reduce + filter: mbledhim nga të gjitha shtigjet vetëm review-t e këtij përdoruesi
-    const mine = Object.keys(all).reduce(function (list, trailId) {
-      const own = (all[trailId] || [])
-        .filter(function (r) { return r.userId === user.id; })
-        .map(function (r) { return Object.assign({ trailId: trailId }, r); });
-      return list.concat(own);
-    }, []);
-
+    const mine = getMyReviews();
     $('#stat-reviews').text(mine.length);
-    $('#my-reviews').html(mine.length
-      ? mine.map(function (r) {
-          return '<li class="my-review"><p><strong><a href="trail.html?id=' + encodeURIComponent(r.trailId) + '">' +
-            ui.escapeHtml(r.trailName || r.trailId) + '</a></strong> · <span aria-label="' + r.rating + ' out of 5">' +
-            '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating) + '</span><br>' + ui.escapeHtml(r.text) + '</p></li>';
-        }).join('')
-      : emptyNote('You haven\'t reviewed any trails yet.', 'li'));
+    if (mine.length > 0) {
+      $('#my-reviews').html(mine.map(reviewRow).join(''));
+    } else {
+      $('#my-reviews').html(emptyNote("You haven't reviewed any trails yet.", 'li'));
+    }
   }
 
-  /* ---------- Ndryshimi i të dhënave ---------- */
+  /* Ndryshimi i të dhënave */
   function fillForm() {
     $('#a-name').val(user.name);
     $('#a-email').val(user.email);
@@ -218,7 +253,7 @@ $(function () {
   function showMessage(type, text) {
     $('#account-message')
       .removeClass('form-message--success form-message--error')
-      .addClass('form-message--' + type)
+      .addClass(`form-message--${type}`)
       .text(text);
   }
 
@@ -245,13 +280,12 @@ $(function () {
     setTimeout(function () { $('#account-message').text(''); }, 3000);
   });
 
-  /* ---------- Dalja dhe fshirja e llogarisë ---------- */
+  /* Dalja dhe fshirja e llogarisë */
   $('#logout-btn').on('click', function () {
     auth.logOut();
     location.href = 'index.html';
   });
 
-  // Butoni hap/mbyll kutinë e konfirmimit në faqe
   $('#delete-btn').on('click', function () {
     const open = $(this).attr('aria-expanded') === 'true';
     $(this).attr('aria-expanded', String(!open));
@@ -265,23 +299,20 @@ $(function () {
   });
 
   $('#delete-yes').on('click', function () {
-    // Fshijmë edhe review-t e përdoruesit nga "pp-reviews"
-    try {
-      const all = JSON.parse(localStorage.getItem('pp-reviews')) || {};
-      Object.keys(all).forEach(function (trailId) {
-        all[trailId] = all[trailId].filter(function (r) { return r.userId !== user.id; });
-      });
-      localStorage.setItem('pp-reviews', JSON.stringify(all));
-    } catch (err) { /* storage i bllokuar */ }
+    // Fshijmë edhe review-t e përdoruesit
+    const all = ui.getReviews();
+    Object.keys(all).forEach(function (trailId) {
+      all[trailId] = all[trailId].filter(function (r) { return r.userId !== user.id; });
+    });
+    ui.saveReviews(all);
 
     auth.deleteAccount();
     location.href = 'index.html';
   });
 
-  /* ---------- Fillimi ---------- */
   renderHead();
   fillForm();
-  renderFavourites();
+  loadTrails();
   renderPlans();
   renderReviews();
 });
