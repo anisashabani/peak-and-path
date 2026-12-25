@@ -144,10 +144,10 @@ $(function () {
       return;
     }
 
-    // Fjalëkalimi nuk dërgohet te signUp, sepse nuk ruhet askund
     const result = auth.signUp({
       name: $('#s-name').val(),
       email: $('#s-email').val(),
+      password: $('#s-password').val(),
       level: $('#s-level').val()
     });
     if (result.error) {

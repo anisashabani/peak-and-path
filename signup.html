@@ -92,10 +92,11 @@
           <div class="field">
             <label for="s-password">Password</label>
             <div class="password-wrap">
-              <input class="input" id="s-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="s-password-rules s-password-error">
+              <input class="input" id="s-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="s-password-hint s-password-rules s-password-error">
               <!-- Show/hide toggle: aria-pressed tells screen readers if the password is visible -->
               <button class="password-toggle" type="button" aria-label="Show password" aria-controls="s-password" aria-pressed="false">Show</button>
             </div>
+            <p class="field-hint" id="s-password-hint">This is a demo. Don't use a real password.</p>
             <!-- Strength bar: filled by JavaScript as the user types -->
             <div class="strength" aria-hidden="true"><span class="strength__bar" id="strength-bar"></span></div>
             <!-- Password rules: JavaScript marks each rule (data-rule) as met -->
@@ -124,7 +125,7 @@
             </select>
           </div>
 
-          <label class="check-line"><input type="checkbox" id="s-terms" name="terms" required aria-describedby="s-terms-error"> I understand this is a student demo: my account is stored only in this browser and my password is not saved.</label>
+          <label class="check-line"><input type="checkbox" id="s-terms" name="terms" required aria-describedby="s-terms-error"> I understand this is a student demo: my account is stored only in this browser.</label>
           <p class="field-error" id="s-terms-error"></p>
 
           <button class="btn-pp btn-pp--accent auth__submit" type="submit">Create account</button>

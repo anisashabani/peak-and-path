@@ -75,11 +75,10 @@ $(function () {
       return;
     }
 
-    // Demo pa server: kontrollohet vetëm nëse email-i është i regjistruar
-    const result = auth.logIn(email, $('#l-remember').is(':checked'));
+    const result = auth.logIn(email, password, $('#l-remember').is(':checked'));
     if (result.error) {
       showResult('error', result.error);
-      $('#l-email').focus();
+      $('#l-password').val('').focus();
       return;
     }
 

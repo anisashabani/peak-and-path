@@ -4,8 +4,8 @@
 
    Ky është demo pa server:
    - Llogaritë ruhen në localStorage ("pp-users"), vetëm në këtë browser.
-   - Fjalëkalimi nuk ruhet askund, sepse localStorage nuk është
-     vend i sigurt për fjalëkalime. Në një faqe reale e kontrollon serveri.
+   - Edhe fjalëkalimi ruhet aty, prandaj përdorni vetëm një të shpikur.
+     Në një faqe reale fjalëkalimi do të hash-ohej në server.
    - Faqet e përdorin si window.PeakAuth, p.sh. PeakAuth.currentUser().
    ========================================================= */
 
@@ -42,8 +42,10 @@
     }
   }
 
+  // Llogaritë nga versioni i vjetër s'kanë fjalëkalim: i lëmë jashtë,
+  // që i njëjti email të mund të regjistrohet prapë
   function getUsers() {
-    return read(localStorage, USERS_KEY, []);
+    return read(localStorage, USERS_KEY, []).filter(function (user) { return user.password; });
   }
 
   function saveUsers(users) {
@@ -116,6 +118,7 @@
       id: email, // email-i është unik, prandaj shërben edhe si ID
       name: data.name.trim(),
       email: email,
+      password: data.password,
       level: data.level, // '' = "Prefer not to say"
       hometown: '',
       createdAt: new Date()
@@ -129,22 +132,16 @@
     return { user: user };
   }
 
-  // Kthen { user: ... } nëse email-i është i regjistruar, ose { error: 'mesazhi' }
-  function logIn(email, remember) {
-    const users = getUsers();
-    const user = findByEmail(users, email.trim().toLowerCase());
+  // Kthen { user: ... } nëse email-i dhe fjalëkalimi janë të saktë, ose { error: 'mesazhi' }
+  function logIn(email, password, remember) {
+    const user = findByEmail(getUsers(), email.trim().toLowerCase());
 
-    if (!user) {
-      return { error: 'There is no account with this email. Please sign up first.' };
+    // I njëjti mesazh për të dyja, që të mos tregohet cilat email-a janë të regjistruar
+    if (user && user.password === password) {
+      startSession(user.id, remember);
+      return { user: user };
     }
-
-    // Llogaritë e vjetra kishin të dhëna për fjalëkalimin: i fshijmë
-    delete user.salt;
-    delete user.passwordHash;
-    saveUsers(users);
-
-    startSession(user.id, remember);
-    return { user: user };
+    return { error: 'Email or password is incorrect.' };
   }
 
   /* ---------- Profili ---------- */
