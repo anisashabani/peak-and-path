@@ -1,3 +1,4 @@
+/* Breakpoints (max-width): 560px phone, 860px tablet, 1100px small laptop and menu */
 :root {
   --color-primary: #173b32;      /* Deep Forest Green: primary buttons, dark sections, headings */
   --color-primary-dark: #0f2a23;
@@ -25,15 +26,15 @@
   --fs-base: 1.0625rem;
   --fs-lg: 1.2rem;
   --fs-h3: 1.45rem;
-  --fs-h2: clamp(1.9rem, 1.4rem + 1.8vw, 2.7rem);
-  --fs-h1: clamp(2.4rem, 1.6rem + 3.2vw, 4.1rem);
+  --fs-h2: 2.7rem;
+  --fs-h1: 4.1rem;
 
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
   --space: 1rem;
   --space-md: 1.5rem;
   --space-lg: 2.5rem;
-  --space-xl: clamp(3rem, 2rem + 4vw, 6rem);
+  --space-xl: 5.2rem;
 
   --radius-sm: 10px;
   --radius: 14px;
@@ -41,6 +42,7 @@
   --shadow: 0 14px 34px rgba(23, 59, 50, 0.13);
   --shadow-sm: 0 2px 10px rgba(23, 59, 50, 0.08);
   --max: 1240px;
+  --gutter: 32px;
   --header-h: 72px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -119,7 +121,7 @@ a:hover {
 
 /* ---------- 3. Layout helpers ---------- */
 .pp-container {
-  width: min(100% - 2 * clamp(16px, 4vw, 32px), var(--max));
+  width: min(100% - 2 * var(--gutter), var(--max));
   margin-inline: auto;
 }
 
@@ -397,8 +399,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(247, 245, 238, 0.94);
-  backdrop-filter: blur(8px);
+  background: rgba(247, 245, 238, 0.98);
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -446,7 +447,7 @@ a:hover {
 .site-nav__links {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.8vw, 28px);
+  gap: 1.4rem;
   margin: 0 auto;
   padding: 0;
   list-style: none;
@@ -630,6 +631,12 @@ a:hover {
 
 /* ---------- 8. Responsive ---------- */
 @media (max-width: 1100px) {
+  :root {
+    --fs-h1: 3.15rem;
+    --fs-h2: 2.25rem;
+    --space-xl: 3.9rem;
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
@@ -643,7 +650,7 @@ a:hover {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: var(--space-sm) clamp(16px, 4vw, 32px) var(--space-md);
+    padding: var(--space-sm) var(--gutter) var(--space-md);
     background: var(--color-surface);
     border-bottom: 1px solid var(--color-line);
     box-shadow: var(--shadow);
@@ -683,7 +690,14 @@ a:hover {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
+  :root {
+    --fs-h1: 2.4rem;
+    --fs-h2: 1.9rem;
+    --space-xl: 3rem;
+    --gutter: 16px;
+  }
+
   .site-footer__grid {
     grid-template-columns: 1fr;
   }

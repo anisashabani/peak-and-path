@@ -9,10 +9,12 @@ $(function () {
   const MOBILE_QUERY = window.matchMedia("(max-width: 1100px)");
 
   // ---------- Mobile menu (jQuery slideToggle + aria-expanded) ----------
+  function resetMenu() {
+    $menu.removeAttr("style").removeClass("is-open");
+  }
+
   function closeMenu() {
-    $menu.stop(true, true).slideUp(200, function () {
-      $menu.removeAttr("style").removeClass("is-open");
-    });
+    $menu.stop(true, true).slideUp(200, resetMenu);
     $toggle.attr("aria-expanded", "false");
   }
 
@@ -35,7 +37,7 @@ $(function () {
 
   MOBILE_QUERY.addEventListener("change", function (e) {
     if (!e.matches) {
-      $menu.removeAttr("style").removeClass("is-open");
+      resetMenu();
       $toggle.attr("aria-expanded", "false");
     }
   });
