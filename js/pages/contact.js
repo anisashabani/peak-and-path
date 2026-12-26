@@ -1,76 +1,65 @@
 /* =========================================================
-   contact.js – Faqja Contact (Issue #37)
-   - Skedat: kalimi mes dy formave, me klikim dhe me shigjeta
-   - Forma "Send a message": validim me regex + numëruesi i shkronjave
+   contact.js – Faqja Contact
+   - Skedat: kalimi mes dy formave, me klikim dhe me tastierë
+   - Forma "Send a message": validimi dhe numëruesi i shkronjave
    - Forma "Report a trail issue": shtigjet nga js/api.js,
-     validim i datës, skedarit dhe telefonit, përmbledhja e raportit
+     validimi dhe përmbledhja e raportit
    Përdor jQuery.
    ========================================================= */
 
 $(function () {
-  const api = window.PeakApi;
-  const user = window.PeakAuth ? window.PeakAuth.currentUser() : null;
+  const ui = window.PeakUI;
+  const forms = window.PeakForms;
+  const user = window.PeakAuth.currentUser();
+
+  const MAX_PHOTO_MB = 5;
+  const MAX_DAYS_AGO = 60;
+  const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
   /* ---------- Skedat ---------- */
   const $tabs = $('#contact-tabs [role="tab"]');
 
   function openTab($tab) {
-    $tabs.each(function () {
-      const selected = this === $tab[0];
-      $(this).attr({ 'aria-selected': String(selected), tabindex: selected ? null : '-1' });
-      $('#' + $(this).attr('aria-controls')).prop('hidden', !selected).toggleClass('is-entering', selected);
-    });
+    // Së pari mbyllen të dyja, pastaj hapet e zgjedhura
+    $tabs.attr({ 'aria-selected': 'false', tabindex: '-1' });
+    $('#panel-message, #report').prop('hidden', true).removeClass('is-entering');
+
+    $tab.attr({ 'aria-selected': 'true', tabindex: '0' });
+    $('#' + $tab.attr('aria-controls')).prop('hidden', false).addClass('is-entering');
   }
 
   $tabs.on('click', function () {
     openTab($(this));
   });
 
-  // Shigjetat majtas/djathtas kalojnë te skeda tjetër (si te radio butonat)
+  // Me tastierë: shigjetat kalojnë te skeda tjetër, Home te e para, End te e fundit
   $tabs.on('keydown', function (event) {
-    const index = $tabs.index(this);
-    let next = null;
-    if (event.key === 'ArrowRight') next = (index + 1) % $tabs.length;
-    if (event.key === 'ArrowLeft') next = (index - 1 + $tabs.length) % $tabs.length;
-    if (event.key === 'Home') next = 0;
-    if (event.key === 'End') next = $tabs.length - 1;
-    if (next === null) return;
+    let $next = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') $next = $(this).siblings();
+    if (event.key === 'Home') $next = $tabs.eq(0);
+    if (event.key === 'End') $next = $tabs.eq(1);
+    if ($next === null) return;
+
     event.preventDefault();
-    openTab($tabs.eq(next));
-    $tabs.eq(next).trigger('focus');
+    openTab($next);
+    $next.focus();
   });
 
   // contact.html#report hap direkt formën e raportit
   if (window.location.hash === '#report') openTab($('#tab-report'));
 
-  /* ---------- Rregullat (regex) ---------- */
-  const NAME_RE = /^[\p{L}' -]{2,60}$/u;          // shkronja (edhe ë, ç), apostrof, hapësirë, vizë
-  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // diçka@diçka.domain
-  const PHONE_RE = /^(\+383|0)4\d{7}$/;            // +383 44 123 456 ose 044 123 456 (pa hapësira)
+  /* ---------- Të përbashkëta për të dy format ---------- */
 
-  const MAX_PHOTO_MB = 5;
-  const MAX_DAYS_AGO = 60;
-
-  /* ---------- Ndihmës për gabimet ---------- */
-
-  // Shfaq ose fshin gabimin e një fushe. Kthen true nëse fusha është në rregull.
-  function setError($field, errorId, message) {
-    $('#' + errorId).text(message || '');
-    $field.attr('aria-invalid', message ? 'true' : 'false');
-    return !message;
+  // checks është varg me true/false: numërojmë sa kontrolle dështuan
+  function countErrors(checks) {
+    return checks.filter(function (ok) { return !ok; }).length;
   }
 
-  // Shfaq kutinë e rezultatit poshtë formës
-  function showResult($box, type, html) {
-    $box
-      .removeClass('form-result--success form-result--error')
-      .addClass('form-result--' + type)
-      .html(html);
-  }
-
-  // Kthen tekstin si HTML të sigurt (që emri i përdoruesit të mos ekzekutohet si HTML)
-  function escapeHtml(text) {
-    return $('<div>').text(text).html();
+  // Përmbledhja e gabimeve poshtë formës, dhe fokusi te gabimi i parë
+  function showErrorSummary($form, $result, errors) {
+    const word = errors === 1 ? ' field' : ' fields';
+    forms.showResult($result, 'error', 'Please fix ' + errors + word + ' above.');
+    $form.find('[aria-invalid="true"]').first().focus();
   }
 
   /* =========================================================
@@ -78,12 +67,10 @@ $(function () {
      ========================================================= */
   const $contactForm = $('#contact-form');
   const $message = $('#c-message');
-  const $count = $('#c-message-count');
-  const maxChars = Number($message.attr('maxlength')) || 500;
 
   // Numëruesi i shkronjave: përditësohet me çdo shkronjë
   function updateCount() {
-    $count.text($message.val().length + ' / ' + maxChars);
+    $('#c-message-count').text($message.val().length + ' / ' + $message.attr('maxlength'));
   }
   $message.on('input', updateCount);
 
@@ -95,45 +82,40 @@ $(function () {
   }
   fillUser();
 
+  // Kthen numrin e gabimeve
   function validateContact() {
-    const name = $('#c-name').val().trim();
-    const email = $('#c-email').val().trim();
-    const subject = $('#c-subject').val();
-    const text = $message.val().trim();
+    let subjectError = '';
+    if ($('#c-subject').val() === '') subjectError = 'Please choose a subject.';
 
-    const checks = [
-      setError($('#c-name'), 'c-name-error',
-        !name ? 'Please enter your name.' :
-        !NAME_RE.test(name) ? 'Use letters only (at least 2).' : ''),
-      setError($('#c-email'), 'c-email-error',
-        !email ? 'Please enter your email.' :
-        !EMAIL_RE.test(email) ? 'This email doesn\'t look right, e.g. name@example.com.' : ''),
-      setError($('#c-subject'), 'c-subject-error',
-        !subject ? 'Please choose a subject.' : ''),
-      setError($message, 'c-message-error',
-        text.length < 10 ? 'Your message needs at least 10 characters.' : '')
-    ];
+    let messageError = '';
+    if ($message.val().trim().length < 10) messageError = 'Your message needs at least 10 characters.';
 
-    // reduce: numëron sa kontrolle dështuan
-    return checks.reduce(function (errors, ok) { return ok ? errors : errors + 1; }, 0);
+    return countErrors([
+      forms.setError($('#c-name'), 'c-name-error', forms.nameError($('#c-name').val().trim())),
+      forms.setError($('#c-email'), 'c-email-error', forms.emailError($('#c-email').val().trim())),
+      forms.setError($('#c-subject'), 'c-subject-error', subjectError),
+      forms.setError($message, 'c-message-error', messageError)
+    ]);
   }
 
   $contactForm.on('submit', function (event) {
     event.preventDefault();
-    const errors = validateContact();
     const $result = $('#contact-result');
-
+    const errors = validateContact();
     if (errors > 0) {
-      showResult($result, 'error', '<p>Please fix ' + errors + (errors === 1 ? ' field' : ' fields') + ' above.</p>');
-      $contactForm.find('[aria-invalid="true"]').first().trigger('focus');
+      showErrorSummary($contactForm, $result, errors);
       return;
     }
 
     const firstName = $('#c-name').val().trim().split(' ')[0];
-    const copy = $('#c-copy').is(':checked') ? ' A copy is on its way to your inbox.' : '';
-    showResult($result, 'success',
-      '<h3>Thank you, ' + escapeHtml(firstName) + '!</h3>' +
-      '<p>We got your message and will reply within 2 working days.' + copy + '</p>');
+    let copyText = '';
+    if ($('#c-copy').is(':checked')) copyText = ' A copy is on its way to your inbox.';
+
+    // Këtu duhet HTML, prandaj emri kalon nëpër escapeHtml
+    forms.showResult($result, 'success', '');
+    $result.html(
+      '<h3>Thank you, ' + ui.escapeHtml(firstName) + '!</h3>' +
+      '<p>We got your message and will reply within 2 working days.' + copyText + '</p>');
 
     this.reset();
     updateCount();
@@ -146,108 +128,121 @@ $(function () {
   const $reportForm = $('#report-form');
   const $trail = $('#r-trail');
   const $date = $('#r-date');
-  let trails = [];
 
-  // Shtigjet merren vetëm nga js/api.js (PeakApi.getTrails kthen Promise)
-  function loadTrails() {
-    if (!api) {
-      $trail.prop('disabled', true).find('option').first().text('Trails are not available right now');
-      return;
-    }
-    api.getTrails({ sort: 'name' })
-      .then(function (list) {
-        trails = list;
-        // map: çdo shteg bëhet një <option>
-        const options = list.map(function (t) { return $('<option>').val(t.id).text(t.name + ' (' + t.region + ')'); });
-        $trail.append(options);
-      })
-      .catch(function () {
-        $trail.prop('disabled', true).find('option').first().text('Trails could not be loaded');
+  // Çdo shteg bëhet një <option> te lista
+  window.PeakApi.getTrails({ sort: 'name' })
+    .then(function (trails) {
+      trails.forEach(function (trail) {
+        $trail.append($('<option>', { value: trail.id, text: trail.name + ' (' + trail.region + ')' }));
       });
-  }
-  loadTrails();
+    })
+    .catch(function () {
+      $trail.prop('disabled', true).find('option').first().text('Trails could not be loaded');
+    });
 
-  // Data në formatin YYYY-MM-DD që kërkon <input type="date">
-  function toInputDate(date) {
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    return date.getFullYear() + '-' + month + '-' + day;
-  }
+  // Problemi i zgjedhur merr klasën is-selected (stili te contact.css)
+  $('input[name="issue"]').on('change', function () {
+    $('.choice').removeClass('is-selected');
+    $(this).parent().addClass('is-selected');
+  });
+
+  // Kalendari lejon vetëm datat nga 60 ditë më parë deri sot
+  const today = ui.today();
+  const oldest = new Date(today.getFullYear(), today.getMonth(), today.getDate() - MAX_DAYS_AGO);
+  $date.attr({ min: ui.toIsoDate(oldest), max: ui.toIsoDate(today) });
 
   // Sa ditë para sot është data e zgjedhur
-  function daysAgo(value) {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const picked = new Date(value + 'T00:00:00');
-    return Math.round((today - picked) / 86400000);
+  function daysAgo(isoDate) {
+    return Math.round((ui.today() - ui.parseDate(isoDate)) / MS_PER_DAY);
   }
 
-  // Kalendari nuk lejon data në të ardhmen apo më të vjetra se 60 ditë
-  const minDate = new Date();
-  minDate.setDate(minDate.getDate() - MAX_DAYS_AGO);
-  $date.attr({ max: toInputDate(new Date()), min: toInputDate(minDate) });
+  function dateError(isoDate) {
+    if (isoDate === '') return 'Please choose a date.';
+    if (daysAgo(isoDate) < 0) return 'The date can\'t be in the future.';
+    if (daysAgo(isoDate) > MAX_DAYS_AGO) return 'Please report problems from the last ' + MAX_DAYS_AGO + ' days.';
+    return '';
+  }
 
+  // Fotoja s'është e detyrueshme: file është undefined kur s'është zgjedhur
+  function photoError(file) {
+    if (!file) return '';
+    if (!file.type.includes('image/')) return 'The file must be an image (JPG, PNG…).';
+    if (file.size > MAX_PHOTO_MB * 1024 * 1024) return 'The image must be smaller than ' + MAX_PHOTO_MB + ' MB.';
+    return '';
+  }
+
+  // Numër i Kosovës: +383 ose 0, pastaj 8 shifra që nisin me 4
+  function isKosovoPhone(phone) {
+    let digits = '';
+    if (phone.slice(0, 4) === '+383') digits = phone.slice(4);
+    else if (phone.charAt(0) === '0') digits = phone.slice(1);
+
+    if (digits.length !== 8 || digits.charAt(0) !== '4') return false;
+    for (const char of digits) {
+      if (!forms.hasNumber(char)) return false;
+    }
+    return true;
+  }
+
+  // Kthen numrin e gabimeve
   function validateReport() {
-    const dateValue = $date.val();
-    const file = $('#r-photo')[0].files[0];
-    const details = $('#r-details').val().trim();
-    const phone = $('#r-phone').val().replace(/\s+/g, ''); // heq hapësirat
+    const phone = $('#r-phone').val().split(' ').join(''); // pa hapësira
 
-    let dateError = '';
-    if (!dateValue) dateError = 'Please choose a date.';
-    else if (daysAgo(dateValue) < 0) dateError = 'The date can\'t be in the future.';
-    else if (daysAgo(dateValue) > MAX_DAYS_AGO) dateError = 'Please report problems from the last ' + MAX_DAYS_AGO + ' days.';
+    let trailError = '';
+    if (!$trail.val()) trailError = 'Please choose a trail.';
 
-    let fileError = '';
-    if (file && !file.type.startsWith('image/')) fileError = 'The file must be an image (JPG, PNG…).';
-    else if (file && file.size > MAX_PHOTO_MB * 1024 * 1024) fileError = 'The image must be smaller than ' + MAX_PHOTO_MB + ' MB.';
+    let issueError = '';
+    if ($('input[name="issue"]:checked').length === 0) issueError = 'Please choose what the problem is.';
 
-    const checks = [
-      setError($trail, 'r-trail-error', !$trail.val() ? 'Please choose a trail.' : ''),
-      setError($('input[name="issue"]'), 'r-issue-error',
-        !$('input[name="issue"]:checked').length ? 'Please choose what the problem is.' : ''),
-      setError($date, 'r-date-error', dateError),
-      setError($('#r-photo'), 'r-photo-error', fileError),
-      setError($('#r-details'), 'r-details-error',
-        details.length < 10 ? 'Please describe the problem in at least 10 characters.' : ''),
-      setError($('#r-phone'), 'r-phone-error',
-        phone && !PHONE_RE.test(phone) ? 'Use a Kosovo number, e.g. +383 44 123 456.' : '')
-    ];
+    let detailsError = '';
+    if ($('#r-details').val().trim().length < 10) detailsError = 'Please describe the problem in at least 10 characters.';
 
-    // filter: mbajmë vetëm kontrollet që dështuan
-    return checks.filter(function (ok) { return !ok; }).length;
+    let phoneError = '';
+    if (phone !== '' && !isKosovoPhone(phone)) phoneError = 'Use a Kosovo number, e.g. +383 44 123 456.';
+
+    return countErrors([
+      forms.setError($trail, 'r-trail-error', trailError),
+      forms.setError($('input[name="issue"]'), 'r-issue-error', issueError),
+      forms.setError($date, 'r-date-error', dateError($date.val())),
+      forms.setError($('#r-photo'), 'r-photo-error', photoError($('#r-photo')[0].files[0])),
+      forms.setError($('#r-details'), 'r-details-error', detailsError),
+      forms.setError($('#r-phone'), 'r-phone-error', phoneError)
+    ]);
+  }
+
+  // "today", "yesterday" ose "5 days ago"
+  function agoText(days) {
+    if (days === 0) return 'today';
+    if (days === 1) return 'yesterday';
+    return days + ' days ago';
   }
 
   $reportForm.on('submit', function (event) {
     event.preventDefault();
-    const errors = validateReport();
     const $result = $('#report-result');
-
+    const errors = validateReport();
     if (errors > 0) {
-      showResult($result, 'error', '<p>Please fix ' + errors + (errors === 1 ? ' field' : ' fields') + ' above.</p>');
-      $reportForm.find('[aria-invalid="true"]').first().trigger('focus');
+      showErrorSummary($reportForm, $result, errors);
       return;
     }
 
     // Përmbledhja e raportit
-    const trail = trails.find(function (t) { return t.id === $trail.val(); });
+    const trailName = $trail.find('option:selected').text();
     const issue = $('input[name="issue"]:checked').parent().text().trim();
-    const dateValue = $date.val();
-    const when = new Date(dateValue + 'T00:00:00').toLocaleDateString('en-GB', {
-      day: 'numeric', month: 'long', year: 'numeric'
-    });
-    const ago = daysAgo(dateValue);
-    const agoText = ago === 0 ? 'today' : ago === 1 ? 'yesterday' : ago + ' days ago';
+    const date = $date.val();
     const file = $('#r-photo')[0].files[0];
-    const photo = file ? escapeHtml(file.name) + ' (' + Math.round(file.size / 1024) + ' KB)' : 'No photo';
+    let photo = 'No photo';
+    if (file) photo = file.name + ' (' + Math.round(file.size / 1024) + ' KB)';
 
-    showResult($result, 'success',
+    forms.showResult($result, 'success', '');
+    $result.html(
       '<h3>Report received, thank you!</h3>' +
-      '<p><strong>Trail:</strong> ' + escapeHtml(trail ? trail.name : $trail.val()) + '<br>' +
-      '<strong>Problem:</strong> ' + escapeHtml(issue) + '<br>' +
-      '<strong>Seen on:</strong> ' + when + ' (' + agoText + ')<br>' +
-      '<strong>Photo:</strong> ' + photo + '</p>');
+      '<p><strong>Trail:</strong> ' + ui.escapeHtml(trailName) + '<br>' +
+      '<strong>Problem:</strong> ' + ui.escapeHtml(issue) + '<br>' +
+      '<strong>Seen on:</strong> ' + ui.formatLongDate(date) + ' (' + agoText(daysAgo(date)) + ')<br>' +
+      '<strong>Photo:</strong> ' + ui.escapeHtml(photo) + '</p>');
 
     this.reset();
+    $('.choice').removeClass('is-selected');
   });
 });

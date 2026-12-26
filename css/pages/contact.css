@@ -66,7 +66,7 @@
 
 /* ---------- Form card ---------- */
 .form-card {
-  padding: clamp(20px, 4vw, 40px);
+  padding: 40px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
@@ -110,36 +110,6 @@
   align-self: flex-start;
 }
 
-/* ---------- Valid / invalid states ---------- */
-/* :user-invalid and :user-valid only apply after the user has touched
-   the field, so an empty form does not start out red */
-.input:user-invalid,
-.select:user-invalid,
-.textarea:user-invalid {
-  border-color: var(--color-error);
-  background: #fff8f5;
-}
-
-.input:user-valid,
-.select:user-valid,
-.textarea:user-valid {
-  border-color: var(--color-success);
-}
-
-/* ---------- Checkbox line ---------- */
-.check-line {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  cursor: pointer;
-}
-
-.check-line input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--color-primary);
-}
-
 /* ---------- Radio buttons as chips ---------- */
 .choice-group {
   margin: 0;
@@ -176,16 +146,16 @@
   accent-color: var(--color-primary);
 }
 
-/* The chip whose radio is checked */
-.choice:has(input:checked) {
+/* contact.js adds .is-selected to the chosen chip */
+.choice.is-selected {
   border-color: var(--color-primary);
   background: var(--color-sage-tint);
   color: var(--color-primary);
   font-weight: 600;
 }
 
-/* Keyboard focus on the radio shows on the whole chip */
-.choice:has(input:focus-visible) {
+/* Keyboard focus */
+.choice input:focus-visible {
   outline: 3px solid var(--color-accent-dark);
   outline-offset: 2px;
 }
@@ -240,7 +210,11 @@
 
 /* ---------- Responsive ---------- */
 /* Tablet (768px): the info box goes under the forms */
-@media (max-width: 900px) {
+@media (max-width: 860px) {
+  .form-card {
+    padding: 30px;
+  }
+
   .contact-layout {
     grid-template-columns: 1fr;
   }
@@ -252,6 +226,10 @@
 
 /* Phone (375px): one field per row, full-width button */
 @media (max-width: 560px) {
+  .form-card {
+    padding: 20px;
+  }
+
   .form-row {
     grid-template-columns: 1fr;
   }

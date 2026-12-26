@@ -8,29 +8,8 @@
 
 $(function () {
   const auth = window.PeakAuth;
-
-  function setError($field, errorId, message) {
-    $('#' + errorId).text(message || '');
-    $field.attr('aria-invalid', message ? 'true' : 'false');
-    return !message;
-  }
-
-  function showResult(type, text) {
-    $('#signup-result')
-      .removeClass('form-result--success form-result--error')
-      .addClass('form-result--' + type)
-      .text(text);
-  }
-
-  /* ---------- Show / Hide fjalëkalimin ---------- */
-  $('.password-toggle').on('click', function () {
-    const $btn = $(this);
-    const $input = $('#' + $btn.attr('aria-controls'));
-    const show = $input.attr('type') === 'password';
-    $input.attr('type', show ? 'text' : 'password');
-    $btn.attr({ 'aria-pressed': String(show), 'aria-label': show ? 'Hide password' : 'Show password' })
-      .text(show ? 'Hide' : 'Show');
-  });
+  const forms = window.PeakForms;
+  forms.setupPasswordToggle();
 
   /* ---------- Fuqia e fjalëkalimit (live) ---------- */
   const RULES_COUNT = 4;
@@ -40,7 +19,7 @@ $(function () {
     const rules = { length: password.length >= 8, upper: false, number: false, symbol: false };
 
     for (const char of password) {
-      if (auth.hasNumber(char)) {
+      if (forms.hasNumber(char)) {
         rules.number = true;
       } else if (char.toUpperCase() !== char.toLowerCase()) {
         // Vetëm shkronjat kanë formë të madhe dhe të vogël
@@ -95,18 +74,6 @@ $(function () {
 
   /* ---------- Validimi: çdo funksion kthen mesazhin e gabimit, ose '' ---------- */
 
-  function nameError(name) {
-    if (name === '') return 'Please enter your name.';
-    if (name.length < 2 || auth.hasNumber(name)) return 'Use letters only (at least 2).';
-    return '';
-  }
-
-  function emailError(email) {
-    if (email === '') return 'Please enter your email.';
-    if (!auth.isValidEmail(email)) return 'This email doesn\'t look right, e.g. name@example.com.';
-    return '';
-  }
-
   function passwordError(password) {
     if (password === '') return 'Please choose a password.';
     const missing = RULES_COUNT - countRules(checkPassword(password));
@@ -127,11 +94,11 @@ $(function () {
     const termsError = $('#s-terms').is(':checked') ? '' : 'Please tick this box to continue.';
 
     const checks = [
-      setError($('#s-name'), 's-name-error', nameError($('#s-name').val().trim())),
-      setError($('#s-email'), 's-email-error', emailError($('#s-email').val().trim())),
-      setError($('#s-password'), 's-password-error', passwordError(password)),
-      setError($('#s-confirm'), 's-confirm-error', confirmError($('#s-confirm').val(), password)),
-      setError($('#s-terms'), 's-terms-error', termsError)
+      forms.setError($('#s-name'), 's-name-error', forms.nameError($('#s-name').val().trim())),
+      forms.setError($('#s-email'), 's-email-error', forms.emailError($('#s-email').val().trim())),
+      forms.setError($('#s-password'), 's-password-error', passwordError(password)),
+      forms.setError($('#s-confirm'), 's-confirm-error', confirmError($('#s-confirm').val(), password)),
+      forms.setError($('#s-terms'), 's-terms-error', termsError)
     ];
     return !checks.includes(false);
   }
@@ -151,13 +118,13 @@ $(function () {
       level: $('#s-level').val()
     });
     if (result.error) {
-      showResult('error', result.error);
+      forms.showResult($('#signup-result'), 'error', result.error);
       $('#s-email').focus();
       return;
     }
 
     $(this).find('[type="submit"]').prop('disabled', true);
-    showResult('success', 'Welcome, ' + result.user.name.split(' ')[0] + '! Your account is ready. Taking you there…');
+    forms.showResult($('#signup-result'), 'success', 'Welcome, ' + result.user.name.split(' ')[0] + '! Your account is ready. Taking you there…');
     setTimeout(function () {
       location.href = auth.safeNext();
     }, 1200);
