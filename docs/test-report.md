@@ -1,0 +1,55 @@
+# Test report
+
+Date: 26 December 2026.
+
+| Browser | Status |
+| --- | --- |
+| Microsoft Edge | Tested |
+| Firefox | Not tested yet |
+
+## Pages
+
+All 11 pages and the React page were opened at 375, 768 and 1280 px. There were no console errors, no broken images and no sideways scrolling.
+
+The HTML files passed html-validate and the CSS files passed csstree-validator.
+
+## User flows
+
+| Flow | Result |
+| --- | --- |
+| Sign up with empty fields and with correct data | OK |
+| Log in with a wrong and a correct password, log out | OK |
+| Open Profile without logging in | OK, goes to Log In and back |
+| Save a favourite and plan the same hike | OK |
+| Save a plan, try a date in the past | OK |
+| Change the profile name, delete the account | OK |
+| Search on Explore, with and without results | OK |
+| Open all 12 trails on a phone | OK |
+| Send the contact form empty and filled in | OK |
+| Open a trail or article that doesn't exist | OK |
+| Search on the React page | OK |
+
+## Without internet and with slow internet
+
+- Weather not available: the trail still opens and a message is shown.
+- OpenStreetMap not available: Explore shows a message and our own trails still work.
+- Slow connection: the trail information appears right away and the weather comes later.
+
+## Lighthouse
+
+| Page | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Home | 97 | 97 | 100 | 100 |
+| Explore | 98 | 100 | 100 | 100 |
+| Trail | 91 | 100 | 100 | 100 |
+| Planner | 99 | 100 | 100 | 100 |
+| React page | 95 | 100 | 100 | 100 |
+
+Measured on a local server with the mobile settings.
+
+## Problems found
+
+| Page | Problem | Status |
+| --- | --- | --- |
+| Trail | The content moved while the page was loading (performance was 64) | Fixed |
+| Trail, Post | No main heading when nothing is found | Fixed |
