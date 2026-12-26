@@ -26,15 +26,17 @@ const SAC_TO_DIFFICULTY = {
 
 /** fetch() that gives up after `ms` milliseconds. */
 function fetchJson(url, options, ms) {
-  let timer;
-  const timeout = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error("Timeout")), ms);
+  return new Promise((resolve, reject) => {
+    setTimeout(() => reject(new Error("Timeout")), ms);
+
+    fetch(url, options)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(resolve)
+      .catch(reject);
   });
-  const request = fetch(url, options).then((res) => {
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
-  });
-  return Promise.race([request, timeout]).finally(() => clearTimeout(timer));
 }
 
 /** Tries the main Overpass server, then the second one. */
