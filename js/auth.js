@@ -52,25 +52,6 @@
     return write(localStorage, USERS_KEY, users);
   }
 
-  /* ---------- Kontrolle për format ---------- */
-
-  // Email i thjeshtë: diçka@diçka.domain, pa hapësira
-  function isValidEmail(email) {
-    const parts = email.split('@');
-    if (parts.length !== 2 || parts[0] === '' || email.includes(' ')) return false;
-
-    const domain = parts[1];
-    const dot = domain.indexOf('.');
-    return dot > 0 && dot < domain.length - 2;
-  }
-
-  function hasNumber(text) {
-    for (const char of text) {
-      if ('0123456789'.includes(char)) return true;
-    }
-    return false;
-  }
-
   /* ---------- Sesioni ---------- */
 
   // Sesioni ruan vetëm ID-në e përdoruesit të kyçur
@@ -220,8 +201,6 @@
     deleteAccount: deleteAccount,
     requireLogin: requireLogin,
     safeNext: safeNext,
-    isValidEmail: isValidEmail,
-    hasNumber: hasNumber,
     getData: getData,
     setData: setData,
     initials: initials

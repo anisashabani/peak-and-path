@@ -93,7 +93,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--space-lg) clamp(24px, 5vw, 56px);
+  padding: var(--space-lg) 56px;
 }
 
 .auth__sub {
@@ -122,24 +122,14 @@
   color: var(--color-muted);
 }
 
-/* ---------- Checkbox line ---------- */
-.check-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+/* Checkbox line (shared style in components.css): easy to tap on a phone */
+.auth__form .check-line {
   min-height: 44px;
-  padding-top: 10px;
-  font-size: 0.95rem;
-  cursor: pointer;
 }
 
-.check-line input {
+/* flex: none keeps the box at full size next to a long text */
+.auth__form .check-line input {
   flex: none;
-  width: 20px;
-  height: 20px;
-  margin: 2px 0 0;
-  accent-color: var(--color-primary);
-  cursor: pointer;
 }
 
 /* ---------- Show / hide password ---------- */
@@ -251,6 +241,10 @@
     height: 100%;
   }
 
+  .auth__panel {
+    padding-inline: 40px;
+  }
+
   .auth__perks {
     flex-direction: row;
     flex-wrap: wrap;
@@ -259,7 +253,7 @@
 }
 
 /* Phone (375px) */
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   .auth-page {
     padding-block: var(--space);
   }
