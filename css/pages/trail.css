@@ -113,6 +113,10 @@
   padding-bottom: var(--space-lg);
 }
 
+#trail-detail[aria-busy="true"] .trail-body {
+  visibility: hidden;
+}
+
 .trail-main {
   display: grid;
   gap: var(--space-lg);
@@ -505,10 +509,6 @@
 }
 
 @media (max-width: 600px) {
-  .trail-hero {
-    min-height: 320px;
-  }
-
   /* The title sits higher on phones, over the sky */
   .trail-hero::after {
     background: rgba(23, 59, 50, 0.6);
