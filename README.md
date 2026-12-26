@@ -16,7 +16,7 @@ A hiking and trail discovery website built only for Kosovo. Every route, every m
 
 ## About the project
 
-Peak and Path helps hikers find, explore and plan trails in Kosovo's mountains: Rugova, the Accursed Mountains with Gjeravica, the Sharr Mountains, Pashtrik, Koritnik, and easier walks like Mirusha, Germia and Batllava.
+Peak and Path helps hikers find, explore and plan trails in Kosovo's mountains: Rugova, Bjeshkët e Nemuna with Gjeravica, Malet e Sharrit, Pashtrik, Koritnik, and easier walks like Mirusha, Germia and Batllava.
 
 Each trail page shows the difficulty, distance, estimated time, elevation gain, the start on a map and the gear you need. The site works on desktop, tablet and mobile.
 
@@ -50,20 +50,18 @@ Global hiking apps try to cover the whole world. We cover one country properly.
 
 ## Pages
 
-| Page | File | Owner |
-|---|---|---|
-| Home | `index.html` | Anisa Shabani |
-| Adventure planner | `planner.html` | Anisa Shabani |
-| Explore trails | `explore.html` | Anesa Sejdiu |
-| Trail details | `trail.html?id=…` | Lis Arifaj |
-| Profile | `profile.html` | Lis Arifaj |
-| About us | `about.html` | Orgesa Qamili |
-| Blog and article | `blog.html`, `post.html` | Orgesa Qamili |
-| Contact us | `contact.html` | Rina Troni |
-| Log in and sign up | `login.html`, `signup.html` | Rina Troni |
-| React: Explore | `react/` | Anesa Sejdiu + team |
-
-The course asks for 1 main page and 4 functional pages. Home is the main page and the others cover the rest.
+| Page | File |
+|---|---|
+| Home | `index.html` |
+| Adventure planner | `planner.html` |
+| Explore trails | `explore.html` |
+| Trail details | `trail.html?id=…` |
+| Profile | `profile.html` |
+| About us | `about.html` |
+| Blog and article | `blog.html`, `post.html` |
+| Contact us | `contact.html` |
+| Log in and sign up | `login.html`, `signup.html` |
+| React: Explore | `react/` |
 
 ---
 
@@ -72,12 +70,12 @@ The course asks for 1 main page and 4 functional pages. Home is the main page an
 | Layer | Tools |
 |---|---|
 | Structure | Semantic HTML5 (`header`, `nav`, `main`, `section`, `article`, `footer`) |
-| Styling | CSS3 with custom properties, Flexbox, Grid, media queries, transitions, transforms and keyframes. No CSS framework on the main site |
-| Behaviour | Vanilla JavaScript (ES6+) with `map`, `filter`, `reduce`, `find`, `setTimeout`, dates and strings; jQuery for DOM effects |
-| Data | `data/trails.js` and `data/posts.js`, plus the free Overpass (OpenStreetMap) and Open-Meteo APIs, no API keys needed |
+| Styling | CSS3 with custom properties, Flexbox, Grid, media queries, transitions, transforms and keyframes. Fonts from Google Fonts. No CSS framework on the main site |
+| Behaviour | Vanilla JavaScript (ES6+) with `map`, `filter`, `reduce`, `find`, `setTimeout`, dates and strings; jQuery for events, effects and API calls |
+| Data | `data/trails.js` and `data/posts.js`, plus the free Overpass (OpenStreetMap) and Open-Meteo APIs, no API keys needed. Accounts, plans and favourites in `localStorage` |
 | Map | Leaflet with OpenStreetMap tiles, locked to Kosovo |
 | React module | React + Vite + React-Bootstrap, with props and state |
-| Quality | W3C validator, Lighthouse, tested in Chrome and Firefox |
+| Quality | W3C validator, checked at 375, 768 and 1280 px |
 | Workflow | GitHub Issues, GitHub Projects (Kanban), pull requests reviewed by the Lead |
 
 ---
@@ -108,7 +106,7 @@ peak-and-path/
 ├── data/
 │   ├── trails.js         # 12 Kosovo trails (array of objects)
 │   └── posts.js          # Blog articles
-├── assets/img/           # Logo, trail and team illustrations
+├── assets/img/           # Logo, trail photos and team illustrations
 ├── docs/screenshots/     # Screenshots used in this README
 └── react/                # Explore page in React + React-Bootstrap (see below)
 ```
@@ -128,13 +126,26 @@ Open `index.html` with the Live Server extension in VS Code, or run:
 npx http-server .
 ```
 
-The React version has its own setup, see the next section.
+The React version has its own setup, see [React version](#react-version).
+
+---
+
+## How to use the site
+
+1. **Find a trail.** Search from Home, or open Explore and filter by region, difficulty and length. Switch to OpenStreetMap to see every mapped route in Kosovo.
+2. **Open a trail.** Check the distance, height, map, weather and gear list before you go.
+3. **Create an account.** Use Sign up, then Log in. You need an account to save favourites and plans.
+4. **Plan the hike.** In the Planner pick a trail, a date, a start time and your group. You get a timeline, the weather and a packing list.
+5. **Save it.** Your plans and favourite trails are in your Profile.
+6. **Write to us.** Use Contact to send a message or report a problem on a trail.
+
+There is no server. Accounts, plans and favourites are kept only in your browser, so please don't use a real password. The maps, the weather and the OpenStreetMap routes need an internet connection.
 
 ---
 
 ## React version
 
-The course asks for one page in React with a UI library. We rebuilt **Explore**, because it is the page with the most state: two data sources, five filters, and a list that changes while you type. It lives in `react/` and uses React 18, Vite and React-Bootstrap. Bootstrap is only used here, the main site is plain CSS.
+We also rebuilt the **Explore** page in React with a UI library, because it is the page with the most state: two data sources, five filters, and a list that changes while you type. It lives in `react/` and uses React 18, Vite and React-Bootstrap. Bootstrap is only used here, the main site is plain CSS.
 
 You need Node.js 18 or newer.
 
@@ -208,13 +219,13 @@ Desktop, 1280 px. Profile is left out because it needs a logged-in account.
 
 | Member | Role | Pages | Shared work |
 |---|---|---|---|
-| Anisa Shabani ([@anisashabani](https://github.com/anisashabani)) | Project Lead | Home, Planner | Repo, Kanban, PR reviews, README |
-| Anesa Sejdiu ([@anesasejdiu1](https://github.com/anesasejdiu1)) | Member | Explore | `data/trails.js`, `js/api.js`, React setup |
-| Lis Arifaj ([@lisarifaj1](https://github.com/lisarifaj1)) | Member | Trail details, Profile | Trail cards and badges, `js/map.js`, `js/ui.js` |
-| Orgesa Qamili ([@orgesaqamili](https://github.com/orgesaqamili)) | Member | About us, Blog | Global styles, header and footer, accessibility check |
-| Rina Troni ([@rinatroni-lab](https://github.com/rinatroni-lab)) | Member | Contact, Log in, Sign up | `js/auth.js`, cross-browser testing, slides |
+| Anisa Shabani ([@anisashabani](https://github.com/anisashabani)) | Project Lead | Home, Planner | Repo, Kanban, PR reviews, README, scripts for Blog and Article, styles for Log in and Sign up |
+| Anesa Sejdiu ([@anesasejdiu1](https://github.com/anesasejdiu1)) | Member | Explore | `data/trails.js`, `data/posts.js`, `js/api.js`, React setup |
+| Lis Arifaj ([@lisarifaj1](https://github.com/lisarifaj1)) | Member | Trail details | Trail cards and badges, `js/map.js`, `js/ui.js`, trail photos, final Profile changes |
+| Orgesa Qamili ([@orgesaqamili](https://github.com/orgesaqamili)) | Member | About us, Blog, Article | Global styles, header and footer, `js/main.js` |
+| Rina Troni ([@rinatroni-lab](https://github.com/rinatroni-lab)) | Member | Contact, Log in, Sign up, Profile | `js/auth.js` |
 
-Mentors (read access): Dhuratë Hyseni, Ariana Kadriu
+Mentors: Dhuratë Hyseni ([@dhuratehyseni](https://github.com/dhuratehyseni)), Ariana Kadriu ([@arianakadriu](https://github.com/arianakadriu))
 
 ---
 
@@ -232,40 +243,12 @@ We track the work on the [GitHub Projects board](https://github.com/users/anisas
 
 ---
 
-## Course requirements and where we cover them
-
-*Programimi në Ueb nga Ana e Klientit, University of Prishtina, FIEK, 2026*
-
-| Requirement | Weight | Where it is covered |
-|---|---|---|
-| GitHub management: Lead, PRs with approval, Kanban, 2 mentors | 5% | This repo, the Projects board, PR history |
-| HTML: semantic tags, headings, forms, tables, lists, SEO, accessibility, 1 + 4 pages | 20% | All pages; tables on Trail details and About; forms on Planner, Contact, Log in and Sign up |
-| CSS: Flexbox, Grid, responsive, pseudo-classes, transitions, transforms, keyframes | 20% | Every page has its own Grid or Flexbox layout and at least one animation |
-| JavaScript: validation, DOM, `map`/`filter`/`reduce`, `setTimeout`, dates and strings, jQuery | 20% | Filters on Explore, `reduce` on Trail details and About, dates on Planner and Contact, jQuery on 4+ pages |
-| React + UI library, props and state | 20% | `react/`, the Explore page with React-Bootstrap |
-| Presentation with every member | 15% | Final presentation, 14 Dec |
-| Usability: responsive, hover/focus states, clear form messages, `alt` text, 2 browsers | Part of HTML/CSS/JS | Tested at 375, 768 and 1280 px in Chrome and Firefox |
-
----
-
-## Timeline (20 days, 25 Nov – 14 Dec 2026)
-
-| Phase | Days | Dates |
-|---|---|---|
-| 1. Setup | 1–2 | 25–26 Nov |
-| 2. HTML | 3–6 | 27–30 Nov |
-| 3. CSS | 6–10 | 30 Nov – 4 Dec |
-| 4. JavaScript + jQuery | 10–14 | 4–8 Dec |
-| 5. React + UI library | 13–17 | 7–11 Dec |
-| 6. Testing, docs, presentation | 17–20 | 11–14 Dec |
-
----
-
 ## Credits
 
 - Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Weather and elevation data from [Open-Meteo](https://open-meteo.com)
-- Trail and team images are our own SVG illustrations
+- Trail photos come from Wikimedia Commons. Authors and licences are listed in [docs/photo-credits.md](docs/photo-credits.md)
+- Team images are our own illustrations
 - Trail information is for planning only. Always check conditions and weather before you go.
 
 <div align="center">
