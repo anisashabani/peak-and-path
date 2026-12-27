@@ -14,7 +14,7 @@ All 11 pages and the React page, at 375, 768 and 1280 px:
 
 | Page | Result |
 | --- | --- |
-| Home | To fix: low contrast in the sentence under the title (#46) |
+| Home | Fixed in #143: low contrast in the sentence under the title |
 | Explore | OK |
 | Trail | Fixed: missing main heading when the trail is not found |
 | Planner | OK |
@@ -22,14 +22,14 @@ All 11 pages and the React page, at 375, 768 and 1280 px:
 | Blog | OK |
 | Post | Fixed: missing main heading when the article is not found |
 | Contact | OK |
-| Log In | To fix: low contrast over the drawing on phone and tablet (#46) |
-| Sign Up | To fix: low contrast over the drawing on phone and tablet (#46) |
+| Log In | Fixed in #143: low contrast over the drawing on phone and tablet |
+| Sign Up | Fixed in #143: low contrast over the drawing on phone and tablet |
 | Profile | OK |
 | React page | OK |
 
 ## Notes
 
-- The tools do not measure text that stands over a drawing, so we checked those places by hand. White text on the light green of Log In and Sign Up has about 2.6:1, and the sentence on Home goes down to 2.5:1. It should be at least 4.5:1.
+- The tools do not measure text that stands over a drawing, so we checked those places by hand. White text on the light green of Log In and Sign Up had about 2.6:1, and the sentence on Home went down to 2.5:1. After the fix both are above 4.5:1.
 - On Home, some map markers overlap when the map is zoomed out. They separate when you zoom in, and the same trails are also listed on Explore.
 - When you are logged in, axe reports the profile link in the header because the initials are not part of its label. The initials are decorative and hidden from screen readers, so we left it as it is.
 - Apart from the contrast over drawings, the checks were automated. No screen reader was used.

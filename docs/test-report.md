@@ -1,11 +1,11 @@
 # Test report
 
-Date: 26 December 2026.
+Date: 26 and 27 December 2026.
 
 | Browser | Status |
 | --- | --- |
 | Microsoft Edge | Tested |
-| Firefox | Not tested yet |
+| Firefox 162 | Tested on 27 December, with the fixes from the table below |
 
 ## Pages
 
@@ -53,12 +53,12 @@ Measured on a local server with the mobile settings.
 | --- | --- | --- |
 | Trail | The content moved while the page was loading (performance was 64) | Fixed |
 | Trail, Post | No main heading when nothing is found | Fixed |
-| Home, Log In, Sign Up | Text over the drawings is hard to read | Open, #46 |
-| Planner | The weather stays on "Loading" after an error | Open, #138 |
-| Planner | A very early or already passed start time gives no message | Open, #138 |
-| Planner | Two quick clicks save the plan twice | Open, #138 |
+| Home, Log In, Sign Up | Text over the drawings is hard to read | Fixed in #143 |
+| Planner | The weather stays on "Loading" after an error | Fixed in #142 |
+| Planner | A very early or already passed start time gives no message | Fixed in #142 |
+| Planner | Two quick clicks save the plan twice | Fixed in #142 |
 | Planner | The form is empty again after going to Log In | Known, not fixed |
-| Sign Up, Profile | The name rule is not the same | Open, #139 |
-| Log In | The header keeps the name after Log out | Open, #139 |
-| Explore | "Show more routes" is visible when there are no more routes | Open, #140 |
-| Trail | Sign up from a trail does not return to it | Open, #141 |
+| Sign Up, Profile | The name rule is not the same | Fixed in #144 |
+| Log In | The header keeps the name after Log out | Fixed in #144 |
+| Explore | "Show more routes" is visible when there are no more routes | Fixed in #145 |
+| Trail | Sign up from a trail does not return to it | Fixed in #146 |
