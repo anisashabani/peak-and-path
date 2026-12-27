@@ -30,7 +30,7 @@ Inside a phase, start with the Issues the others depend on (see "Varet nga" in e
   - keyboard access and visible `:focus-visible` states
 - Every page has its own CSS Grid or Flexbox layout and at least one transition, transform or keyframe animation.
 - JS uses `map`, `filter`, `reduce`, `find`, callbacks, `setTimeout`, dates, strings, DOM manipulation and form validation. jQuery is used on at least 4 pages.
-- Works in Edge and Firefox, at 375px, 768px and 1280px.
+- Works in Chrome, Edge and Firefox, at 375px, 768px and 1280px.
 
 ## Kosovo-only rule
 

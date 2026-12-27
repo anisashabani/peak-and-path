@@ -6,6 +6,7 @@ Date: 26 and 27 December 2026.
 | --- | --- |
 | Microsoft Edge | Tested |
 | Firefox 162 | Tested on 27 December, with the fixes from the table below |
+| Google Chrome | Main flows, the React page and the 3 screen sizes checked by hand on 27 December |
 
 ## Pages
 
