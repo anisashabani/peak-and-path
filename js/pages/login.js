@@ -30,7 +30,8 @@ $(function () {
 
     $('#logout-btn').on('click', function () {
       auth.logOut();
-      $('#already').prop('hidden', true).empty();
+      // Faqja ngarkohet prapë, që edhe header-i të tregojë Log In dhe Sign Up
+      location.reload();
     });
   }
 

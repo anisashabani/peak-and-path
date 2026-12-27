@@ -1,11 +1,13 @@
 /* =========================================================
    forms.js – Funksionet e përbashkëta për format
-   Përdoret te Contact, Log In dhe Sign Up si window.PeakForms.
+   Përdoret te Contact, Log In, Sign Up dhe Profile si window.PeakForms.
    Përdor jQuery.
    ========================================================= */
 
 (function () {
   'use strict';
+
+  const MAX_NAME = 60;
 
   /* ---------- Mesazhet ---------- */
 
@@ -49,9 +51,25 @@
     return dot > 0 && dot < domain.length - 2;
   }
 
+  // Vetëm shkronjat kanë formë të madhe dhe të vogël, edhe ë dhe ç
+  function isLetter(char) {
+    return char.toUpperCase() !== char.toLowerCase();
+  }
+
+  // Emri: shkronja, hapësirë, apostrof (' ose ’) dhe vizë, p.sh. "Anë-Marie D'Angelo"
   function nameError(name) {
     if (name === '') return 'Please enter your name.';
-    if (name.length < 2 || hasNumber(name)) return 'Use letters only (at least 2).';
+    if (name.length > MAX_NAME) return 'Your name can have at most ' + MAX_NAME + ' characters.';
+
+    let letters = 0;
+    for (const char of name) {
+      if (isLetter(char)) {
+        letters++;
+      } else if (!" '’-".includes(char)) {
+        return 'Use only letters, spaces, apostrophes and hyphens.';
+      }
+    }
+    if (letters < 2) return 'Your name needs at least 2 letters.';
     return '';
   }
 
