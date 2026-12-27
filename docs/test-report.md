@@ -58,7 +58,7 @@ Measured on a local server with the mobile settings.
 | Planner | A very early or already passed start time gives no message | Fixed in #142 |
 | Planner | Two quick clicks save the plan twice | Fixed in #142 |
 | Planner | The form is empty again after going to Log In | Known, not fixed |
-| Sign Up, Profile | The name rule is not the same | Fixed in #144 |
-| Log In | The header keeps the name after Log out | Fixed in #144 |
+| Sign Up, Profile | The name rule is not the same | Fixed in #147 |
+| Log In | The header keeps the name after Log out | Fixed in #147 |
 | Explore | "Show more routes" is visible when there are no more routes | Fixed in #145 |
 | Trail | Sign up from a trail does not return to it | Fixed in #146 |
