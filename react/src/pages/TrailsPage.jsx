@@ -29,6 +29,14 @@ export default function TrailsPage({ trails }) {
   const osmCount = { idle: "live", loading: "…", ready: osm.routes.length, error: "offline" }[osm.status];
   const loading = source === "osm" && osm.status === "loading";
   const retryOsm = () => setOsm({ status: "idle", routes: [], error: "" });
+
+  const changeSource = (next) => {
+    setSource(next);
+    if (next === "osm" && filters.sort !== "distance") {
+      setFilters({ ...filters, sort: "name" });
+    }
+  };
+
   return (
     <>
       <Container as="header" className="pp-explore-head">
@@ -36,14 +44,14 @@ export default function TrailsPage({ trails }) {
           <h1>Explore trails in Kosovo</h1>
           <p>Hand-picked trails with full details, plus every hiking route mapped by the OpenStreetMap community.</p>
         </div>
-        <SourceSwitch source={source} counts={{ picks: trails.length, osm: osmCount }} onChange={setSource} />
+        <SourceSwitch source={source} counts={{ picks: trails.length, osm: osmCount }} onChange={changeSource} />
       </Container>
 
       <Container>
         <TrailFilters
           filters={filters}
           regions={regions}
-          regionDisabled={source === "osm"}
+          isOsm={source === "osm"}
           onChange={setFilters}
           onReset={() => setFilters(DEFAULT_FILTERS)}
         />

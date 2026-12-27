@@ -11,8 +11,19 @@ const LINKS = [
   { label: "Contact Us", href: "../../contact.html" }
 ];
 
+function getUser() {
+  try {
+    const id = JSON.parse(sessionStorage.getItem("pp-session") || localStorage.getItem("pp-session"));
+    const users = JSON.parse(localStorage.getItem("pp-users")) || [];
+    return users.find((user) => user.id === id);
+  } catch (error) {
+    return null;
+  }
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const user = getUser();
 
   return (
     <Navbar
@@ -46,12 +57,20 @@ export default function Header() {
           </Nav>
 
           <div className="site-header__auth">
-            <Button href="../../login.html" variant="outline-primary" size="sm">
-              Log In
-            </Button>
-            <Button href="../../signup.html" variant="warning" size="sm">
-              Sign Up
-            </Button>
+            {user ? (
+              <Button href="../../profile.html" variant="outline-primary" size="sm">
+                {user.name.split(" ")[0]}'s profile
+              </Button>
+            ) : (
+              <>
+                <Button href="../../login.html" variant="outline-primary" size="sm">
+                  Log In
+                </Button>
+                <Button href="../../signup.html" variant="warning" size="sm">
+                  Sign Up
+                </Button>
+              </>
+            )}
           </div>
         </Navbar.Collapse>
       </Container>
