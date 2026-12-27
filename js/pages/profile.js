@@ -126,7 +126,7 @@ $(function () {
   }
 
   function getPlans() {
-    return auth.getData('plans', []).sort(function (a, b) { return a.date.localeCompare(b.date); });
+    return auth.getData('plans', []).sort(function (a, b) { return (a.date + a.start).localeCompare(b.date + b.start); });
   }
 
   function isUpcoming(plan) {

@@ -106,8 +106,10 @@ $(function () {
 
     $(this).find('[type="submit"]').prop('disabled', true);
     forms.showResult($('#signup-result'), 'success', 'Welcome, ' + result.user.name.split(' ')[0] + '! Your account is ready. Taking you there…');
+    let nextPage = auth.safeNext();
+    if (nextPage === 'profile.html') nextPage = 'profile.html?welcome=1';
     setTimeout(function () {
-      location.href = auth.safeNext();
+      location.href = nextPage;
     }, 1200);
   });
 });
