@@ -405,7 +405,7 @@ $(function () {
 
     if (!auth.currentUser()) {
       $btn.text("♡ Save to favourites").on("click", function () {
-        $note.html(`${loginLink(t)} or <a href="signup.html">sign up</a> to save favourites.`);
+        $note.html(`${loginLink(t)} or ${signupLink(t)} to save favourites.`);
       });
       return;
     }
@@ -432,6 +432,11 @@ $(function () {
     });
 
     updateButton();
+  }
+
+  function signupLink(t) {
+    const next = encodeURIComponent(`trail.html?id=${t.id}`);
+    return `<a href="signup.html?next=${next}">sign up</a>`;
   }
 
   function loginLink(t) {
