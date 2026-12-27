@@ -1,10 +1,7 @@
-// Koka e faqes: Navbar nga React-Bootstrap që në telefon mbyllet në menu.
-// Linqet çojnë te faqet kryesore, një dosje më lart (../).
 import { useState } from "react";
 import { Button, Container, Nav, Navbar } from "react-bootstrap";
 import "./Header.css";
 
-// 6 linqet e menysë. Log In dhe Sign Up shfaqen më poshtë si butona.
 const LINKS = [
   { label: "Home", href: "../../index.html" },
   { label: "Planner", href: "../../planner.html" },
@@ -14,9 +11,19 @@ const LINKS = [
   { label: "Contact Us", href: "../../contact.html" }
 ];
 
+function getUser() {
+  try {
+    const id = JSON.parse(sessionStorage.getItem("pp-session") || localStorage.getItem("pp-session"));
+    const users = JSON.parse(localStorage.getItem("pp-users")) || [];
+    return users.find((user) => user.id === id);
+  } catch (error) {
+    return null;
+  }
+}
+
 export default function Header() {
-  // A është e hapur menyja në telefon
   const [open, setOpen] = useState(false);
+  const user = getUser();
 
   return (
     <Navbar
@@ -30,10 +37,9 @@ export default function Header() {
       <Container>
         <Navbar.Brand href="../../index.html" className="site-header__brand">
           <img src="./img/logo.svg" alt="" width="34" height="34" />
-          <span>Peak and Path</span>
+          <span>Peak &amp; Path</span>
         </Navbar.Brand>
 
-        {/* Butoni që shfaqet vetëm në ekrane të vogla */}
         <Navbar.Toggle aria-controls="site-menu" aria-expanded={open} />
 
         <Navbar.Collapse id="site-menu">
@@ -51,12 +57,20 @@ export default function Header() {
           </Nav>
 
           <div className="site-header__auth">
-            <Button href="../../login.html" variant="outline-primary" size="sm">
-              Log In
-            </Button>
-            <Button href="../../signup.html" variant="warning" size="sm">
-              Sign Up
-            </Button>
+            {user ? (
+              <Button href="../../profile.html" variant="outline-primary" size="sm">
+                {user.name.split(" ")[0]}'s profile
+              </Button>
+            ) : (
+              <>
+                <Button href="../../login.html" variant="outline-primary" size="sm">
+                  Log In
+                </Button>
+                <Button href="../../signup.html" variant="warning" size="sm">
+                  Sign Up
+                </Button>
+              </>
+            )}
           </div>
         </Navbar.Collapse>
       </Container>

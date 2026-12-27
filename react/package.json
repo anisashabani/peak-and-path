@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Peak and Path: the Trails page rebuilt with React and React-Bootstrap",
+  "description": "Peak & Path: the Trails page rebuilt with React and React-Bootstrap",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

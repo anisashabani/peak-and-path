@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
-  <title>Log In | Peak and Path</title>
-  <meta name="description" content="Log in to Peak and Path to save favourite trails, keep your hike plans and write reviews.">
-  <meta property="og:title" content="Log In | Peak and Path">
+  <title>Log In | Peak &amp; Path</title>
+  <meta name="description" content="Log in to Peak &amp; Path to save favourite trails, keep your hike plans and write reviews.">
+  <meta property="og:title" content="Log In | Peak &amp; Path">
   <meta property="og:description" content="Log in to save favourite trails in Kosovo and keep your hike plans.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/pages/auth.css">
@@ -22,9 +22,9 @@
 
   <header class="site-header">
     <div class="pp-container site-header__inner">
-      <a class="brand" href="index.html" aria-label="Peak and Path home">
+      <a class="brand" href="index.html" aria-label="Peak &amp; Path home">
         <img src="assets/img/logo.svg" alt="" width="34" height="34">
-        <span>Peak and Path</span>
+        <span>Peak &amp; Path</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
@@ -51,7 +51,6 @@
 
   <main id="main" class="auth-page">
     <div class="pp-container auth">
-      <!-- Decorative side panel: the drawing is hidden from screen readers -->
       <aside class="auth__art">
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
           <path d="M0 220 L90 130 L150 180 L230 80 L300 150 L400 90 L400 300 L0 300 Z" fill="#91a88a"/>
@@ -63,15 +62,12 @@
         <p class="auth__quote">Welcome back. Your saved trails and plans are waiting.</p>
       </aside>
 
-      <!-- Log-in panel: the only h1 on the page -->
       <section class="auth__panel" aria-labelledby="login-title">
         <h1 id="login-title">Log in</h1>
-        <p class="auth__sub">New to Peak and Path? <a href="signup.html" id="to-signup">Create a free account</a></p>
+        <p class="auth__sub">New to Peak &amp; Path? <a href="signup.html" id="to-signup">Create a free account</a></p>
 
-        <!-- Shown by JavaScript when the user is already logged in -->
         <div id="already" hidden></div>
 
-        <!-- novalidate: validation messages come from our JavaScript -->
         <form class="auth__form" id="login-form" novalidate>
           <div class="field">
             <label for="l-email">Email</label>
@@ -83,7 +79,6 @@
             <label for="l-password">Password</label>
             <div class="password-wrap">
               <input class="input" id="l-password" name="password" type="password" autocomplete="current-password" required aria-describedby="l-password-error">
-              <!-- Show/hide toggle: aria-pressed tells screen readers if the password is visible -->
               <button class="password-toggle" type="button" aria-label="Show password" aria-controls="l-password" aria-pressed="false">Show</button>
             </div>
             <p class="field-error" id="l-password-error"></p>
@@ -105,7 +100,7 @@
       <div class="site-footer__about">
         <a class="brand" href="index.html">
           <img src="assets/img/logo-light.svg" alt="" width="34" height="34">
-          <span>Peak and Path</span>
+          <span>Peak &amp; Path</span>
         </a>
         <p>Find your trail. Follow your path. Discover your next adventure in the mountains of Kosovo.</p>
       </div>
@@ -126,7 +121,7 @@
         </ul>
       </nav>
       <nav aria-labelledby="footer-company">
-        <h2 id="footer-company">Peak and Path</h2>
+        <h2 id="footer-company">Peak &amp; Path</h2>
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="contact.html">Contact Us</a></li>
@@ -135,12 +130,11 @@
       </nav>
     </div>
     <div class="pp-container site-footer__bottom">
-      <p>© <span data-year>2026</span> Peak and Path · Student project, University of Prishtina, FIEK</p>
+      <p>© <span data-year>2026</span> Peak &amp; Path · Student project, University of Prishtina, FIEK</p>
       <p>Trail information is for planning only. Always check the weather before you go.</p>
     </div>
   </footer>
 
-  <!-- Same script order as the other pages -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="data/trails.js"></script>
   <script src="js/api.js"></script>

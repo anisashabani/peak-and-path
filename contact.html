@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components.css">
-  <title>Contact Us | Peak and Path</title>
-  <meta name="description" content="Send the Peak and Path team a message or report a problem on a trail in Kosovo, such as a fallen tree, missing markings or a closed path.">
-  <meta property="og:title" content="Contact Us | Peak and Path">
+  <title>Contact Us | Peak &amp; Path</title>
+  <meta name="description" content="Send the Peak &amp; Path team a message or report a problem on a trail in Kosovo, such as a fallen tree, missing markings or a closed path.">
+  <meta property="og:title" content="Contact Us | Peak &amp; Path">
   <meta property="og:description" content="Send us a message or report a problem on a hiking trail in Kosovo.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/pages/contact.css">
@@ -22,9 +22,9 @@
 
   <header class="site-header">
     <div class="pp-container site-header__inner">
-      <a class="brand" href="index.html" aria-label="Peak and Path home">
+      <a class="brand" href="index.html" aria-label="Peak &amp; Path home">
         <img src="assets/img/logo.svg" alt="" width="34" height="34">
-        <span>Peak and Path</span>
+        <span>Peak &amp; Path</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
@@ -50,7 +50,6 @@
   </header>
 
   <main id="main">
-    <!-- Page intro: the only h1 on the page -->
     <header class="pp-container page-hero">
       <h1>Contact us</h1>
       <p>A question about a trail, a mistake in our data, or a problem you found on the path? We'd like to hear from you.</p>
@@ -58,14 +57,12 @@
 
     <div class="pp-container contact-layout">
       <div class="contact-forms">
-        <!-- Tabs: each button shows one panel (js/pages/contact.js) -->
         <div class="pp-tabs" id="contact-tabs" role="tablist" aria-label="Contact forms">
           <button class="pp-tabs__tab" id="tab-message" type="button" role="tab" aria-controls="panel-message" aria-selected="true">Send a message</button>
           <button class="pp-tabs__tab" id="tab-report" type="button" role="tab" aria-controls="report" aria-selected="false" tabindex="-1">Report a trail issue</button>
         </div>
 
         <div class="tab-panels">
-          <!-- Tab 1: contact form -->
           <section class="form-card" id="panel-message" role="tabpanel" aria-labelledby="tab-message" tabindex="0">
             <h2 class="visually-hidden">Contact form</h2>
             <form id="contact-form" class="pp-form" novalidate>
@@ -112,20 +109,17 @@
             </form>
           </section>
 
-          <!-- Tab 2: trail issue report (trail, type, date, photo, details, phone) -->
           <section class="form-card" id="report" role="tabpanel" aria-labelledby="tab-report" tabindex="0" hidden>
             <h2 class="visually-hidden">Report a trail issue</h2>
             <form id="report-form" class="pp-form" novalidate>
               <div class="field">
                 <label for="r-trail">Trail <span aria-hidden="true">*</span></label>
-                <!-- The trail options are added from data/trails.js by JavaScript -->
                 <select class="select" id="r-trail" name="trail" required aria-describedby="r-trail-error">
                   <option value="">Choose a trail</option>
                 </select>
                 <p class="field-error" id="r-trail-error"></p>
               </div>
 
-              <!-- fieldset + legend: one label for the whole group of radio buttons -->
               <fieldset class="field choice-group" aria-describedby="r-issue-error">
                 <legend>What's the problem? <span aria-hidden="true">*</span></legend>
                 <div class="choices">
@@ -173,7 +167,6 @@
         </div>
       </div>
 
-      <!-- Side box with contact details -->
       <aside class="contact-info" aria-labelledby="info-title">
         <h2 id="info-title">Get in touch</h2>
         <dl>
@@ -196,7 +189,7 @@
       <div class="site-footer__about">
         <a class="brand" href="index.html">
           <img src="assets/img/logo-light.svg" alt="" width="34" height="34">
-          <span>Peak and Path</span>
+          <span>Peak &amp; Path</span>
         </a>
         <p>Find your trail. Follow your path. Discover your next adventure in the mountains of Kosovo.</p>
       </div>
@@ -217,7 +210,7 @@
         </ul>
       </nav>
       <nav aria-labelledby="footer-company">
-        <h2 id="footer-company">Peak and Path</h2>
+        <h2 id="footer-company">Peak &amp; Path</h2>
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="contact.html">Contact Us</a></li>
@@ -226,12 +219,11 @@
       </nav>
     </div>
     <div class="pp-container site-footer__bottom">
-      <p>© <span data-year>2026</span> Peak and Path · Student project, University of Prishtina, FIEK</p>
+      <p>© <span data-year>2026</span> Peak &amp; Path · Student project, University of Prishtina, FIEK</p>
       <p>Trail information is for planning only. Always check the weather before you go.</p>
     </div>
   </footer>
 
-  <!-- Same script order as the other pages -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="data/trails.js"></script>
   <script src="js/api.js"></script>

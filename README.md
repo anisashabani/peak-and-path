@@ -1,6 +1,6 @@
 <div align="center">
 
-# Peak and Path
+# Peak & Path
 
 ### Find your trail. Follow your path. Discover your next adventure.
 
@@ -16,7 +16,7 @@ A hiking and trail discovery website built only for Kosovo. Every route, every m
 
 ## About the project
 
-Peak and Path helps hikers find, explore and plan trails in Kosovo's mountains: Rugova, Bjeshkët e Nemuna with Gjeravica, Malet e Sharrit, Pashtrik, Koritnik, and easier walks like Mirusha, Germia and Batllava.
+Peak & Path helps hikers find, explore and plan trails in Kosovo's mountains: Rugova, Bjeshkët e Nemuna with Gjeravica, Malet e Sharrit, Pashtrik, Koritnik, and easier walks like Mirusha, Germia and Batllava.
 
 Each trail page shows the difficulty, distance, estimated time, elevation gain, the start on a map and the gear you need. The site works on desktop, tablet and mobile.
 
@@ -75,7 +75,7 @@ Global hiking apps try to cover the whole world. We cover one country properly.
 | Data | `data/trails.js` and `data/posts.js`, plus the free Overpass (OpenStreetMap) and Open-Meteo APIs, no API keys needed. Accounts, plans and favourites in `localStorage` |
 | Map | Leaflet with OpenStreetMap tiles, locked to Kosovo |
 | React module | React + Vite + React-Bootstrap, with props and state |
-| Quality | W3C validator, checked at 375, 768 and 1280 px |
+| Quality | Nu Html Checker (W3C) and Lighthouse, tested in Chrome, Edge and Firefox at 375, 768 and 1280 px. See the [test report](docs/test-report.md) and the [accessibility report](docs/accessibility-report.md) |
 | Workflow | GitHub Issues, GitHub Projects (Kanban), pull requests reviewed by the Lead |
 
 ---
@@ -102,12 +102,13 @@ peak-and-path/
 │   ├── map.js            # Leaflet maps locked to Kosovo
 │   ├── ui.js             # Shared UI helpers
 │   ├── auth.js           # Sign up, log in, session
+│   ├── forms.js          # Shared form checks and messages
 │   └── pages/            # One script per page
 ├── data/
 │   ├── trails.js         # 12 Kosovo trails (array of objects)
 │   └── posts.js          # Blog articles
 ├── assets/img/           # Logo, trail photos and team illustrations
-├── docs/screenshots/     # Screenshots used in this README
+├── docs/                 # Test and accessibility reports, photo credits, screenshots
 └── react/                # Explore page in React + React-Bootstrap (see below)
 ```
 

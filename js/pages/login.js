@@ -1,22 +1,12 @@
-/* =========================================================
-   login.js – Faqja Log In
-   - Validim i formës, butoni Show/Hide për fjalëkalimin
-   - Hyrja me PeakAuth.logIn (js/auth.js)
-   - Ridrejtim i sigurt pas hyrjes (?next=...)
-   Përdor jQuery.
-   ========================================================= */
-
 $(function () {
   const auth = window.PeakAuth;
   const forms = window.PeakForms;
   forms.setupPasswordToggle();
 
-  // Lidhja "Create a free account" e mban faqen ku duhet kthyer
   if (new URLSearchParams(location.search).get('next')) {
     $('#to-signup').attr('href', 'signup.html?next=' + auth.safeNext());
   }
 
-  /* ---------- Nëse je tashmë i kyçur ---------- */
   const current = auth.currentUser();
   if (current) {
     $('#already')
@@ -30,12 +20,10 @@ $(function () {
 
     $('#logout-btn').on('click', function () {
       auth.logOut();
-      // Faqja ngarkohet prapë, që edhe header-i të tregojë Log In dhe Sign Up
       location.reload();
     });
   }
 
-  /* ---------- Dërgimi i formës ---------- */
   $('#login-form').on('submit', function (event) {
     event.preventDefault();
     const email = $('#l-email').val().trim();
@@ -58,7 +46,6 @@ $(function () {
       return;
     }
 
-    // Mesazhi shfaqet për pak, pastaj kalojmë te faqja tjetër
     $(this).find('[type="submit"]').prop('disabled', true);
     forms.showResult($('#login-result'), 'success', 'Welcome back, ' + result.user.name.split(' ')[0] + '! Taking you there…');
     setTimeout(function () {

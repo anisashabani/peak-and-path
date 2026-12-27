@@ -12,7 +12,6 @@
   border-color: var(--pp-secondary);
 }
 
-/* Etiketa "Peak and Path pick" / "OpenStreetMap" mbi foto */
 .trail-card__source {
   position: absolute;
   top: 12px;
@@ -71,7 +70,6 @@
   text-decoration: none;
 }
 
-/* Fokusi me tastierë shfaqet rreth gjithë kartelës */
 .trail-card__title a:focus-visible {
   outline: none;
 }

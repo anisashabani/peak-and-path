@@ -1,6 +1,3 @@
-// Every hiking route mapped in OpenStreetMap inside Kosovo, live from the Overpass API.
-// Same query and retry rules as getOsmRoutes() in the classic js/api.js.
-// The result is cached in sessionStorage, so it lasts only as long as the browser tab.
 import { isInKosovo } from "../utils/filterTrails.js";
 
 const OVERPASS_ENDPOINTS = [
@@ -10,7 +7,6 @@ const OVERPASS_ENDPOINTS = [
 const CACHE_KEY = "pp-osm-routes-v1";
 const CACHE_HOURS = 12;
 
-// Bounding box of Kosovo, used when the search by country area returns nothing
 const KOSOVO_BOUNDS = { south: 41.85, west: 20.01, north: 43.27, east: 21.8 };
 
 const NETWORK_NAMES = { iwn: "International", nwn: "National", rwn: "Regional", lwn: "Local" };
@@ -24,7 +20,6 @@ const SAC_TO_DIFFICULTY = {
   difficult_alpine_hiking: "expert"
 };
 
-/** fetch() that gives up after `ms` milliseconds. */
 function fetchJson(url, options, ms) {
   return new Promise((resolve, reject) => {
     setTimeout(() => reject(new Error("Timeout")), ms);
@@ -39,7 +34,6 @@ function fetchJson(url, options, ms) {
   });
 }
 
-/** Tries the main Overpass server, then the second one. */
 function overpass(query) {
   const options = {
     method: "POST",
@@ -51,7 +45,6 @@ function overpass(query) {
   );
 }
 
-/** Turns an OSM relation into the same shape the trail cards use. */
 function toRoute(el) {
   const tags = el.tags || {};
   const km = parseFloat(String(tags.distance || "").replace(",", "."));
@@ -77,21 +70,18 @@ function readCache() {
     const item = JSON.parse(sessionStorage.getItem(CACHE_KEY));
     if (item && Date.now() - item.time < CACHE_HOURS * 3600000) return item.value;
   } catch {
-    /* no cache */
   }
   return null;
 }
 
 function writeCache(routes) {
-  if (!routes.length) return; // an empty answer is not worth keeping for the whole session
+  if (!routes.length) return;
   try {
     sessionStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), value: routes }));
   } catch {
-    /* storage full or blocked */
   }
 }
 
-/** @returns {Promise<object[]>} the routes, or rejects with a message that can be shown */
 export function getOsmRoutes() {
   const cached = readCache();
   if (cached) return Promise.resolve(cached);
@@ -114,6 +104,6 @@ export function getOsmRoutes() {
       return routes;
     })
     .catch(() => {
-      throw new Error("We couldn't reach OpenStreetMap right now. Switch to Peak and Path picks to see our trails.");
+      throw new Error("We couldn't reach OpenStreetMap right now. Switch to Peak & Path picks to see our trails.");
     });
 }

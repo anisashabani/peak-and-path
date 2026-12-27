@@ -1,13 +1,9 @@
-/*
- * About page (about.html)
- */
 $(function () {
   "use strict";
 
   const api = window.PeakApi;
   const ui = window.PeakUI;
 
-  // ---------- 1. Statistics ----------
   api.getStats().then(function (stats) {
     const values = {
       totalTrails: stats.totalTrails,
@@ -24,7 +20,6 @@ $(function () {
     $(".counter__value").text("–");
   });
 
-  // Group the trails by region with reduce(), then build the table rows with map()
   api.getTrails().then(function (trails) {
     const byRegion = trails.reduce(function (acc, t) {
       const r = acc[t.region] || { name: t.region, count: 0, km: 0, highest: 0 };
@@ -53,21 +48,18 @@ $(function () {
     $("#region-table-body").html('<tr><td colspan="4">Could not load the regions. Please refresh the page.</td></tr>');
   });
 
-  // ---------- 2. Animated counters ----------
-  // Counts from 0 to the target in 40 small steps, one every 30 ms (setTimeout)
   function animateCounter(el) {
     const target = Number(el.getAttribute("data-target"));
     const steps = 40;
     let step = 0;
     (function tick() {
       step += 1;
-      const eased = 1 - Math.pow(1 - step / steps, 3); // ease-out
+      const eased = 1 - Math.pow(1 - step / steps, 3);
       el.textContent = Math.round(target * eased).toLocaleString("en-US");
       if (step < steps) setTimeout(tick, 30);
     })();
   }
 
-  // Starts each counter once, when its middle comes above the bottom of the screen
   function checkCounters() {
     const screenBottom = $(window).scrollTop() + $(window).height();
     $(".counter__value").not(".is-counted").each(function () {
@@ -86,16 +78,14 @@ $(function () {
       return;
     }
     $(window).on("scroll", checkCounters);
-    checkCounters(); // for counters that are already visible
+    checkCounters();
   }
 
-  // ---------- 3. FAQ with jQuery slideToggle ----------
   $("#faq-list").on("click", ".faq__q", function () {
     const $btn = $(this);
     const $answer = $("#" + $btn.attr("aria-controls"));
     const isOpen = $btn.attr("aria-expanded") === "true";
 
-    // Close the other open answers (accordion behaviour)
     $("#faq-list .faq__q[aria-expanded='true']").not($btn).each(function () {
       const $other = $(this);
       $other.attr("aria-expanded", "false");

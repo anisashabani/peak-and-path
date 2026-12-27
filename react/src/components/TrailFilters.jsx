@@ -1,17 +1,8 @@
-// Filter bar with controlled inputs (same fields as the classic Explore page).
-// Props:
-//   filters   - the current filter values (they live in TrailsPage's state)
-//   regions   - [{ name, count }] for the region select
-//   regionDisabled - true for OpenStreetMap routes, which have no region
-//   onChange  - function(newFilters) that TrailsPage uses to update its state
-//   onReset   - function() that clears every filter
-// This component doesn't keep the filters itself: it shows them and reports changes ("lifting state up").
-
 import { Form, Button } from "react-bootstrap";
 import { DIFFICULTY } from "./DifficultyBadge.jsx";
 import "./TrailFilters.css";
 
-export default function TrailFilters({ filters, regions, regionDisabled, onChange, onReset }) {
+export default function TrailFilters({ filters, regions, isOsm, onChange, onReset }) {
   const update = (field, value) => onChange({ ...filters, [field]: value });
 
   const toggleDifficulty = (key) => {
@@ -36,7 +27,7 @@ export default function TrailFilters({ filters, regions, regionDisabled, onChang
 
       <Form.Group controlId="r-region">
         <Form.Label>Region</Form.Label>
-        <Form.Select value={filters.region} disabled={regionDisabled} onChange={(e) => update("region", e.target.value)}>
+        <Form.Select value={filters.region} disabled={isOsm} onChange={(e) => update("region", e.target.value)}>
           <option value="">All regions</option>
           {regions.map((r) => (
             <option key={r.name} value={r.name}>
@@ -75,9 +66,9 @@ export default function TrailFilters({ filters, regions, regionDisabled, onChang
         <Form.Select value={filters.sort} onChange={(e) => update("sort", e.target.value)}>
           <option value="name">Name (A–Z)</option>
           <option value="distance">Shortest first</option>
-          <option value="duration">Quickest first</option>
-          <option value="altitude">Highest first</option>
-          <option value="difficulty">Easiest first</option>
+          <option value="duration" disabled={isOsm}>Quickest first</option>
+          <option value="altitude" disabled={isOsm}>Highest first</option>
+          <option value="difficulty" disabled={isOsm}>Easiest first</option>
         </Form.Select>
       </Form.Group>
 

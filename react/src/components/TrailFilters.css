@@ -1,4 +1,3 @@
-/* Shiriti i filtrave: fushat rreshtohen me flex dhe kalojnë poshtë kur s'ka vend */
 .pp-filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -39,7 +38,6 @@
   min-height: 44px;
 }
 
-/* Vështirësia: checkbox-i fshihet dhe etiketa duket si pilulë */
 .pp-chips {
   display: flex;
   flex-wrap: wrap;

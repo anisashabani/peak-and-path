@@ -1,5 +1,3 @@
-// Struktura e përbashkët e faqes: Skip to content, Header, përmbajtja dhe Footer.
-// Çka vendoset brenda <Layout>...</Layout> vjen këtu si children.
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import "./Layout.css";

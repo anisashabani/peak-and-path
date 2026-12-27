@@ -1,4 +1,3 @@
-/* ---------- Difficulty badge: text + icon + colour ---------- */
 .badge-diff {
   display: inline-flex;
   align-items: center;
@@ -22,7 +21,6 @@
 .badge-diff--hard { background: var(--diff-hard); }
 .badge-diff--expert { background: var(--diff-expert); }
 
-/* ---------- Trail card ---------- */
 .trail-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
@@ -96,7 +94,6 @@
   text-decoration: none;
 }
 
-/* The whole card is clickable through the title link's pseudo-element */
 .trail-card__title a::after {
   content: "";
   position: absolute;
@@ -138,7 +135,6 @@
   white-space: nowrap;
 }
 
-/* ---------- Chips (regions) ---------- */
 .chip-list {
   display: flex;
   flex-wrap: wrap;
@@ -181,7 +177,6 @@
   font-weight: 700;
 }
 
-/* ---------- Loading and empty states ---------- */
 .skeleton-card {
   height: 360px;
   border-radius: var(--radius);
@@ -202,7 +197,6 @@
   color: var(--color-muted);
 }
 
-/* ---------- Map ---------- */
 .map {
   height: 420px;
   border-radius: var(--radius);
@@ -224,7 +218,6 @@
   font-weight: 700;
 }
 
-/* ---------- Card extras (source label, OSM route cards) ---------- */
 .trail-card__source {
   position: absolute;
   top: 12px;
@@ -244,7 +237,6 @@
   background: var(--color-sage-tint);
 }
 
-/* ---------- Notice (API status, demo notes) ---------- */
 .notice {
   display: flex;
   gap: 12px;
@@ -264,7 +256,6 @@
   margin: 0;
 }
 
-/* ---------- Spinner ---------- */
 .spinner {
   width: 22px;
   height: 22px;
@@ -279,7 +270,6 @@
   to { transform: rotate(360deg); }
 }
 
-/* ---------- Blog post card (Home + Blog) ---------- */
 .post-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
@@ -346,7 +336,6 @@
   color: var(--color-muted);
 }
 
-/* ---------- Checkbox line ---------- */
 .check-line {
   display: flex;
   align-items: center;
@@ -360,7 +349,6 @@
   accent-color: var(--color-primary);
 }
 
-/* ---------- Side card ---------- */
 .side-card {
   padding: var(--space-md);
   border: 1px solid var(--color-line);
@@ -368,7 +356,6 @@
   background: var(--color-surface);
 }
 
-/* ---------- Breadcrumb ---------- */
 .breadcrumb-pp ol {
   display: flex;
   flex-wrap: wrap;
@@ -386,7 +373,6 @@
   color: var(--color-secondary);
 }
 
-/* ---------- Not found message ---------- */
 .not-found {
   text-align: center;
 }

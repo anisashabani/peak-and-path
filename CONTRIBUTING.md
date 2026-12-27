@@ -1,10 +1,10 @@
-# Contributing to Peak and Path
+# Contributing to Peak & Path
 
 These are the team's rules. Read them before you start working on an Issue.
 
 ## What this project is
 
-Peak and Path is a hiking and trail discovery website **for Kosovo only**. It is a 5-person project for "Programimi në Ueb nga Ana e Klientit" (University of Prishtina, FIEK, 2026).
+Peak & Path is a hiking and trail discovery website **for Kosovo only**. It is a 5-person project for "Programimi në Ueb nga Ana e Klientit" (University of Prishtina, FIEK, 2026).
 
 ## Work order
 
@@ -30,7 +30,7 @@ Inside a phase, start with the Issues the others depend on (see "Varet nga" in e
   - keyboard access and visible `:focus-visible` states
 - Every page has its own CSS Grid or Flexbox layout and at least one transition, transform or keyframe animation.
 - JS uses `map`, `filter`, `reduce`, `find`, callbacks, `setTimeout`, dates, strings, DOM manipulation and form validation. jQuery is used on at least 4 pages.
-- Works in Chrome and Firefox, at 375px, 768px and 1280px.
+- Works in Chrome, Edge and Firefox, at 375px, 768px and 1280px.
 
 ## Kosovo-only rule
 
@@ -41,7 +41,7 @@ Inside a phase, start with the Issues the others depend on (see "Varet nga" in e
 
 ## Data honesty
 
-- `data/trails.js` holds 12 real Kosovo trails. Use known values (for example, Gjeravica is 2,656 m) and mark estimates with `// approx`. Flag uncertain numbers in the PR description.
+- `data/trails.js` holds 12 real Kosovo trails. Use known values (for example, Gjeravica is 2,656 m) and flag estimates in the PR description.
 - Trail photos come from Wikimedia Commons. If you add a photo, its licence must allow it, and you add the author, link and licence to `docs/photo-credits.md`. Team images are our own illustrations.
 
 ## File ownership
@@ -78,7 +78,7 @@ Body text is 17px and nothing is smaller than 13px. Buttons and inputs are at le
 ## Code style
 
 - Clear, readable code over clever code. No minified or generated files in our own code.
-- Short comments where a concept needs explaining.
+- Clear names for variables and functions, so the code can be read without comments.
 
 ## Git workflow
 

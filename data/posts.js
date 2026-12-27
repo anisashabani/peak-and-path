@@ -1,8 +1,3 @@
-/*
- * Peak and Path: blog posts (array of objects).
- * Written by the team for this project.
- * body: array of paragraphs; a string starting with "## " becomes a subheading.
- */
 window.PP_POSTS = [
   {
     id: "first-hike-in-kosovo",
@@ -16,7 +11,7 @@ window.PP_POSTS = [
     body: [
       "You don't need a mountain summit for your first hike. The best first trail is short, close to home and easy to leave if the weather turns. In Kosovo that means forests at the edge of town and short walks to waterfalls and springs.",
       "## Pick an easy trail",
-      "Look for trails marked Easy on Peak and Path: under 300 m of climbing and a clear path. Germia, right next to Prishtina, has marked loops through beech and oak forest. The Mirusha waterfalls and the Drini i Bardhë spring near Peja are short walks with a big reward at the end.",
+      "Look for trails marked Easy on Peak & Path: under 300 m of climbing and a clear path. Germia, right next to Prishtina, has marked loops through beech and oak forest. The Mirusha waterfalls and the Drini i Bardhë spring near Peja are short walks with a big reward at the end.",
       "## Plan the time",
       "Take the estimated time on the trail page and add breaks. A two-hour trail easily becomes three with photos and a snack. Start in the morning, so you have daylight to spare.",
       "## Bring the basics",
@@ -59,7 +54,7 @@ window.PP_POSTS = [
       "## Crossing borders",
       "Because the trail crosses borders in the mountains, hikers usually need to arrange cross-border permission in advance. Check the current rules with the official trail organisers before you go.",
       "## Plan it with care",
-      "Weather, snow in early summer and long distances between villages make this a trail for experienced hikers, or for groups with a local guide. Use the Peak and Path Planner to check the forecast for each day."
+      "Weather, snow in early summer and long distances between villages make this a trail for experienced hikers, or for groups with a local guide. Use the Peak & Path Planner to check the forecast for each day."
     ]
   },
   {

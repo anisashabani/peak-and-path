@@ -1,4 +1,3 @@
-// Faqja Blog: artikulli kryesor, filtrimi sipas kategorisë dhe kërkimi (ruhen në URL)
 $(function () {
   const api = window.PeakApi;
   const ui = window.PeakUI;
@@ -19,17 +18,14 @@ $(function () {
     return;
   }
 
-  // Pa theksa dhe shkronja të mëdha: "Deçan" gjendet edhe me "decan"
   function normalize(text) {
     if (api && api.normalizeText) return api.normalizeText(text);
     return String(text || '').toLowerCase();
   }
 
-  // Më të rinjtë së pari
   const sorted = posts.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
   const featured = sorted[0];
 
-  /* ---------- Artikulli kryesor ---------- */
   $featured.html(
     '<article class="featured-post">' +
       '<img src="' + ui.escapeHtml(featured.image) + '" alt="" width="800" height="450">' +
@@ -42,8 +38,6 @@ $(function () {
     '</article>'
   );
 
-  /* ---------- Kategoritë me numërim (reduce) ---------- */
-  // { Guides: 2, Gear: 1, ... }
   const counts = posts.reduce(function (acc, post) {
     acc[post.category] = (acc[post.category] || 0) + 1;
     return acc;
@@ -57,7 +51,6 @@ $(function () {
       .appendTo($filter);
   });
 
-  /* ---------- Gjendja nga URL-ja ---------- */
   const params = new URLSearchParams(window.location.search);
   let activeCategory = counts[params.get('category')] ? params.get('category') : '';
   $search.val(params.get('q') || '');
@@ -70,7 +63,6 @@ $(function () {
     window.history.replaceState(null, '', search ? '?' + search : window.location.pathname);
   }
 
-  /* ---------- Filtrimi dhe shfaqja ---------- */
   function render() {
     const query = $search.val().trim();
     const words = normalize(query).split(/\s+/).filter(Boolean);
@@ -79,7 +71,6 @@ $(function () {
       if (activeCategory && post.category !== activeCategory) return false;
       if (!words.length) return true;
       const text = normalize([post.title, post.excerpt, post.category].concat(post.body || []).join(' '));
-      // çdo fjalë e kërkimit duhet të gjendet diku te artikulli
       return words.every(function (word) { return text.indexOf(word) !== -1; });
     });
 
@@ -99,20 +90,17 @@ $(function () {
     updateUrl(query);
   }
 
-  /* ---------- Ngjarjet ---------- */
   $filter.on('click', '.category-btn', function () {
     activeCategory = $(this).attr('data-category');
     render();
   });
 
-  // Pritet pak derisa përdoruesi ndalon së shkruari
   let typingTimer = null;
   $search.on('input', function () {
     clearTimeout(typingTimer);
     typingTimer = setTimeout(render, 200);
   });
 
-  // Escape e pastron kërkimin
   $search.on('keydown', function (event) {
     if (event.key === 'Escape' && $search.val()) {
       $search.val('');

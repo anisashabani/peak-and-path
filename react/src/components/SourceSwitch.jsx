@@ -1,10 +1,8 @@
-// Kalimi mes shtigjeve tona dhe rrugëve nga OpenStreetMap.
-// Komponenti nuk ka state: burimin e mban prindi (TrailsPage) dhe e merr me onChange.
 import { ToggleButton, ToggleButtonGroup } from "react-bootstrap";
 import "./SourceSwitch.css";
 
 const SOURCES = [
-  { value: "picks", label: "Peak and Path picks" },
+  { value: "picks", label: "Peak & Path picks" },
   { value: "osm", label: "OpenStreetMap routes" }
 ];
 
@@ -27,7 +25,6 @@ export default function SourceSwitch({ source, counts, onChange }) {
           className="source-switch__btn"
         >
           {item.label}
-          {/* Para se të ngarkohen rrugët OSM, numri nuk dihet */}
           <span className="source-switch__count">{counts[item.value] ?? "live"}</span>
         </ToggleButton>
       ))}

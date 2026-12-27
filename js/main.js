@@ -1,6 +1,3 @@
-/*
- * Peak and Path: shared behaviour for every page.
- */
 $(function () {
   "use strict";
 
@@ -8,7 +5,6 @@ $(function () {
   const $menu = $("#site-menu");
   const MOBILE_QUERY = window.matchMedia("(max-width: 1100px)");
 
-  // ---------- Mobile menu (jQuery slideToggle + aria-expanded) ----------
   function resetMenu() {
     $menu.removeAttr("style").removeClass("is-open");
   }
@@ -42,7 +38,6 @@ $(function () {
     }
   });
 
-  // ---------- Active link ----------
   const PARENT_PAGE = { "trail.html": "explore.html", "post.html": "blog.html" };
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
   const activePage = PARENT_PAGE[currentPage] || currentPage;
@@ -51,7 +46,6 @@ $(function () {
     if (linkPage === activePage) $(this).attr("aria-current", "page");
   });
 
-  // ---------- Header: show the user when logged in ----------
   const user = window.PeakAuth && window.PeakAuth.currentUser();
   if (user) {
     const firstName = user.name.split(" ")[0];
@@ -69,12 +63,10 @@ $(function () {
     if (currentPage === "profile.html") $area.find(".user-chip").attr("aria-current", "page");
   }
 
-  // ---------- Header shadow on scroll ----------
   const $header = $(".site-header");
   $(window).on("scroll", function () {
     $header.toggleClass("is-scrolled", window.scrollY > 8);
   });
 
-  // ---------- Footer year ----------
   $("[data-year]").text(new Date().getFullYear());
 });

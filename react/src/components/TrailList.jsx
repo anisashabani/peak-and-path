@@ -1,5 +1,3 @@
-// Lista e kartelave. Shfaq 24 të parat; butoni Show more shfaq edhe 24.
-// State-i i vetëm këtu është sa kartela shihen (shown).
 import { useState } from "react";
 import { Alert, Button, Col, Row } from "react-bootstrap";
 import TrailCard from "./TrailCard.jsx";
@@ -17,7 +15,6 @@ export default function TrailList({ trails }) {
     );
   }
 
-  // slice() kthen listë të re, lista që vjen me props nuk ndryshohet
   const visible = trails.slice(0, shown);
 
   return (

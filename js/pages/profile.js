@@ -1,4 +1,3 @@
-/* Faqja Profile: vetëm për përdorues të kyçur */
 $(function () {
   const auth = window.PeakAuth;
   const api = window.PeakApi;
@@ -22,7 +21,6 @@ $(function () {
     return `<${tag} class="empty-note"><p>${text}</p></${tag}>`;
   }
 
-  /* Koka e profilit */
   function renderHead() {
     $('#avatar').text(auth.initials(user.name));
     $('#profile-name').text(user.name);
@@ -33,7 +31,7 @@ $(function () {
     if (LEVELS[user.level]) details.push(`${LEVELS[user.level]} hiker`);
     details.push(`Member since ${since}`);
     $('#profile-meta').text(details.join(' · '));
-    document.title = `${user.name} | Peak and Path`;
+    document.title = `${user.name} | Peak & Path`;
   }
 
   if (new URLSearchParams(location.search).get('welcome')) {
@@ -48,7 +46,6 @@ $(function () {
 
   let trails = [];
 
-  // Një thirrje e vetme: të preferuarat dhe planet kërkojnë pastaj me find te kjo listë
   function loadTrails() {
     api.getTrails()
       .then(function (list) {
@@ -66,12 +63,8 @@ $(function () {
     return trails.find(function (t) { return t.id === id; });
   }
 
-  /* Të preferuarat */
-
   function favouriteCard(fav) {
-    // Rrugët OSM s'janë te lista jonë, prandaj kartela bëhet me emrin e ruajtur
     const trail = findTrail(fav.id) || { id: fav.id, name: fav.name, source: 'osm' };
-    // aria-label tregon cilin shteg heq butoni, sepse "Remove" përsëritet te çdo kartelë
     const button = `<button class="btn-pp btn-pp--ghost btn-pp--small fav-remove" type="button" data-remove="${ui.escapeHtml(fav.id)}" aria-label="Remove ${ui.escapeHtml(trail.name)} from favourites">Remove</button>`;
     return ui.renderTrailCard(trail).replace('</article>', `${button}</article>`);
   }
@@ -87,18 +80,15 @@ $(function () {
     $('#fav-list').html(favs.map(favouriteCard).join(''));
   }
 
-  // Heqja nga të preferuarat (event delegation, sepse kartat krijohen me JS)
   $('#fav-list').on('click', '[data-remove]', function () {
     const id = String($(this).data('remove'));
     auth.setData('favourites', auth.getData('favourites', []).filter(function (f) { return f.id !== id; }));
     $(this).closest('.trail-card').fadeOut(250, function () {
       renderFavourites();
-      // Butoni u fshi, prandaj fokusi kalon te titulli i listës
       $('#favs-title').trigger('focus');
     });
   });
 
-  /* Planet dhe numërimi mbrapsht */
   let countdownTimer = null;
 
   function countdownParts(plan) {
@@ -136,7 +126,7 @@ $(function () {
   }
 
   function getPlans() {
-    return auth.getData('plans', []).sort(function (a, b) { return a.date.localeCompare(b.date); });
+    return auth.getData('plans', []).sort(function (a, b) { return (a.date + a.start).localeCompare(b.date + b.start); });
   }
 
   function isUpcoming(plan) {
@@ -174,7 +164,6 @@ $(function () {
         <p class="countdown" id="countdown" aria-live="off"></p>
       </div>
     `);
-    // Përditësohet çdo 30 sekonda
     countdownTimer = setInterval(function () { renderCountdown(plan); }, 30000);
     renderCountdown(plan);
   }
@@ -211,8 +200,6 @@ $(function () {
     }
   }
 
-  /* Review-t e mia */
-
   function getMyReviews() {
     const all = ui.getReviews();
     const mine = [];
@@ -246,7 +233,6 @@ $(function () {
     }
   }
 
-  /* Ndryshimi i të dhënave */
   function fillForm() {
     $('#a-name').val(user.name);
     $('#a-email').val(user.email);
@@ -265,7 +251,6 @@ $(function () {
     event.preventDefault();
     const name = $('#a-name').val().trim();
 
-    // I njëjti rregull si te Sign Up dhe Contact (js/forms.js)
     if (!forms.setError($('#a-name'), 'a-name-error', forms.nameError(name))) {
       $('#a-name').trigger('focus');
       showMessage('error', 'Please fix the name above.');
@@ -274,7 +259,6 @@ $(function () {
 
     user = auth.updateProfile({ name: name, hometown: $('#a-hometown').val(), level: $('#a-level').val() });
     renderHead();
-    // Përditëso edhe emrin/avatarin në header (main.js)
     $('.user-chip span:last-child').text(user.name.split(' ')[0]);
     $('.user-chip__avatar').text(auth.initials(user.name));
 
@@ -282,7 +266,6 @@ $(function () {
     setTimeout(function () { $('#account-message').text(''); }, 3000);
   });
 
-  /* Dalja dhe fshirja e llogarisë */
   $('#logout-btn').on('click', function () {
     auth.logOut();
     location.href = 'index.html';
@@ -301,7 +284,6 @@ $(function () {
   });
 
   $('#delete-yes').on('click', function () {
-    // Fshijmë edhe review-t e përdoruesit
     const all = ui.getReviews();
     Object.keys(all).forEach(function (trailId) {
       all[trailId] = all[trailId].filter(function (r) { return r.userId !== user.id; });

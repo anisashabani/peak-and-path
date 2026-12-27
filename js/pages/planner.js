@@ -12,6 +12,7 @@ $(function () {
   const $notes = $('#pl-notes');
   const $result = $('#planner-result');
 
+  const DRAFT_KEY = 'pp-planner-draft';
   const MAX_MONTHS = 6;
   const SUNSET_BY_MONTH = ['16:30', '17:10', '17:50', '19:30', '20:05', '20:25',
     '20:20', '19:45', '18:55', '18:00', '16:20', '16:05'];
@@ -115,10 +116,10 @@ $(function () {
       steps.push({ at: plan.startMin + total * 0.5, text: 'Halfway: good place for lunch' });
     }
     if (plan.breakMin) {
-      steps.splice(1, 0, { at: plan.startMin + 60, text: 'First break (10 min)' });
+      steps.push({ at: plan.startMin + 60, text: 'First break (10 min)' });
     }
     steps.push({ at: plan.finishMin, text: t.type === 'point-to-point' ? 'End of the trail' : 'Back at the trailhead' });
-    return steps;
+    return steps.sort(function (a, b) { return a.at - b.at; });
   }
 
   function dayForecast(plan) {
@@ -362,7 +363,7 @@ $(function () {
       $box.html('<p><a href="login.html?next=planner.html">Log in</a> to save plans and see them here.</p>');
       return;
     }
-    const plans = savedPlans().slice().sort(function (a, b) { return a.date.localeCompare(b.date); });
+    const plans = savedPlans().slice().sort(function (a, b) { return (a.date + a.start).localeCompare(b.date + b.start); });
     if (!plans.length) {
       $box.html('<p>No saved plans yet. Fill in the form and press "Save plan".</p>');
       return;
@@ -382,16 +383,20 @@ $(function () {
     $box.html('<ul class="plan-list">' + items.join('') + '</ul>');
   }
 
-  $('#saved-plans').on('click', '[data-open]', function () {
-    const id = String($(this).data('open'));
-    const plan = savedPlans().find(function (p) { return p.id === id; });
-    if (!plan) return;
+  function fillForm(plan) {
     $date.val(plan.date);
     $start.val(plan.start);
     $people.val(plan.people);
     $breaks.prop('checked', plan.breaks !== false);
     $notes.val(plan.notes || '');
     $form.find('input[name="pace"][value="' + plan.pace + '"]').prop('checked', true);
+  }
+
+  $('#saved-plans').on('click', '[data-open]', function () {
+    const id = String($(this).data('open'));
+    const plan = savedPlans().find(function (p) { return p.id === id; });
+    if (!plan) return;
+    fillForm(plan);
     selectTrail(plan.trailId, 'Plan opened. Change anything and save it again as a new plan.');
     $form[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
     $trail.trigger('focus');
@@ -460,6 +465,33 @@ $(function () {
     setTimeout(function () { $button.prop('disabled', false); }, 1000);
   });
 
+  function saveDraft() {
+    const draft = {
+      trailId: $trail.val(),
+      date: $date.val(),
+      start: $start.val(),
+      people: $people.val(),
+      breaks: $breaks.is(':checked'),
+      notes: $notes.val(),
+      pace: $form.find('input[name="pace"]:checked').val()
+    };
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  }
+
+  function openDraft() {
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY));
+      sessionStorage.removeItem(DRAFT_KEY);
+      if (!draft) return '';
+      fillForm(draft);
+      return draft.trailId;
+    } catch (error) {
+      return '';
+    }
+  }
+
+  $(document).on('click', 'a[href^="login.html"]', saveDraft);
+
   $form.on('reset', function () {
     setTimeout(function () {
       $form.find('[aria-invalid]').each(function () { setError($(this), ''); });
@@ -474,7 +506,8 @@ $(function () {
       list.forEach(addOption);
 
       const params = new URLSearchParams(window.location.search);
-      const wanted = params.get('trail') || params.get('id');
+      const draftTrail = openDraft();
+      const wanted = params.get('trail') || params.get('id') || draftTrail;
       if (wanted) selectTrail(wanted);
     })
     .catch(function () {
