@@ -51,7 +51,11 @@
 
   function nameError(name) {
     if (name === '') return 'Please enter your name.';
-    if (name.length < 2 || hasNumber(name)) return 'Use letters only (at least 2).';
+    if (name.length < 2) return 'Use letters only (at least 2).';
+    for (const char of name) {
+      const isLetter = char.toUpperCase() !== char.toLowerCase();
+      if (!isLetter && !" '-".includes(char)) return 'Use letters only (at least 2).';
+    }
     return '';
   }
 

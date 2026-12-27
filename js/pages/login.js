@@ -30,7 +30,7 @@ $(function () {
 
     $('#logout-btn').on('click', function () {
       auth.logOut();
-      $('#already').prop('hidden', true).empty();
+      location.href = 'index.html';
     });
   }
 
