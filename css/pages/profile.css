@@ -230,8 +230,13 @@
   color: var(--color-ink);
 }
 
+/* Pa opacity, që teksti të mbetet i lexueshëm (kontrasti mbi 4.5:1) */
 .plan-row--past {
-  opacity: 0.6;
+  background: var(--color-tint);
+}
+
+.plan-row--past strong {
+  color: var(--color-muted);
 }
 
 .fav-remove {

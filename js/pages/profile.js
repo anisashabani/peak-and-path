@@ -71,7 +71,8 @@ $(function () {
   function favouriteCard(fav) {
     // Rrugët OSM s'janë te lista jonë, prandaj kartela bëhet me emrin e ruajtur
     const trail = findTrail(fav.id) || { id: fav.id, name: fav.name, source: 'osm' };
-    const button = `<button class="btn-pp btn-pp--ghost btn-pp--small fav-remove" type="button" data-remove="${ui.escapeHtml(fav.id)}">Remove</button>`;
+    // aria-label tregon cilin shteg heq butoni, sepse "Remove" përsëritet te çdo kartelë
+    const button = `<button class="btn-pp btn-pp--ghost btn-pp--small fav-remove" type="button" data-remove="${ui.escapeHtml(fav.id)}" aria-label="Remove ${ui.escapeHtml(trail.name)} from favourites">Remove</button>`;
     return ui.renderTrailCard(trail).replace('</article>', `${button}</article>`);
   }
 
@@ -90,7 +91,11 @@ $(function () {
   $('#fav-list').on('click', '[data-remove]', function () {
     const id = String($(this).data('remove'));
     auth.setData('favourites', auth.getData('favourites', []).filter(function (f) { return f.id !== id; }));
-    $(this).closest('.trail-card').fadeOut(250, renderFavourites);
+    $(this).closest('.trail-card').fadeOut(250, function () {
+      renderFavourites();
+      // Butoni u fshi, prandaj fokusi kalon te titulli i listës
+      $('#favs-title').trigger('focus');
+    });
   });
 
   /* Planet dhe numërimi mbrapsht */
