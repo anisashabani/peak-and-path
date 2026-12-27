@@ -239,6 +239,7 @@
 
   .auth__art svg {
     height: 100%;
+    opacity: 0.3;
   }
 
   .auth__panel {
