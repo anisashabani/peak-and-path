@@ -11,7 +11,7 @@ Date: 26 and 27 December 2026.
 
 All 11 pages and the React page were opened at 375, 768 and 1280 px. There were no console errors, no broken images and no sideways scrolling.
 
-The HTML files passed html-validate and the CSS files passed csstree-validator.
+The HTML files passed html-validate and the CSS files passed csstree-validator. The online W3C validators were offline on 27 December, so they were not used.
 
 ## User flows
 
