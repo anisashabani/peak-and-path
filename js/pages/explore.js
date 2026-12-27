@@ -38,8 +38,9 @@ $(function () {
     if (params.get("region")) $("#f-region").val(params.get("region"));
     if (params.get("maxKm")) $("#f-maxkm").val(params.get("maxKm"));
     if (params.get("sort")) $("#f-sort").val(params.get("sort"));
-    (params.get("difficulty") || "").split(",").filter(Boolean).forEach(function (d) {
-      $form.find('input[name="difficulty"][value="' + d + '"]').prop("checked", true);
+    const levels = (params.get("difficulty") || "").split(",");
+    $form.find('input[name="difficulty"]').each(function () {
+      if (levels.includes(this.value)) $(this).prop("checked", true);
     });
     if (params.get("source") === "osm") source = "osm";
     updateKmLabel();
