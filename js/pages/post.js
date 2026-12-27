@@ -13,11 +13,11 @@ $(function () {
     $('#more-posts').closest('section').prop('hidden', true);
     $('#post-not-found').prop('hidden', false);
     $('#crumb-current').text('Not found');
-    document.title = 'Article not found | Peak and Path';
+    document.title = 'Article not found | Peak & Path';
     return;
   }
 
-  document.title = post.title + ' | Peak and Path';
+  document.title = post.title + ' | Peak & Path';
   $('meta[name="description"]').attr('content', post.excerpt);
   $('#crumb-current').text(post.title);
   $('#post-title').text(post.title);

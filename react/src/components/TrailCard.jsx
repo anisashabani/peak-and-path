@@ -38,7 +38,7 @@ export default function TrailCard({ trail }) {
 
   return (
     <Card as="article" className="trail-card h-100">
-      <span className="trail-card__source">{isOsm ? "OpenStreetMap" : "Peak and Path pick"}</span>
+      <span className="trail-card__source">{isOsm ? "OpenStreetMap" : "Peak & Path pick"}</span>
       <Card.Img variant="top" src={image} alt="" loading="lazy" width="400" height="240" className="trail-card__img" />
 
       <Card.Body className="trail-card__body">

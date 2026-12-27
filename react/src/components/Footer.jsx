@@ -19,7 +19,7 @@ const GROUPS = [
     ]
   },
   {
-    title: "Peak and Path",
+    title: "Peak & Path",
     links: [
       { label: "About Us", href: "../../about.html" },
       { label: "Contact Us", href: "../../contact.html" },
@@ -38,7 +38,7 @@ export default function Footer() {
           <Col xs={12} lg={6}>
             <a className="site-footer__brand" href="../../index.html">
               <img src="./img/logo-light.svg" alt="" width="34" height="34" />
-              <span>Peak and Path</span>
+              <span>Peak &amp; Path</span>
             </a>
             <p className="mt-3">
               Find your trail. Follow your path. Discover your next adventure in the mountains of Kosovo.
@@ -63,7 +63,7 @@ export default function Footer() {
 
         <Row className="site-footer__bottom">
           <Col xs={12} md={6}>
-            <p>© {year} Peak and Path · Student project, University of Prishtina, FIEK</p>
+            <p>© {year} Peak &amp; Path · Student project, University of Prishtina, FIEK</p>
           </Col>
           <Col xs={12} md={6} className="text-md-end">
             <p>Trail information is for planning only. Always check the weather before you go.</p>

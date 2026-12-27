@@ -1,6 +1,6 @@
 <div align="center">
 
-# Peak and Path
+# Peak & Path
 
 ### Find your trail. Follow your path. Discover your next adventure.
 
@@ -16,7 +16,7 @@ A hiking and trail discovery website built only for Kosovo. Every route, every m
 
 ## About the project
 
-Peak and Path helps hikers find, explore and plan trails in Kosovo's mountains: Rugova, Bjeshkët e Nemuna with Gjeravica, Malet e Sharrit, Pashtrik, Koritnik, and easier walks like Mirusha, Germia and Batllava.
+Peak & Path helps hikers find, explore and plan trails in Kosovo's mountains: Rugova, Bjeshkët e Nemuna with Gjeravica, Malet e Sharrit, Pashtrik, Koritnik, and easier walks like Mirusha, Germia and Batllava.
 
 Each trail page shows the difficulty, distance, estimated time, elevation gain, the start on a map and the gear you need. The site works on desktop, tablet and mobile.
 

@@ -62,7 +62,7 @@
 
   const TRAILS = (window.PP_TRAILS || []).filter(function (trail) {
     const ok = isInKosovo(trail.start);
-    if (!ok) console.warn("Peak and Path: trail rejected, outside Kosovo:", trail.name);
+    if (!ok) console.warn("Peak & Path: trail rejected, outside Kosovo:", trail.name);
     return ok;
   }).map(function (t) {
     return Object.assign({ source: "picks" }, t);
@@ -193,7 +193,7 @@
         return routes;
       })
       .catch(function () {
-        throw new Error("We couldn't reach OpenStreetMap right now. Switch to Peak and Path picks to see our trails.");
+        throw new Error("We couldn't reach OpenStreetMap right now. Switch to Peak & Path picks to see our trails.");
       });
   }
 

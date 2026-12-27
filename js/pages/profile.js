@@ -31,7 +31,7 @@ $(function () {
     if (LEVELS[user.level]) details.push(`${LEVELS[user.level]} hiker`);
     details.push(`Member since ${since}`);
     $('#profile-meta').text(details.join(' · '));
-    document.title = `${user.name} | Peak and Path`;
+    document.title = `${user.name} | Peak & Path`;
   }
 
   if (new URLSearchParams(location.search).get('welcome')) {

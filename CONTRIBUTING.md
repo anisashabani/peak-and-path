@@ -1,10 +1,10 @@
-# Contributing to Peak and Path
+# Contributing to Peak & Path
 
 These are the team's rules. Read them before you start working on an Issue.
 
 ## What this project is
 
-Peak and Path is a hiking and trail discovery website **for Kosovo only**. It is a 5-person project for "Programimi në Ueb nga Ana e Klientit" (University of Prishtina, FIEK, 2026).
+Peak & Path is a hiking and trail discovery website **for Kosovo only**. It is a 5-person project for "Programimi në Ueb nga Ana e Klientit" (University of Prishtina, FIEK, 2026).
 
 ## Work order
 

@@ -26,7 +26,7 @@ export default function Header() {
       <Container>
         <Navbar.Brand href="../../index.html" className="site-header__brand">
           <img src="./img/logo.svg" alt="" width="34" height="34" />
-          <span>Peak and Path</span>
+          <span>Peak &amp; Path</span>
         </Navbar.Brand>
 
         <Navbar.Toggle aria-controls="site-menu" aria-expanded={open} />

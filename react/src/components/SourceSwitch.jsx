@@ -2,7 +2,7 @@ import { ToggleButton, ToggleButtonGroup } from "react-bootstrap";
 import "./SourceSwitch.css";
 
 const SOURCES = [
-  { value: "picks", label: "Peak and Path picks" },
+  { value: "picks", label: "Peak & Path picks" },
   { value: "osm", label: "OpenStreetMap routes" }
 ];
 

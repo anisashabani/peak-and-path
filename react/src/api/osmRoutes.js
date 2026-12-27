@@ -104,6 +104,6 @@ export function getOsmRoutes() {
       return routes;
     })
     .catch(() => {
-      throw new Error("We couldn't reach OpenStreetMap right now. Switch to Peak and Path picks to see our trails.");
+      throw new Error("We couldn't reach OpenStreetMap right now. Switch to Peak & Path picks to see our trails.");
     });
 }

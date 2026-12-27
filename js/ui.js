@@ -57,7 +57,7 @@
     const url = trailUrl(trail);
     return `
       <article class="trail-card">
-        <span class="trail-card__source">Peak and Path pick</span>
+        <span class="trail-card__source">Peak &amp; Path pick</span>
         <a class="trail-card__media" href="${url}" tabindex="-1" aria-hidden="true">
           <img src="${escapeHtml(trail.images[0])}" alt="" loading="lazy" width="400" height="240">
         </a>

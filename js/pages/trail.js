@@ -28,7 +28,7 @@ $(function () {
     $("#not-found").prop("hidden", false);
     if (message) $("#nf-text").text(message);
     $("#crumb-current").text("Not found");
-    document.title = "Trail not found | Peak and Path";
+    document.title = "Trail not found | Peak & Path";
   }
 
   function render(t) {
@@ -70,12 +70,12 @@ $(function () {
     } else {
       const difficulty = ui.difficultyLabel(t.difficulty).toLowerCase();
       place = `${t.region} · ${t.municipality}`;
-      label = "Peak and Path pick";
+      label = "Peak & Path pick";
       summary = `${t.name} in ${t.region}: ${t.distanceKm} km, ${ui.formatDuration(t.durationMin)}, ${difficulty}.`;
       $("#trail-hero-img").attr({ src: t.images[0], alt: `Photo for ${t.name}` });
     }
 
-    document.title = `${t.name} | Peak and Path`;
+    document.title = `${t.name} | Peak & Path`;
     $('meta[name="description"]').attr("content", summary);
     $("#crumb-current").text(t.name);
     $("#trail-name").text(t.name);
@@ -363,7 +363,7 @@ $(function () {
   function renderNearby(t, isOsm) {
     if (isOsm) {
       if (!t.start) return;
-      $("#nearby-title").text("Peak and Path picks near this route");
+      $("#nearby-title").text("Peak & Path picks near this route");
       api.getNearestTrails(t.start, 3).then(showNearby);
       return;
     }
