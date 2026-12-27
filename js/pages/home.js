@@ -59,7 +59,7 @@ $(function () {
       });
       $('#region-chips').html(chips.join(''));
     })
-    .catch(function () {  });
+    .catch(function () {});
 
   if (window.PeakMap) {
     const map = window.PeakMap.createKosovoMap('home-map');

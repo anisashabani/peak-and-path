@@ -37,17 +37,17 @@
       });
     });
   }
-  
+
   const cache = {
     get: function (key) {
       try {
         const item = JSON.parse(localStorage.getItem(key));
         if (item && Date.now() - item.time < CACHE_HOURS * 3600000) return item.value;
-      } catch (e) {  }
+      } catch (e) {}
       return null;
     },
     set: function (key, value) {
-      try { localStorage.setItem(key, JSON.stringify({ time: Date.now(), value: value })); } catch (e) {  }
+      try { localStorage.setItem(key, JSON.stringify({ time: Date.now(), value: value })); } catch (e) {}
     }
   };
 
@@ -193,7 +193,8 @@
         return routes;
       })
       .catch(function () {
-        throw new Error("We couldn't reach OpenStreetMap right now. Switch to Peak and Path picks to see our trails.");      });
+        throw new Error("We couldn't reach OpenStreetMap right now. Switch to Peak and Path picks to see our trails.");
+      });
   }
 
   function getOsmRoute(osmId) {
