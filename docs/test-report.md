@@ -39,9 +39,9 @@ The HTML and CSS files have no errors in the Nu Html Checker (vnu), the checker 
 
 | Page | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |
-| Home | 97 | 97 | 100 | 100 |
-| Explore | 98 | 100 | 100 | 100 |
-| Trail | 91 | 100 | 100 | 100 |
+| Home | 96 | 97 | 100 | 100 |
+| Explore | 97 | 100 | 100 | 100 |
+| Trail | 93 | 100 | 100 | 100 |
 | Planner | 99 | 100 | 100 | 100 |
 | React page | 95 | 100 | 100 | 100 |
 

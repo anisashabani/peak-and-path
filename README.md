@@ -75,7 +75,7 @@ Global hiking apps try to cover the whole world. We cover one country properly.
 | Data | `data/trails.js` and `data/posts.js`, plus the free Overpass (OpenStreetMap) and Open-Meteo APIs, no API keys needed. Accounts, plans and favourites in `localStorage` |
 | Map | Leaflet with OpenStreetMap tiles, locked to Kosovo |
 | React module | React + Vite + React-Bootstrap, with props and state |
-| Quality | W3C validator, checked at 375, 768 and 1280 px |
+| Quality | Nu Html Checker (W3C) and Lighthouse, tested in Edge and Firefox at 375, 768 and 1280 px. See the [test report](docs/test-report.md) and the [accessibility report](docs/accessibility-report.md) |
 | Workflow | GitHub Issues, GitHub Projects (Kanban), pull requests reviewed by the Lead |
 
 ---
@@ -102,12 +102,13 @@ peak-and-path/
 │   ├── map.js            # Leaflet maps locked to Kosovo
 │   ├── ui.js             # Shared UI helpers
 │   ├── auth.js           # Sign up, log in, session
+│   ├── forms.js          # Shared form checks and messages
 │   └── pages/            # One script per page
 ├── data/
 │   ├── trails.js         # 12 Kosovo trails (array of objects)
 │   └── posts.js          # Blog articles
 ├── assets/img/           # Logo, trail photos and team illustrations
-├── docs/screenshots/     # Screenshots used in this README
+├── docs/                 # Test and accessibility reports, photo credits, screenshots
 └── react/                # Explore page in React + React-Bootstrap (see below)
 ```
 
