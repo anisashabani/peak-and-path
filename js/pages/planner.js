@@ -192,6 +192,9 @@ $(function () {
     if (margin < 30) {
       return 'Tight: sunset is at ' + about + sunset.time + ', only ' + margin + ' min after you finish. Take a head torch.';
     }
+    if (plan.startMin < 6 * 60) {
+      return 'Early start: it may still be dark. Take a head torch.';
+    }
     return 'Daylight is fine: sunset is at ' + about + sunset.time + '.';
   }
 
@@ -270,6 +273,7 @@ $(function () {
       .catch(function (error) {
         if (forecastFor !== trail.id) return;
         $('#plan-weather').html('<p>' + ui.escapeHtml(error.message) + '</p>');
+        forecastFor = '';
       });
   }
 
@@ -282,13 +286,19 @@ $(function () {
   function validate() {
     const date = parseDate($date.val());
     const people = Number($people.val());
+    const start = toMinutes($start.val());
+    const now = new Date();
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const isPast = $date.val() === isoDate(now) && start < nowMinutes;
     const checks = [
       setError($trail, $trail.val() ? '' : 'Please choose a trail.'),
       setError($date,
         !date ? 'Please choose a date.' :
           date < today() ? 'This date is in the past.' :
             date > lastAllowedDate() ? 'Please choose a date within the next 6 months.' : ''),
-      setError($start, toMinutes($start.val()) === null ? 'Please choose a start time.' : ''),
+      setError($start,
+        start === null ? 'Please choose a start time.' :
+          isPast ? 'This time has already passed today.' : ''),
       setError($people,
         !Number.isInteger(people) || people < 1 || people > 20 ? 'Enter a number from 1 to 20.' : '')
     ];
@@ -444,6 +454,10 @@ $(function () {
     showResult('success', 'Saved! ' + ui.escapeHtml(trail.name) + ' on ' + ui.formatLongDate(saved.date) +
       '. You\'ll also find it on <a href="profile.html">your profile</a>.');
     renderSaved();
+
+    const $button = $form.find('[type="submit"]');
+    $button.prop('disabled', true);
+    setTimeout(function () { $button.prop('disabled', false); }, 1000);
   });
 
   $form.on('reset', function () {
