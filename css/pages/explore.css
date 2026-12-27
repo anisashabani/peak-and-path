@@ -192,6 +192,10 @@ output {
   margin: var(--space-md) auto 0;
 }
 
+.load-more[hidden] {
+  display: none;
+}
+
 /* Staggered entry (nth-child) */
 .trail-grid.is-entering .trail-card {
   animation: card-in 0.45s var(--ease) both;
