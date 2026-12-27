@@ -1,12 +1,3 @@
-// Filter bar with controlled inputs (same fields as the classic Explore page).
-// Props:
-//   filters   - the current filter values (they live in TrailsPage's state)
-//   regions   - [{ name, count }] for the region select
-//   regionDisabled - true for OpenStreetMap routes, which have no region
-//   onChange  - function(newFilters) that TrailsPage uses to update its state
-//   onReset   - function() that clears every filter
-// This component doesn't keep the filters itself: it shows them and reports changes ("lifting state up").
-
 import { Form, Button } from "react-bootstrap";
 import { DIFFICULTY } from "./DifficultyBadge.jsx";
 import "./TrailFilters.css";

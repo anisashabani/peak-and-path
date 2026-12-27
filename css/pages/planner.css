@@ -1,6 +1,3 @@
-/* Adventure Planner page (planner.html) */
-
-/* ---------- Two columns: form on the left, plan on the right (Grid) ---------- */
 .planner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -9,7 +6,6 @@
   padding-bottom: var(--space-lg);
 }
 
-/* ---------- Form ---------- */
 .planner__form {
   display: flex;
   flex-direction: column;
@@ -21,7 +17,6 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* Fields may shrink on very narrow screens instead of pushing the card out */
 .planner__form > *,
 .planner__form .input,
 .planner__form .select,
@@ -70,7 +65,6 @@
   accent-color: var(--color-primary);
 }
 
-/* ---------- Pace picker: radio buttons that look like one switch ---------- */
 .segmented {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -84,7 +78,6 @@
   cursor: pointer;
 }
 
-/* The real radio stays in the page for the keyboard, but is invisible */
 .segmented input {
   position: absolute;
   opacity: 0;
@@ -116,7 +109,6 @@
   outline-offset: 2px;
 }
 
-/* ---------- Plan card (dark) ---------- */
 .plan-card {
   position: sticky;
   top: calc(var(--header-h) + 16px);
@@ -161,7 +153,6 @@
   gap: var(--space);
 }
 
-/* The plan fades in when JavaScript shows it */
 #plan-output:not([hidden]) {
   animation: plan-in 0.45s var(--ease);
 }
@@ -177,7 +168,6 @@
   }
 }
 
-/* ---------- Facts grid ---------- */
 .plan-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -203,7 +193,6 @@
   color: var(--color-surface);
 }
 
-/* ---------- Timeline (line and dots with pseudo-elements) ---------- */
 .timeline {
   position: relative;
   margin: 0;
@@ -211,7 +200,6 @@
   list-style: none;
 }
 
-/* The vertical line */
 .timeline::before {
   content: "";
   position: absolute;
@@ -227,7 +215,6 @@
   padding: 6px 0;
 }
 
-/* A dot for every stop */
 .timeline li::before {
   content: "";
   position: absolute;
@@ -245,7 +232,6 @@
   background: var(--color-accent);
 }
 
-/* JavaScript puts the time in <strong> */
 .timeline strong {
   display: inline-block;
   min-width: 4.5ch;
@@ -254,7 +240,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Weather (filled by JavaScript) ---------- */
 .weather-days {
   display: flex;
   gap: var(--space-sm);
@@ -275,7 +260,6 @@
   outline: 2px solid var(--color-accent);
 }
 
-/* ---------- Packing list ---------- */
 .pack-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -299,7 +283,6 @@
   accent-color: var(--color-accent);
 }
 
-/* Packed items get crossed out */
 .pack-list input:checked + span {
   text-decoration: line-through;
   opacity: 0.7;
@@ -311,7 +294,6 @@
   border-radius: var(--radius);
 }
 
-/* ---------- Saved plans (cards made by JavaScript) ---------- */
 .plan-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
@@ -348,9 +330,6 @@
   color: var(--color-muted);
 }
 
-/* ---------- Responsive ---------- */
-
-/* Tablet (768px): one column, the plan goes under the form */
 @media (max-width: 960px) {
   .planner {
     grid-template-columns: minmax(0, 1fr);
@@ -361,7 +340,6 @@
   }
 }
 
-/* Phone (375px) */
 @media (max-width: 520px) {
   .planner__form,
   .plan-card {

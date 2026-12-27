@@ -1,16 +1,3 @@
-/* =========================================================
-   explore.js – Faqja Explore (Issue #34)
-   - Filtrat: kërkim, rajon, vështirësi dhe distancë maksimale
-   - Kërkimi me api.normalizeText (pa shkronja të mëdha dhe theksa)
-   - Renditja sipas emrit, distancës dhe të tjerave (filter + map + sort)
-   - Filtrat në URL me URLSearchParams, që pamja të ndahet si link
-   - Debounce me setTimeout gjatë shkrimit
-   - Dy burime: shtigjet tona (picks) dhe rrugët live nga OpenStreetMap
-   - Ngarkimi i më shumë rezultateve (Show more) për OSM
-   - Shenjat në hartë sipas rezultateve të filtruara
-   - Mesazhe ngarkimi, suksesi dhe gabimi për përdoruesin
-   Përdor jQuery.
-   ========================================================= */
 $(function () {
   "use strict";
 
@@ -25,16 +12,15 @@ $(function () {
   const MAX_KM = 25;
   const PAGE_SIZE = 24;
 
-  let source = "picks";       // "picks" or "osm"
-  let osmRoutes = null;       // loaded once, then filtered in the browser
-  let osmLoading = false;     // true while the OSM request is in flight
-  let shown = PAGE_SIZE;      // how many OSM cards are visible
+  let source = "picks";
+  let osmRoutes = null;
+  let osmLoading = false;
+  let shown = PAGE_SIZE;
   let map = null;
   let markers = [];
   let debounceTimer = null;
-  let requestId = 0;          // lets us ignore answers from outdated searches
+  let requestId = 0;
 
-  // ---------- Filters ----------
   function readFilters() {
     const km = Number($("#f-maxkm").val());
     return {
@@ -59,7 +45,6 @@ $(function () {
     updateKmLabel();
   }
 
-  /** Keep the URL in sync, so a filtered view can be shared as a link. */
   function updateUrl(f) {
     const params = new URLSearchParams();
     if (source === "osm") params.set("source", "osm");
@@ -77,13 +62,11 @@ $(function () {
     $("#f-maxkm-value").text(km >= MAX_KM ? "any" : km + " km");
   }
 
-  // "1 trail" vs "5 trails"
   function countText(n, noun) {
     if (n === 0) return "No " + noun + "s found";
     return n + " " + noun + (n === 1 ? "" : "s");
   }
 
-  // ---------- OSM filtering (done here, because the routes are already loaded) ----------
   function filterOsm(routes, f) {
     const query = api.normalizeText(f.query);
     const result = routes.filter(function (r) {
@@ -97,7 +80,6 @@ $(function () {
     return result;
   }
 
-  // ---------- Rendering ----------
   function render(trails, noun) {
     const visible = source === "osm" ? trails.slice(0, shown) : trails;
     $count.text(countText(trails.length, noun));
@@ -105,7 +87,7 @@ $(function () {
     $more.prop("hidden", source !== "osm" || trails.length <= shown);
 
     $list.removeClass("is-entering").hide().html(visible.map(ui.renderTrailCard).join(""));
-    void $list[0].offsetWidth; // restart the CSS animation
+    void $list[0].offsetWidth;
     $list.addClass("is-entering").fadeIn(200);
 
     if (map) {
@@ -124,16 +106,15 @@ $(function () {
 
   function search() {
     const f = readFilters();
-    const id = ++requestId; // every new search makes older answers outdated
+    const id = ++requestId;
     updateUrl(f);
     $list.attr("aria-busy", "true");
 
     if (source === "picks") {
       $status.empty();
-      // then(success, failure): an error inside render() is not shown as "unavailable"
       api.getTrails(f).then(
         function (trails) {
-          if (id !== requestId) return; // a newer search has started, ignore this answer
+          if (id !== requestId) return;
           $list.attr("aria-busy", "false");
           render(trails, "trail");
         },
@@ -147,26 +128,23 @@ $(function () {
       return;
     }
 
-    // OpenStreetMap: load once, then filter in the browser
     if (osmRoutes) {
       $list.attr("aria-busy", "false");
-      showOsmNote(); // picks clears the status, so show it again after switching back
+      showOsmNote();
       render(filterOsm(osmRoutes, f), "route");
       return;
     }
     $count.text("Loading routes from OpenStreetMap…");
     $list.empty();
     showStatus('<span class="spinner" aria-hidden="true"></span><p>Asking OpenStreetMap for every hiking route in Kosovo. This can take up to a minute.</p>');
-    if (osmLoading) return; // the request is already running, do not start another one
+    if (osmLoading) return;
     osmLoading = true;
 
-    // then(success, failure): an error inside search() is not mistaken for "offline"
     api.getOsmRoutes().then(
       function (routes) {
         osmLoading = false;
         osmRoutes = routes;
         $("#count-osm").text(routes.length);
-        // Show the routes only if the user is still on the OSM tab
         if (source === "osm") search();
       },
       function (error) {
@@ -183,7 +161,7 @@ $(function () {
 
   function searchSoon() {
     clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(search, 250); // wait until the user stops typing
+    debounceTimer = setTimeout(search, 250);
   }
 
   function setSource(next) {
@@ -192,7 +170,6 @@ $(function () {
     $(".source-switch__btn").each(function () {
       $(this).attr("aria-selected", String($(this).data("source") === source));
     });
-    // Regions and duration/altitude sorting only exist for our picks
     $("#f-region").prop("disabled", source === "osm").closest(".field").toggleClass("filter-bar__region-disabled", source === "osm");
     $("#f-sort option[value='duration'], #f-sort option[value='altitude'], #f-sort option[value='difficulty']").prop("disabled", source === "osm");
     if (source === "osm" && $("#f-sort option:selected").prop("disabled")) $("#f-sort").val("name");
@@ -200,7 +177,6 @@ $(function () {
     search();
   }
 
-  // ---------- Events ----------
   $form.on("input change", "input, select", function () {
     updateKmLabel();
     shown = PAGE_SIZE;
@@ -225,7 +201,6 @@ $(function () {
     search();
   });
 
-  // Mobile: show or hide the map above the list
   $("#map-toggle").on("click", function () {
     const open = $(this).attr("aria-expanded") === "true";
     $(this).attr("aria-expanded", String(!open)).text(open ? "Show map" : "Hide map");
@@ -233,7 +208,6 @@ $(function () {
     if (!open && map) setTimeout(function () { map.invalidateSize(); }, 50);
   });
 
-  // ---------- Start ----------
   map = window.PeakMap.createKosovoMap("explore-map");
 
   api.getRegions()
@@ -243,7 +217,6 @@ $(function () {
       );
     })
     .catch(function () {
-      // No region list: the page still works, only the region filter stays empty
     })
     .then(function () {
       applyUrlParams();

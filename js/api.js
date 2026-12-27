@@ -1,19 +1,6 @@
-/*
- * Peak and Path: the trail API layer. Every page gets its data from here.
- *
- * Tri burime, të gjitha të kufizuara në Kosovë:
- *  1. Zgjedhjet e Peak and Path: 12 shtigjet tona të kontrolluara me dorë te data/trails.js (punon pa internet).
- *  2. OpenStreetMap: çdo shteg ecjeje i hartuar në Kosovë, drejtpërdrejt nga Overpass API falas
- *     (të njëjtat të dhëna të hapura në të cilat mbështeten shumë aplikacione për ecje). Nuk duhet çelës API.
- *  3. Open-Meteo: parashikime moti dhe të dhëna lartësie falas. Nuk duhet çelës API.
- *
- * Çdo funksion kthen një Promise. Thirrjet live kanë timeout dhe mesazh gabimi të qartë,
- * kështu që faqja mund të kalojë gjithmonë te shtigjet tona kur s'ka internet.
- */
 (function () {
   "use strict";
 
-  /** Kosovo bounding box (approx.), shared with js/map.js. */
   const KOSOVO_BOUNDS = { south: 41.85, west: 20.01, north: 43.27, east: 21.8 };
   const DIFFICULTY_ORDER = ["easy", "moderate", "hard", "expert"];
 
@@ -24,10 +11,6 @@
   const OPEN_METEO = "https://api.open-meteo.com/v1";
   const CACHE_HOURS = 12;
 
-  // =====================================================================
-  // Helpers
-  // =====================================================================
-
   function isInKosovo(point) {
     if (!point || typeof point.lat !== "number" || typeof point.lng !== "number") return false;
     return (
@@ -36,19 +19,16 @@
     );
   }
 
-  /** Lowercase and strip accents, so "ë" matches "e" and "ç" matches "c". */
   function normalizeText(text) {
     return String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   }
 
-  /** Resolve after a short delay, so local data behaves like a network call. */
   function respond(value, ms) {
     return new Promise(function (resolve) {
       setTimeout(function () { resolve(value); }, ms || 200);
     });
   }
 
-  /** $.ajax that gives up after `ms` milliseconds. */
   function fetchJson(url, options, ms) {
     const settings = Object.assign({ url: url, dataType: "json", timeout: ms || 20000 }, options);
     return new Promise(function (resolve, reject) {
@@ -58,21 +38,19 @@
     });
   }
   
-  /** localStorage cache with an expiry time (kept between visits, so slow Overpass calls run rarely). */
   const cache = {
     get: function (key) {
       try {
         const item = JSON.parse(localStorage.getItem(key));
         if (item && Date.now() - item.time < CACHE_HOURS * 3600000) return item.value;
-      } catch (e) { /* no cache */ }
+      } catch (e) {  }
       return null;
     },
     set: function (key, value) {
-      try { localStorage.setItem(key, JSON.stringify({ time: Date.now(), value: value })); } catch (e) { /* full or blocked */ }
+      try { localStorage.setItem(key, JSON.stringify({ time: Date.now(), value: value })); } catch (e) {  }
     }
   };
 
-  /** Distance in km between two points (haversine formula). */
   function distanceKm(a, b) {
     const R = 6371;
     const rad = function (d) { return (d * Math.PI) / 180; };
@@ -81,10 +59,6 @@
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(h));
   }
-
-  // =====================================================================
-  // 1. Peak and Path picks (local data)
-  // =====================================================================
 
   const TRAILS = (window.PP_TRAILS || []).filter(function (trail) {
     const ok = isInKosovo(trail.start);
@@ -104,10 +78,6 @@
     }
   };
 
-  /**
-   * Our trails that match the filters.
-   * @param {{region?: string, difficulty?: string|string[], maxKm?: number, query?: string, sort?: string, featured?: boolean}} filters
-   */
   function getTrails(filters) {
     const f = filters || {};
     const difficulties = [].concat(f.difficulty || []).filter(Boolean);
@@ -125,12 +95,10 @@
     return respond(result);
   }
 
-  /** One of our trails (find), or null. */
   function getTrailById(id) {
     return respond(TRAILS.find(function (t) { return t.id === id; }) || null, 150);
   }
 
-  /** Regions with their trail count (reduce). */
   function getRegions() {
     const counts = TRAILS.reduce(function (acc, t) {
       acc[t.region] = (acc[t.region] || 0) + 1;
@@ -144,7 +112,6 @@
     );
   }
 
-  /** Totals for the About page (reduce). */
   function getStats() {
     const stats = TRAILS.reduce(function (acc, t) {
       acc.totalTrails += 1;
@@ -159,12 +126,6 @@
     return respond(stats, 150);
   }
 
-  // =====================================================================
-  // 2. OpenStreetMap hiking routes (Overpass API)
-  // =====================================================================
-
-
-    /** Tries the main Overpass server, then the second one. */
   function overpass(query) {
     const options = { method: "POST", data: { data: query } };
     return fetchJson(OVERPASS_ENDPOINTS[0], options, 60000).catch(function () {
@@ -183,7 +144,6 @@
     difficult_alpine_hiking: "expert"
   };
 
-  /** Turns an OSM relation into the same shape our pages use for trails. */
   function toRoute(el) {
     const tags = el.tags || {};
     const center = el.center ? { lat: el.center.lat, lng: el.center.lon } : null;
@@ -208,11 +168,6 @@
     };
   }
 
-  /**
-   * All hiking routes mapped in OpenStreetMap inside Kosovo.
-   * First asks for routes inside Kosovo's official boundary; if that returns nothing,
-   * falls back to the bounding box and keeps only routes whose centre is inside it.
-   */
   function getOsmRoutes() {
     const cached = cache.get("pp-osm-routes-v1");
     if (cached) return Promise.resolve(cached);
@@ -241,7 +196,6 @@
         throw new Error("We couldn't reach OpenStreetMap right now. Switch to Peak and Path picks to see our trails.");      });
   }
 
-  /** One OSM route with its full line geometry (for drawing it on the map). */
   function getOsmRoute(osmId) {
     const key = "pp-osm-route-" + osmId;
     const cached = cache.get(key);
@@ -255,7 +209,6 @@
           .filter(function (m) { return m.type === "way" && m.geometry && m.geometry.length > 1; })
           .map(function (m) { return m.geometry.map(function (p) { return { lat: p.lat, lng: p.lon }; }); });
 
-        // Total length = sum of every segment's length (reduce)
         const computedKm = segments.reduce(function (sum, seg) {
           return sum + seg.reduce(function (s, p, i) { return i ? s + distanceKm(seg[i - 1], p) : 0; }, 0);
         }, 0);
@@ -267,7 +220,6 @@
         route.segments = segments;
         route.computedKm = Math.round(computedKm * 10) / 10;
         if (!route.distanceKm) route.distanceKm = route.computedKm;
-        // Outside Kosovo: the .catch below turns this into the friendly message.
         if (!isInKosovo(route.start)) throw new Error("outside-kosovo");
         cache.set(key, route);
         return route;
@@ -277,21 +229,12 @@
       });
   }
 
-  // =====================================================================
-  // 3. Open-Meteo: elevation and weather
-  // =====================================================================
-
-  /** Picks up to `count` evenly spaced points from a list. */
   function samplePoints(points, count) {
     if (points.length <= count) return points;
     const step = (points.length - 1) / (count - 1);
     return Array.from({ length: count }, function (_, i) { return points[Math.round(i * step)]; });
   }
 
-  /**
-   * Elevation (m) for each point, plus total climb and highest point.
-   * @param {{lat:number,lng:number}[]} points
-   */
   function getElevationProfile(points) {
     if (!points || !points.length || !isInKosovo(points[0])) {
       return Promise.reject(new Error("There are no route points in Kosovo to build an elevation profile."));
@@ -313,7 +256,6 @@
       });
   }
 
-  /** WMO weather codes -> short description */
   const WEATHER_CODES = [
     [0, "Clear sky", "☀"], [1, "Mostly clear", "🌤"], [2, "Partly cloudy", "⛅"], [3, "Overcast", "☁"],
     [45, "Fog", "🌫"], [48, "Freezing fog", "🌫"], [51, "Light drizzle", "🌦"], [53, "Drizzle", "🌦"], [55, "Heavy drizzle", "🌧"],
@@ -328,7 +270,6 @@
     return match ? { text: match[1], icon: match[2] } : { text: "Unknown", icon: "·" };
   }
 
-  /** 7-day forecast for a point. Each day: date, min/max °C, rain chance, wind, sunrise/sunset. */
   function getWeather(lat, lng) {
     if (!isInKosovo({ lat: lat, lng: lng })) {
       return Promise.reject(new Error("Weather is only available for places in Kosovo."));
@@ -374,23 +315,15 @@
       });
   }
 
-  /**
-   * Any trail by id: our picks ("gjeravica") or an OSM route ("osm-123456").
-   */
   function getAnyTrail(id) {
     if (/^osm-\d+$/.test(id || "")) return getOsmRoute(id.slice(4));
     return getTrailById(id);
   }
 
-  /**
-   * Naismith's rule: 5 km per hour on the flat, plus 1 hour for every 600 m of climbing.
-   * @returns {number} minutes
-   */
   function estimateMinutes(km, gainM) {
     return Math.round((km / 5) * 60 + ((gainM || 0) / 600) * 60);
   }
 
-  /** Our picks sorted by distance from a point (closest first). */
   function getNearestTrails(point, count) {
     const sorted = TRAILS.slice().sort(function (a, b) {
       return distanceKm(point, a.start) - distanceKm(point, b.start);

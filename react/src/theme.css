@@ -1,5 +1,3 @@
-/* Tema e faqes: ngjyrat, fontet dhe stilet bazë mbi Bootstrap.
-   Stilet e komponentëve shkojnë në skedarin e secilit komponent. */
 :root {
   --pp-primary: #173b32;
   --pp-primary-dark: #0f2a23;
@@ -59,7 +57,6 @@ h3 {
   outline-offset: 3px;
 }
 
-/* Butonat */
 .btn {
   min-height: 44px;
   display: inline-flex;
@@ -94,7 +91,6 @@ h3 {
   border-width: 2px;
 }
 
-/* Butoni portokalli, gjithmonë me tekst të errët */
 .btn-warning {
   --bs-btn-bg: var(--pp-accent);
   --bs-btn-border-color: var(--pp-accent);
@@ -107,7 +103,6 @@ h3 {
   --bs-btn-focus-shadow-rgb: 214, 138, 81;
 }
 
-/* Fushat e formave */
 .form-control:focus,
 .form-select:focus,
 .form-check-input:focus {

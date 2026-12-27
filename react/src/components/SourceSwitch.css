@@ -3,7 +3,6 @@
   gap: 8px;
 }
 
-/* Bootstrap i bashkon butonat; këtu i ndajmë si dy pilula */
 .source-switch .source-switch__btn {
   border-radius: 999px !important;
   margin-left: 0 !important;

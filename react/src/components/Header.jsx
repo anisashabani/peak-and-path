@@ -1,10 +1,7 @@
-// Koka e faqes: Navbar nga React-Bootstrap që në telefon mbyllet në menu.
-// Linqet çojnë te faqet kryesore, një dosje më lart (../).
 import { useState } from "react";
 import { Button, Container, Nav, Navbar } from "react-bootstrap";
 import "./Header.css";
 
-// 6 linqet e menysë. Log In dhe Sign Up shfaqen më poshtë si butona.
 const LINKS = [
   { label: "Home", href: "../../index.html" },
   { label: "Planner", href: "../../planner.html" },
@@ -15,7 +12,6 @@ const LINKS = [
 ];
 
 export default function Header() {
-  // A është e hapur menyja në telefon
   const [open, setOpen] = useState(false);
 
   return (
@@ -33,7 +29,6 @@ export default function Header() {
           <span>Peak and Path</span>
         </Navbar.Brand>
 
-        {/* Butoni që shfaqet vetëm në ekrane të vogla */}
         <Navbar.Toggle aria-controls="site-menu" aria-expanded={open} />
 
         <Navbar.Collapse id="site-menu">

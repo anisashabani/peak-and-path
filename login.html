@@ -51,7 +51,6 @@
 
   <main id="main" class="auth-page">
     <div class="pp-container auth">
-      <!-- Decorative side panel: the drawing is hidden from screen readers -->
       <aside class="auth__art">
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
           <path d="M0 220 L90 130 L150 180 L230 80 L300 150 L400 90 L400 300 L0 300 Z" fill="#91a88a"/>
@@ -63,15 +62,12 @@
         <p class="auth__quote">Welcome back. Your saved trails and plans are waiting.</p>
       </aside>
 
-      <!-- Log-in panel: the only h1 on the page -->
       <section class="auth__panel" aria-labelledby="login-title">
         <h1 id="login-title">Log in</h1>
         <p class="auth__sub">New to Peak and Path? <a href="signup.html" id="to-signup">Create a free account</a></p>
 
-        <!-- Shown by JavaScript when the user is already logged in -->
         <div id="already" hidden></div>
 
-        <!-- novalidate: validation messages come from our JavaScript -->
         <form class="auth__form" id="login-form" novalidate>
           <div class="field">
             <label for="l-email">Email</label>
@@ -83,7 +79,6 @@
             <label for="l-password">Password</label>
             <div class="password-wrap">
               <input class="input" id="l-password" name="password" type="password" autocomplete="current-password" required aria-describedby="l-password-error">
-              <!-- Show/hide toggle: aria-pressed tells screen readers if the password is visible -->
               <button class="password-toggle" type="button" aria-label="Show password" aria-controls="l-password" aria-pressed="false">Show</button>
             </div>
             <p class="field-error" id="l-password-error"></p>
@@ -140,7 +135,6 @@
     </div>
   </footer>
 
-  <!-- Same script order as the other pages -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="data/trails.js"></script>
   <script src="js/api.js"></script>

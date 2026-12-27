@@ -17,7 +17,6 @@
   const OSM_IMAGE = "assets/img/trails/osm-route.jpg";
   const REVIEWS_KEY = "pp-reviews";
 
-  // Text typed by users must not run as HTML: "<b>" becomes "&lt;b&gt;"
   function escapeHtml(value) {
     return String(value == null ? "" : value)
       .replace(/&/g, "&amp;")
@@ -142,7 +141,6 @@
     return "★".repeat(rating) + "☆".repeat(5 - rating);
   }
 
-  // All reviews are saved together: { trailId: [review, review, ...] }
   function getReviews() {
     try {
       return JSON.parse(localStorage.getItem(REVIEWS_KEY)) || {};

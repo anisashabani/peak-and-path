@@ -56,7 +56,6 @@ $(function () {
     $("#trail-detail").attr("aria-busy", "false");
   }
 
-  // Title and hero photo
   function renderHead(t, isOsm) {
     let place = "";
     let label = "";
@@ -111,7 +110,6 @@ $(function () {
     `);
   }
 
-  // Stats
   function getStats(t, isOsm) {
     if (isOsm) {
       return [
@@ -146,9 +144,7 @@ $(function () {
     }
   }
 
-  // Elevation
   function loadOsmElevation(t) {
-    // A route comes in several pieces: join them into one list of points
     const points = (t.segments || []).reduce(function (all, segment) {
       return all.concat(segment);
     }, []);
@@ -185,9 +181,8 @@ $(function () {
     const sorted = heights.slice().sort(function (a, b) { return a - b; });
     const lowest = sorted[0];
     const highest = sorted[sorted.length - 1];
-    const range = highest - lowest || 1; // a flat route would divide by 0
+    const range = highest - lowest || 1;
 
-    // From metres to a position inside the drawing. In SVG, y = 0 is at the top.
     function getX(index) {
       return padding + index * (width - padding * 2) / (heights.length - 1);
     }
@@ -211,7 +206,6 @@ $(function () {
     $("#profile-caption").text(caption);
   }
 
-  // Weather
   function renderWeather(t) {
     if (!t.start) {
       $("#weather").html('<div class="notice"><p>No location for this route, so no forecast.</p></div>');
@@ -252,7 +246,6 @@ $(function () {
     `;
   }
 
-  // Map
   function renderMap(t, isOsm) {
     if (!t.start) return;
     const map = window.PeakMap.createKosovoMap("trail-map", { center: [t.start.lat, t.start.lng], zoom: 12 });
@@ -263,7 +256,6 @@ $(function () {
     $("#trail-coords").text(`${label} (approx.): ${t.start.lat.toFixed(4)}° N, ${t.start.lng.toFixed(4)}° E`);
   }
 
-  // Gear checklist
   function renderGear(t, isOsm) {
     let gear = t.gear;
     if (isOsm) {
@@ -288,7 +280,6 @@ $(function () {
     }
   }
 
-  // Gallery
   function renderGallery(t, isOsm) {
     if (isOsm) {
       $("#gallery-section").prop("hidden", true);
@@ -369,7 +360,6 @@ $(function () {
     }
   }
 
-  // Nearby
   function renderNearby(t, isOsm) {
     if (isOsm) {
       if (!t.start) return;
@@ -387,7 +377,6 @@ $(function () {
         showNearby(others);
         return;
       }
-      // Ask for 4, because the nearest one is this trail itself
       api.getNearestTrails(t.start, 4).then(function (nearest) {
         showNearby(nearest.filter(isOther).slice(0, 3));
       });
@@ -398,7 +387,6 @@ $(function () {
     $("#nearby-list").html(trails.map(ui.renderTrailCard).join(""));
   }
 
-  // Favourites
   function setupFavourite(t) {
     const $btn = $("#fav-btn");
     const $note = $("#fav-note");
@@ -444,11 +432,10 @@ $(function () {
     return `<a href="login.html?next=${next}">Log in</a>`;
   }
 
-  // Reviews
   function renderReviews(t) {
     const user = auth.currentUser();
     const reviews = ui.getReviews()[t.id] || [];
-    reviews.sort(function (a, b) { return b.date.localeCompare(a.date); }); // newest first
+    reviews.sort(function (a, b) { return b.date.localeCompare(a.date); });
 
     renderReviewsSummary(reviews);
     $("#reviews-list").html(reviews.map(reviewItem).join(""));
@@ -536,7 +523,6 @@ $(function () {
     $("#review-text").attr("aria-invalid", String(isShort));
     if (!rating || isShort) return;
 
-    // Remove my old review for this trail, then add the new one
     const reviews = ui.getReviews();
     reviews[t.id] = (reviews[t.id] || []).filter(function (review) { return review.userId !== user.id; });
     reviews[t.id].push({

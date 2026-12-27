@@ -1,9 +1,6 @@
-// Fundi i faqes: Row dhe Col nga React-Bootstrap,
-// me të njëjtat linqe si footer-i i faqes kryesore.
 import { Col, Container, Row } from "react-bootstrap";
 import "./Footer.css";
 
-// Tri grupet e linqeve. Secili grup bëhet një kolonë.
 const GROUPS = [
   {
     title: "Explore",

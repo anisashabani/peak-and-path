@@ -1,6 +1,3 @@
-/* Trail details page (trail.html) */
-
-/* Breadcrumb */
 .breadcrumb-pp ol {
   display: flex;
   flex-wrap: wrap;
@@ -18,7 +15,6 @@
   color: var(--color-secondary);
 }
 
-/* Hero */
 .trail-hero {
   position: relative;
   display: grid;
@@ -103,7 +99,6 @@
   outline-color: var(--color-surface);
 }
 
-/* Main column and sidebar */
 .trail-body {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
@@ -149,7 +144,6 @@
   color: var(--color-muted);
 }
 
-/* Stats table */
 .stats-table {
   width: 100%;
   border-collapse: collapse;
@@ -185,7 +179,6 @@
   border-bottom: 0;
 }
 
-/* Elevation profile */
 .profile {
   margin: 0;
   padding: var(--space-md);
@@ -200,7 +193,6 @@
   color: var(--color-muted);
 }
 
-/* Gallery */
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -241,7 +233,6 @@
   filter: saturate(1.2);
 }
 
-/* Gear checklist */
 .gear-list {
   display: grid;
   gap: 6px;
@@ -269,7 +260,6 @@
   color: var(--color-muted);
 }
 
-/* Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -334,7 +324,6 @@
   right: 16px;
 }
 
-/* Weather */
 .weather__now {
   display: flex;
   flex-wrap: wrap;
@@ -396,7 +385,6 @@
   white-space: nowrap;
 }
 
-/* Reviews */
 .reviews-summary {
   display: flex;
   align-items: baseline;
@@ -491,7 +479,6 @@
   text-align: center;
 }
 
-/* Responsive */
 @media (max-width: 960px) {
   .trail-hero {
     min-height: 400px;
@@ -509,7 +496,6 @@
 }
 
 @media (max-width: 600px) {
-  /* The title sits higher on phones, over the sky */
   .trail-hero::after {
     background: rgba(23, 59, 50, 0.6);
   }

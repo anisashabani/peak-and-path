@@ -1,16 +1,15 @@
-/* Breakpoints (max-width): 560px phone, 860px tablet, 1100px small laptop and menu */
 :root {
-  --color-primary: #173b32;      /* Deep Forest Green: primary buttons, dark sections, headings */
+  --color-primary: #173b32;
   --color-primary-dark: #0f2a23;
-  --color-secondary: #91a88a;    /* Sage Green: illustration, tags */
-  --color-accent: #d68a51;       /* Warm Orange: CTA, highlights. Dark text only (5.3:1) */
+  --color-secondary: #91a88a;
+  --color-accent: #d68a51;
   --color-accent-dark: #c27a43;
-  --color-bg: #f7f5ee;           /* Warm Ivory: page background */
+  --color-bg: #f7f5ee;
   --color-surface: #ffffff;
   --color-tint: #eeebe0;
   --color-sage-tint: #e5ebe1;
-  --color-ink: #222b28;          /* Charcoal: body text (13.3:1 on ivory) */
-  --color-muted: #56605b;        /* secondary text (5.9:1 on ivory) */
+  --color-ink: #222b28;
+  --color-muted: #56605b;
   --color-line: #e2ded2;
   --color-error: #a63a24;
   --color-success: #2e6b4f;
@@ -47,7 +46,6 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* ---------- 2. Base ---------- */
 *,
 *::before,
 *::after {
@@ -119,7 +117,6 @@ a:hover {
   color: var(--color-ink);
 }
 
-/* ---------- 3. Layout helpers ---------- */
 .pp-container {
   width: min(100% - 2 * var(--gutter), var(--max));
   margin-inline: auto;
@@ -217,7 +214,6 @@ a:hover {
   color: #fff;
 }
 
-/* ---------- 4. Buttons ---------- */
 .btn-pp {
   display: inline-flex;
   align-items: center;
@@ -249,7 +245,6 @@ a:hover {
   color: #fff;
 }
 
-/* Orange CTA: always charcoal text */
 .btn-pp--accent {
   background: var(--color-accent);
   color: var(--color-ink);
@@ -282,7 +277,6 @@ a:hover {
   cursor: not-allowed;
 }
 
-/* ---------- 5. Forms (shared) ---------- */
 .field {
   display: flex;
   flex-direction: column;
@@ -394,7 +388,6 @@ a:hover {
   to { opacity: 1; transform: none; }
 }
 
-/* ---------- 6. Header (Flexbox) ---------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -463,7 +456,6 @@ a:hover {
   white-space: nowrap;
 }
 
-/* Animated underline on a pseudo-element (transform) */
 .site-nav__links a::after {
   content: "";
   position: absolute;
@@ -564,7 +556,6 @@ a:hover {
 .nav-toggle[aria-expanded="true"] .nav-toggle__bar::before { transform: translateY(6px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] .nav-toggle__bar::after { transform: translateY(-6px) rotate(-45deg); }
 
-/* ---------- 7. Footer (Grid) ---------- */
 .site-footer {
   margin-top: var(--space-xl);
   background: var(--color-primary);
@@ -629,7 +620,6 @@ a:hover {
   margin: 0;
 }
 
-/* ---------- 8. Responsive ---------- */
 @media (max-width: 1100px) {
   :root {
     --fs-h1: 3.15rem;

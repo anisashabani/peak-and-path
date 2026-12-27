@@ -1,5 +1,3 @@
-/* Profile page (profile.html) */
-
 #welcome:not(:empty) {
   padding-top: var(--space-md);
 }
@@ -27,7 +25,6 @@
   to { opacity: 1; transform: none; }
 }
 
-/* Head */
 .profile-head {
   display: flex;
   flex-wrap: wrap;
@@ -89,7 +86,6 @@
   color: var(--color-primary);
 }
 
-/* Layout */
 .profile-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
@@ -141,7 +137,6 @@
   color: var(--color-muted);
 }
 
-/* Next hike */
 .next-hike__card {
   display: flex;
   flex-wrap: wrap;
@@ -197,7 +192,6 @@
   color: #c9d5c4;
 }
 
-/* Lists */
 .plan-list,
 .my-reviews {
   display: grid;
@@ -230,7 +224,6 @@
   color: var(--color-ink);
 }
 
-/* Pa opacity, që teksti të mbetet i lexueshëm (kontrasti mbi 4.5:1) */
 .plan-row--past {
   background: var(--color-tint);
 }
@@ -257,7 +250,6 @@
   margin: 0;
 }
 
-/* Danger zone */
 .danger {
   display: grid;
   gap: 10px;
@@ -292,7 +284,6 @@
   color: #fff;
 }
 
-/* Pa animacione për ata që i kanë çaktivizuar në sistem */
 @media (prefers-reduced-motion: reduce) {
   .welcome,
   .next-hike__card.is-today .countdown {
@@ -300,8 +291,6 @@
   }
 }
 
-/* Responsive */
-/* Tablet (768px): kolona anësore shkon poshtë */
 @media (max-width: 960px) {
   .profile-layout {
     grid-template-columns: 1fr;
@@ -318,7 +307,6 @@
   }
 }
 
-/* Telefon (375px): statistikat dy nga dy */
 @media (max-width: 560px) {
   .profile-head {
     padding-top: var(--space-md);

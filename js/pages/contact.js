@@ -1,12 +1,3 @@
-/* =========================================================
-   contact.js – Faqja Contact
-   - Skedat: kalimi mes dy formave, me klikim dhe me tastierë
-   - Forma "Send a message": validimi dhe numëruesi i shkronjave
-   - Forma "Report a trail issue": shtigjet nga js/api.js,
-     validimi dhe përmbledhja e raportit
-   Përdor jQuery.
-   ========================================================= */
-
 $(function () {
   const ui = window.PeakUI;
   const forms = window.PeakForms;
@@ -16,11 +7,9 @@ $(function () {
   const MAX_DAYS_AGO = 60;
   const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
-  /* ---------- Skedat ---------- */
   const $tabs = $('#contact-tabs [role="tab"]');
 
   function openTab($tab) {
-    // Së pari mbyllen të dyja, pastaj hapet e zgjedhura
     $tabs.attr({ 'aria-selected': 'false', tabindex: '-1' });
     $('#panel-message, #report').prop('hidden', true).removeClass('is-entering');
 
@@ -32,7 +21,6 @@ $(function () {
     openTab($(this));
   });
 
-  // Me tastierë: shigjetat kalojnë te skeda tjetër, Home te e para, End te e fundit
   $tabs.on('keydown', function (event) {
     let $next = null;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') $next = $(this).siblings();
@@ -45,36 +33,26 @@ $(function () {
     $next.focus();
   });
 
-  // contact.html#report hap direkt formën e raportit
   if (window.location.hash === '#report') openTab($('#tab-report'));
 
-  /* ---------- Të përbashkëta për të dy format ---------- */
-
-  // checks është varg me true/false: numërojmë sa kontrolle dështuan
   function countErrors(checks) {
     return checks.filter(function (ok) { return !ok; }).length;
   }
 
-  // Përmbledhja e gabimeve poshtë formës, dhe fokusi te gabimi i parë
   function showErrorSummary($form, $result, errors) {
     const word = errors === 1 ? ' field' : ' fields';
     forms.showResult($result, 'error', 'Please fix ' + errors + word + ' above.');
     $form.find('[aria-invalid="true"]').first().focus();
   }
 
-  /* =========================================================
-     1. Forma "Send a message"
-     ========================================================= */
   const $contactForm = $('#contact-form');
   const $message = $('#c-message');
 
-  // Numëruesi i shkronjave: përditësohet me çdo shkronjë
   function updateCount() {
     $('#c-message-count').text($message.val().length + ' / ' + $message.attr('maxlength'));
   }
   $message.on('input', updateCount);
 
-  // Nëse përdoruesi është i kyçur, emri dhe email-i plotësohen vetë
   function fillUser() {
     if (!user) return;
     $('#c-name').val(user.name);
@@ -82,7 +60,6 @@ $(function () {
   }
   fillUser();
 
-  // Kthen numrin e gabimeve
   function validateContact() {
     let subjectError = '';
     if ($('#c-subject').val() === '') subjectError = 'Please choose a subject.';
@@ -111,7 +88,6 @@ $(function () {
     let copyText = '';
     if ($('#c-copy').is(':checked')) copyText = ' A copy is on its way to your inbox.';
 
-    // Këtu duhet HTML, prandaj emri kalon nëpër escapeHtml
     forms.showResult($result, 'success', '');
     $result.html(
       '<h3>Thank you, ' + ui.escapeHtml(firstName) + '!</h3>' +
@@ -122,14 +98,10 @@ $(function () {
     fillUser();
   });
 
-  /* =========================================================
-     2. Forma "Report a trail issue"
-     ========================================================= */
   const $reportForm = $('#report-form');
   const $trail = $('#r-trail');
   const $date = $('#r-date');
 
-  // Çdo shteg bëhet një <option> te lista
   window.PeakApi.getTrails({ sort: 'name' })
     .then(function (trails) {
       trails.forEach(function (trail) {
@@ -140,18 +112,15 @@ $(function () {
       $trail.prop('disabled', true).find('option').first().text('Trails could not be loaded');
     });
 
-  // Problemi i zgjedhur merr klasën is-selected (stili te contact.css)
   $('input[name="issue"]').on('change', function () {
     $('.choice').removeClass('is-selected');
     $(this).parent().addClass('is-selected');
   });
 
-  // Kalendari lejon vetëm datat nga 60 ditë më parë deri sot
   const today = ui.today();
   const oldest = new Date(today.getFullYear(), today.getMonth(), today.getDate() - MAX_DAYS_AGO);
   $date.attr({ min: ui.toIsoDate(oldest), max: ui.toIsoDate(today) });
 
-  // Sa ditë para sot është data e zgjedhur
   function daysAgo(isoDate) {
     return Math.round((ui.today() - ui.parseDate(isoDate)) / MS_PER_DAY);
   }
@@ -163,7 +132,6 @@ $(function () {
     return '';
   }
 
-  // Fotoja s'është e detyrueshme: file është undefined kur s'është zgjedhur
   function photoError(file) {
     if (!file) return '';
     if (!file.type.includes('image/')) return 'The file must be an image (JPG, PNG…).';
@@ -171,7 +139,6 @@ $(function () {
     return '';
   }
 
-  // Numër i Kosovës: +383 ose 0, pastaj 8 shifra që nisin me 4
   function isKosovoPhone(phone) {
     let digits = '';
     if (phone.slice(0, 4) === '+383') digits = phone.slice(4);
@@ -184,9 +151,8 @@ $(function () {
     return true;
   }
 
-  // Kthen numrin e gabimeve
   function validateReport() {
-    const phone = $('#r-phone').val().split(' ').join(''); // pa hapësira
+    const phone = $('#r-phone').val().split(' ').join('');
 
     let trailError = '';
     if (!$trail.val()) trailError = 'Please choose a trail.';
@@ -210,7 +176,6 @@ $(function () {
     ]);
   }
 
-  // "today", "yesterday" ose "5 days ago"
   function agoText(days) {
     if (days === 0) return 'today';
     if (days === 1) return 'yesterday';
@@ -226,7 +191,6 @@ $(function () {
       return;
     }
 
-    // Përmbledhja e raportit
     const trailName = $trail.find('option:selected').text();
     const issue = $('input[name="issue"]:checked').parent().text().trim();
     const date = $date.val();

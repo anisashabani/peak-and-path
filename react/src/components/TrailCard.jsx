@@ -1,6 +1,3 @@
-// Kartela e një shtegu. Punon për shtigjet tona dhe për rrugët nga OpenStreetMap,
-// që nuk kanë foto, rajon, ngjitje as kohë.
-// Nuk ka state: vetëm e shfaq prop-in trail.
 import { Card } from "react-bootstrap";
 import DifficultyBadge from "./DifficultyBadge.jsx";
 import { formatDuration } from "../utils/filterTrails.js";
@@ -8,19 +5,16 @@ import "./TrailCard.css";
 
 const OSM_IMAGE = "./img/trails/osm-route.jpg";
 
-// 2656 -> "2,656 m"
 function formatMeters(value) {
   return `${Math.round(value).toLocaleString("en-US")} m`;
 }
 
-// Teksti nën emër: rajoni për shtigjet tona, "Prej → Deri" për rrugët OSM
 function getPlace(trail) {
   if (trail.source !== "osm") return `${trail.region} · ${trail.municipality}`;
   if (trail.from && trail.to) return `${trail.from} → ${trail.to}`;
   return trail.network ? `${trail.network} route` : "Hiking route";
 }
 
-// Tre numrat në fund të kartelës
 function getStats(trail) {
   const length = trail.distanceKm ? `${trail.distanceKm} km` : "–";
   if (trail.source === "osm") {
@@ -38,7 +32,6 @@ function getStats(trail) {
 
 export default function TrailCard({ trail }) {
   const isOsm = trail.source === "osm";
-  // React jeton te react/, faqja e detajeve është një dosje më lart
   const url = `../../trail.html?id=${encodeURIComponent(trail.id)}`;
   const image = isOsm ? OSM_IMAGE : trail.images[0];
   const time = isOsm ? trail.network : formatDuration(trail.durationMin);
@@ -55,7 +48,6 @@ export default function TrailCard({ trail }) {
         </div>
 
         <Card.Title as="h3" className="trail-card__title">
-          {/* stretched-link (Bootstrap) e bën gjithë kartelën të klikueshme */}
           <a href={url} className="stretched-link">{trail.name}</a>
         </Card.Title>
         <Card.Text className="trail-card__place">{getPlace(trail)}</Card.Text>

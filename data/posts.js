@@ -1,8 +1,3 @@
-/*
- * Peak and Path: blog posts (array of objects).
- * Written by the team for this project.
- * body: array of paragraphs; a string starting with "## " becomes a subheading.
- */
 window.PP_POSTS = [
   {
     id: "first-hike-in-kosovo",

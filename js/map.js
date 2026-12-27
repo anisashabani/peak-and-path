@@ -1,12 +1,10 @@
 (function () {
   "use strict";
 
-  // options: { center: [lat, lng], zoom: 12 }. Without them the map shows all of Kosovo.
   function createKosovoMap(elementId, options) {
     const element = document.getElementById(elementId);
     if (!element) return null;
 
-    // L comes from the Leaflet script. Without internet it doesn't exist.
     if (!window.L) {
       element.classList.add("map--fallback");
       element.innerHTML = "<p>The map couldn't load. Check your internet connection and refresh the page.</p>";

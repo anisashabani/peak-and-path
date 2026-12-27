@@ -1,11 +1,3 @@
-/*
- * Të dhënat e 12 shtigjeve në Kosovë.
- * Lartësitë e majave janë nga Wikipedia. Distanca, ngritja dhe koha janë
- * vlerësime për rrugën e zakonshme (të shënuara me "approx").
- *
- * difficulty: "easy" | "moderate" | "hard" | "expert"
- * type: "loop" | "out-and-back" | "point-to-point"
- */
 const trails = [
   {
     id: "gjeravica",
@@ -13,13 +5,13 @@ const trails = [
     region: "Bjeshkët e Nemuna",
     municipality: "Deçan",
     difficulty: "hard",
-    distanceKm: 16, // approx
-    elevationGainM: 1250, // approx
+    distanceKm: 16,
+    elevationGainM: 1250,
     maxAltitudeM: 2656,
-    durationMin: 480, // approx
+    durationMin: 480,
     type: "out-and-back",
     season: "June - September",
-    start: { lat: 42.505, lng: 20.205 }, // approx. trailhead above Jasiq village
+    start: { lat: 42.505, lng: 20.205 },
     summit: { lat: 42.5336, lng: 20.14 },
     featured: true,
     description:
@@ -34,13 +26,13 @@ const trails = [
     region: "Rugova",
     municipality: "Pejë",
     difficulty: "hard",
-    distanceKm: 14, // approx
-    elevationGainM: 1100, // approx
+    distanceKm: 14,
+    elevationGainM: 1100,
     maxAltitudeM: 2403,
-    durationMin: 420, // approx
+    durationMin: 420,
     type: "out-and-back",
     season: "June - October",
-    start: { lat: 42.735, lng: 20.205 }, // approx. near Pepaj village
+    start: { lat: 42.735, lng: 20.205 },
     summit: { lat: 42.7733, lng: 20.2725 },
     featured: true,
     description:
@@ -55,13 +47,13 @@ const trails = [
     region: "Rugova",
     municipality: "Pejë",
     difficulty: "moderate",
-    distanceKm: 8, // approx
-    elevationGainM: 450, // approx
-    maxAltitudeM: 1050, // approx
-    durationMin: 180, // approx
+    distanceKm: 8,
+    elevationGainM: 450,
+    maxAltitudeM: 1050,
+    durationMin: 180,
     type: "out-and-back",
     season: "April - November",
-    start: { lat: 42.665, lng: 20.255 }, // approx. gorge entrance west of Peja
+    start: { lat: 42.665, lng: 20.255 },
     featured: true,
     description:
       "A walk along the Lumbardhi river between the limestone walls of the gorge. Near the entrance you'll also find the gorge cave and a via ferrata for extra adrenaline.",
@@ -75,13 +67,13 @@ const trails = [
     region: "Mirusha",
     municipality: "Malishevë / Klinë",
     difficulty: "easy",
-    distanceKm: 5, // approx
-    elevationGainM: 150, // approx
-    maxAltitudeM: 520, // approx
-    durationMin: 120, // approx
+    distanceKm: 5,
+    elevationGainM: 150,
+    maxAltitudeM: 520,
+    durationMin: 120,
     type: "loop",
     season: "April - October",
-    start: { lat: 42.523, lng: 20.585 }, // approx
+    start: { lat: 42.523, lng: 20.585 },
     featured: true,
     description:
       "A chain of waterfalls and pools carved into limestone. A short, family-friendly trail that is at its best after the spring rains.",
@@ -95,13 +87,13 @@ const trails = [
     region: "Germia",
     municipality: "Prishtinë",
     difficulty: "easy",
-    distanceKm: 7, // approx
-    elevationGainM: 250, // approx
-    maxAltitudeM: 900, // approx
-    durationMin: 150, // approx
+    distanceKm: 7,
+    elevationGainM: 250,
+    maxAltitudeM: 900,
+    durationMin: 150,
     type: "loop",
     season: "All year",
-    start: { lat: 42.677, lng: 21.205 }, // approx. Germia park entrance
+    start: { lat: 42.677, lng: 21.205 },
     featured: false,
     description:
       "The forest on the edge of Prishtina. Marked paths through beech and oak, ideal for an after-work walk or a first hike with children.",
@@ -115,13 +107,13 @@ const trails = [
     region: "Pashtrik",
     municipality: "Prizren / Gjakovë",
     difficulty: "moderate",
-    distanceKm: 12, // approx
-    elevationGainM: 900, // approx
+    distanceKm: 12,
+    elevationGainM: 900,
     maxAltitudeM: 1986,
-    durationMin: 360, // approx
+    durationMin: 360,
     type: "out-and-back",
     season: "May - October",
-    start: { lat: 42.235, lng: 20.585 }, // approx
+    start: { lat: 42.235, lng: 20.585 },
     summit: { lat: 42.2125, lng: 20.53 },
     featured: false,
     description:
@@ -136,13 +128,13 @@ const trails = [
     region: "Malet e Sharrit",
     municipality: "Ferizaj / Shtërpcë",
     difficulty: "hard",
-    distanceKm: 15, // approx
-    elevationGainM: 1300, // approx
+    distanceKm: 15,
+    elevationGainM: 1300,
     maxAltitudeM: 2498,
-    durationMin: 480, // approx
+    durationMin: 480,
     type: "out-and-back",
     season: "June - September",
-    start: { lat: 42.235, lng: 21.125 }, // approx
+    start: { lat: 42.235, lng: 21.125 },
     summit: { lat: 42.2, lng: 21.105 },
     featured: false,
     description:
@@ -157,13 +149,13 @@ const trails = [
     region: "Bjeshkët e Nemuna",
     municipality: "Deçan",
     difficulty: "expert",
-    distanceKm: 22, // approx
-    elevationGainM: 1600, // approx
+    distanceKm: 22,
+    elevationGainM: 1600,
     maxAltitudeM: 2533,
-    durationMin: 600, // approx
+    durationMin: 600,
     type: "out-and-back",
     season: "July - September",
-    start: { lat: 42.555, lng: 20.215 }, // approx. Deçan gorge
+    start: { lat: 42.555, lng: 20.215 },
     summit: { lat: 42.6142, lng: 20.1017 },
     featured: false,
     description:
@@ -178,13 +170,13 @@ const trails = [
     region: "Koritnik",
     municipality: "Dragash",
     difficulty: "hard",
-    distanceKm: 14, // approx
-    elevationGainM: 1200, // approx
+    distanceKm: 14,
+    elevationGainM: 1200,
     maxAltitudeM: 2393,
-    durationMin: 450, // approx
+    durationMin: 450,
     type: "out-and-back",
     season: "June - September",
-    start: { lat: 42.085, lng: 20.62 }, // approx
+    start: { lat: 42.085, lng: 20.62 },
     summit: { lat: 42.0817, lng: 20.5625 },
     featured: false,
     description:
@@ -199,13 +191,13 @@ const trails = [
     region: "Rugova",
     municipality: "Pejë",
     difficulty: "easy",
-    distanceKm: 4, // approx
-    elevationGainM: 120, // approx
-    maxAltitudeM: 620, // approx
-    durationMin: 90, // approx
+    distanceKm: 4,
+    elevationGainM: 120,
+    maxAltitudeM: 620,
+    durationMin: 90,
     type: "out-and-back",
     season: "All year",
-    start: { lat: 42.73, lng: 20.205 }, // approx. Radavc village
+    start: { lat: 42.73, lng: 20.205 },
     featured: false,
     description:
       "A short walk to the spring of Drini i Bardhë (White Drin) and the waterfall next to Shpella e Radavcit. Easy and beautiful in every season.",
@@ -219,13 +211,13 @@ const trails = [
     region: "Batllava",
     municipality: "Podujevë",
     difficulty: "easy",
-    distanceKm: 9, // approx
-    elevationGainM: 200, // approx
-    maxAltitudeM: 720, // approx
-    durationMin: 180, // approx
+    distanceKm: 9,
+    elevationGainM: 200,
+    maxAltitudeM: 720,
+    durationMin: 180,
     type: "loop",
     season: "April - November",
-    start: { lat: 42.84, lng: 21.31 }, // approx
+    start: { lat: 42.84, lng: 21.31 },
     featured: false,
     description:
       "A quiet walk around the lake, through woods and fields. Good on warm days and for large groups.",
@@ -239,13 +231,13 @@ const trails = [
     region: "Kaçanik",
     municipality: "Kaçanik",
     difficulty: "moderate",
-    distanceKm: 9, // approx
-    elevationGainM: 450, // approx
-    maxAltitudeM: 900, // approx
-    durationMin: 210, // approx
+    distanceKm: 9,
+    elevationGainM: 450,
+    maxAltitudeM: 900,
+    durationMin: 210,
     type: "point-to-point",
     season: "April - October",
-    start: { lat: 42.23, lng: 21.255 }, // approx
+    start: { lat: 42.23, lng: 21.255 },
     featured: false,
     description:
       "A trail above the gorge where the Lepenc river cuts between Malet e Sharrit and Karadak, with views over the river and the old railway. The photo shows the Lepenc river near Shtërpcë, upstream of the gorge.",

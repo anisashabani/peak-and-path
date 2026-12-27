@@ -23,7 +23,6 @@
   color: var(--pp-primary);
 }
 
-/* Faqja aktive (Explore) */
 .site-header .nav-link.active {
   color: var(--pp-primary);
   font-weight: 700;
@@ -38,7 +37,6 @@
   gap: 8px;
 }
 
-/* Në telefon menyja hapet poshtë logos */
 @media (max-width: 991px) {
   .site-header__auth {
     padding: 12px 0 16px;

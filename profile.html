@@ -15,7 +15,6 @@
   <meta property="og:title" content="Your profile | Peak and Path">
   <meta property="og:description" content="Your favourite trails in Kosovo, saved hike plans and reviews.">
   <meta property="og:type" content="website">
-  <!-- Faqe private: motorët e kërkimit nuk duhet ta shfaqin -->
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="css/pages/profile.css">
 </head>
@@ -51,12 +50,9 @@
     </div>
   </header>
 
-  <!-- Faqe e mbrojtur: profile.js e dërgon te login.html nëse përdoruesi s'është i kyçur -->
   <main id="main">
-    <!-- Mesazhi i mirëseardhjes pas regjistrimit (?welcome=1), plotësohet nga JavaScript -->
     <div class="pp-container" id="welcome"></div>
 
-    <!-- Koka e profilit: avatari me iniciale, emri (h1 i vetëm) dhe statistikat -->
     <header class="pp-container profile-head">
       <div class="profile-head__avatar" id="avatar" aria-hidden="true">?</div>
       <div>
@@ -73,13 +69,11 @@
 
     <div class="pp-container profile-layout">
       <div class="profile-main">
-        <!-- Ecja e radhës me numërim mbrapsht -->
         <section aria-labelledby="next-title" class="next-hike" id="next-hike-section">
           <h2 id="next-title">Your next hike</h2>
           <div id="next-hike"></div>
         </section>
 
-        <!-- Të preferuarat: shtigjet merren nga js/api.js -->
         <section aria-labelledby="favs-title">
           <div class="section-head section-head--tight">
             <h2 id="favs-title" tabindex="-1">Favourite trails</h2>
@@ -102,7 +96,6 @@
         </section>
       </div>
 
-      <!-- Kolona anësore: ndryshimi i të dhënave, dalja dhe fshirja e llogarisë -->
       <aside class="profile-side">
         <section class="side-card" aria-labelledby="account-title">
           <h2 id="account-title">Account details</h2>
@@ -139,7 +132,6 @@
           <h2 id="danger-title">Account</h2>
           <button class="btn-pp btn-pp--ghost" id="logout-btn" type="button">Log out</button>
           <button class="btn-pp btn-pp--ghost danger__delete" id="delete-btn" type="button" aria-expanded="false" aria-controls="delete-confirm">Delete account</button>
-          <!-- Konfirmimi në faqe (jo confirm() i browser-it) -->
           <div class="danger__confirm" id="delete-confirm" hidden>
             <p>This deletes your account, favourites, plans and reviews from this browser. It can't be undone.</p>
             <button class="btn-pp btn-pp--small danger__yes" id="delete-yes" type="button">Yes, delete everything</button>
