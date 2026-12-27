@@ -3,13 +3,12 @@ $(function () {
   const auth = window.PeakAuth;
   const api = window.PeakApi;
   const ui = window.PeakUI;
+  const forms = window.PeakForms;
 
   if (!auth.requireLogin()) return;
   let user = auth.currentUser();
 
   const LEVELS = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
-  // Shkronja të çdo alfabeti (edhe ë, ç), apostrof, hapësirë dhe vizë, si te Sign Up
-  const NAME_RE = /^[\p{L}' -]{2,60}$/u;
 
   function daysUntil(isoDate) {
     return Math.round((ui.parseDate(isoDate) - ui.today()) / 86400000);
@@ -261,14 +260,12 @@ $(function () {
     event.preventDefault();
     const name = $('#a-name').val().trim();
 
-    if (!NAME_RE.test(name)) {
-      $('#a-name-error').text('Use letters only (at least 2).');
-      $('#a-name').attr('aria-invalid', 'true').trigger('focus');
+    // I njëjti rregull si te Sign Up dhe Contact (js/forms.js)
+    if (!forms.setError($('#a-name'), 'a-name-error', forms.nameError(name))) {
+      $('#a-name').trigger('focus');
       showMessage('error', 'Please fix the name above.');
       return;
     }
-    $('#a-name-error').text('');
-    $('#a-name').attr('aria-invalid', 'false');
 
     user = auth.updateProfile({ name: name, hometown: $('#a-hometown').val(), level: $('#a-level').val() });
     renderHead();
