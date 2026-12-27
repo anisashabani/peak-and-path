@@ -41,7 +41,7 @@
 .hero__lead {
   max-width: 52ch;
   font-size: var(--fs-lg);
-  color: var(--color-muted);
+  color: var(--color-primary);
 }
 
 .hero__layer {
